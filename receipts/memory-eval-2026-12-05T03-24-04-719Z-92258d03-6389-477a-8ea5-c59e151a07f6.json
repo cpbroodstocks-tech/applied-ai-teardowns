@@ -1,0 +1,1886 @@
+{
+  "model": "qwen3.5:9b",
+  "seed": 7,
+  "inputs": {
+    "fixtureSha256": "eca2dcdbbcaa550d8c661b05ceed243247c72da851bd376e34ebb05de36eef44",
+    "questions": 8,
+    "workingLimit": 4,
+    "turnsPerEarlierSession": 13,
+    "encoderRevision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "summarizer": "qwen3.5:4b",
+    "system": "Answer from the learner’s latest supplied lesson notes or current conversation. Use one word. If the answer is missing, answer unknown. Return JSON with the key answer.",
+    "judge": "case-insensitive exact match"
+  },
+  "scores": {
+    "compression": {
+      "calls": 10,
+      "inputTokens": 1114,
+      "outputTokens": 404
+    },
+    "baseline": {
+      "completed": 8,
+      "correct": 2,
+      "inputTokens": 645,
+      "outputTokens": 88
+    },
+    "memory": {
+      "completed": 8,
+      "correct": 8,
+      "inputTokens": 1273,
+      "outputTokens": 67
+    },
+    "elapsedMs": 107909
+  },
+  "decision": "memory-improved",
+  "answers": [
+    {
+      "id": "room-lantern",
+      "arm": "baseline",
+      "correct": false,
+      "predicted": "unknown",
+      "expected": "green",
+      "notes": [],
+      "request": {
+        "status": "ready",
+        "reason": null,
+        "model": "qwen3.5:9b",
+        "mode": "strict",
+        "contextTokens": 1024,
+        "responseTokens": 48,
+        "promptTokens": 81,
+        "sections": {
+          "system": {
+            "allocated": 38,
+            "used": 38
+          },
+          "question": {
+            "allocated": 13,
+            "used": 13
+          },
+          "documents": {
+            "allocated": 0,
+            "used": 0
+          },
+          "tools": {
+            "allocated": 0,
+            "used": 0
+          },
+          "history": {
+            "allocated": 23,
+            "used": 23
+          },
+          "framing": {
+            "allocated": 7,
+            "used": 7
+          }
+        },
+        "decisions": [
+          {
+            "section": "system",
+            "id": "system",
+            "action": "keep",
+            "tokens": 38,
+            "reason": "required"
+          },
+          {
+            "section": "history",
+            "id": "history-0",
+            "action": "keep",
+            "tokens": 12,
+            "reason": "fits"
+          },
+          {
+            "section": "history",
+            "id": "history-1",
+            "action": "keep",
+            "tokens": 11,
+            "reason": "fits"
+          },
+          {
+            "section": "question",
+            "id": "question",
+            "action": "keep",
+            "tokens": 13,
+            "reason": "required"
+          }
+        ],
+        "promptSha256": "2d9c07b09aa35c0cfb61fbd94b15e5cf663deecd27726718680fa002a5a75fa9",
+        "called": true,
+        "text": "{\n  \"answer\": \"unknown\"\n}",
+        "admission": {
+          "admitted": true,
+          "reason": null,
+          "contextTokens": 1024,
+          "modelBudget": 17179869184,
+          "hostReserve": 2576980377,
+          "additional": 8243209207,
+          "estimate": 8243209207,
+          "source": "heuristic",
+          "available": 14296940544,
+          "pressure": 1,
+          "residentBytes": 5288148496,
+          "modelDigest": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911"
+        },
+        "usage": {
+          "inputTokens": 81,
+          "outputTokens": 11
+        },
+        "elapsedMs": 79643
+      }
+    },
+    {
+      "id": "room-lantern",
+      "arm": "memory",
+      "correct": true,
+      "predicted": "green",
+      "expected": "green",
+      "notes": [
+        "room-lantern@2",
+        "kit@1"
+      ],
+      "request": {
+        "status": "ready",
+        "reason": null,
+        "model": "qwen3.5:9b",
+        "mode": "strict",
+        "contextTokens": 1024,
+        "responseTokens": 48,
+        "promptTokens": 185,
+        "sections": {
+          "system": {
+            "allocated": 38,
+            "used": 38
+          },
+          "question": {
+            "allocated": 13,
+            "used": 13
+          },
+          "documents": {
+            "allocated": 104,
+            "used": 104
+          },
+          "tools": {
+            "allocated": 0,
+            "used": 0
+          },
+          "history": {
+            "allocated": 23,
+            "used": 23
+          },
+          "framing": {
+            "allocated": 7,
+            "used": 7
+          }
+        },
+        "decisions": [
+          {
+            "section": "system",
+            "id": "system",
+            "action": "keep",
+            "tokens": 38,
+            "reason": "required"
+          },
+          {
+            "section": "documents",
+            "id": "room-lantern@2",
+            "action": "keep",
+            "tokens": 58,
+            "reason": "fits"
+          },
+          {
+            "section": "documents",
+            "id": "kit@1",
+            "action": "keep",
+            "tokens": 46,
+            "reason": "fits"
+          },
+          {
+            "section": "history",
+            "id": "history-0",
+            "action": "keep",
+            "tokens": 12,
+            "reason": "fits"
+          },
+          {
+            "section": "history",
+            "id": "history-1",
+            "action": "keep",
+            "tokens": 11,
+            "reason": "fits"
+          },
+          {
+            "section": "question",
+            "id": "question",
+            "action": "keep",
+            "tokens": 13,
+            "reason": "required"
+          }
+        ],
+        "promptSha256": "dba711c801d2e9f7f13cb98a73765077a8395d63065b9b424bfeb50bfbfacc97",
+        "called": true,
+        "text": "{\"answer\":\"green\"}",
+        "admission": {
+          "admitted": true,
+          "reason": null,
+          "contextTokens": 1024,
+          "modelBudget": 17179869184,
+          "hostReserve": 2576980377,
+          "additional": 0,
+          "estimate": 8243209207,
+          "source": "heuristic",
+          "available": 6954565632,
+          "pressure": 1,
+          "residentBytes": 12174782696,
+          "modelDigest": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911"
+        },
+        "usage": {
+          "inputTokens": 185,
+          "outputTokens": 5
+        },
+        "elapsedMs": 633
+      }
+    },
+    {
+      "id": "room-mica",
+      "arm": "memory",
+      "correct": true,
+      "predicted": "violet",
+      "expected": "violet",
+      "notes": [
+        "room-mica@2"
+      ],
+      "request": {
+        "status": "ready",
+        "reason": null,
+        "model": "qwen3.5:9b",
+        "mode": "strict",
+        "contextTokens": 1024,
+        "responseTokens": 48,
+        "promptTokens": 138,
+        "sections": {
+          "system": {
+            "allocated": 38,
+            "used": 38
+          },
+          "question": {
+            "allocated": 13,
+            "used": 13
+          },
+          "documents": {
+            "allocated": 57,
+            "used": 57
+          },
+          "tools": {
+            "allocated": 0,
+            "used": 0
+          },
+          "history": {
+            "allocated": 23,
+            "used": 23
+          },
+          "framing": {
+            "allocated": 7,
+            "used": 7
+          }
+        },
+        "decisions": [
+          {
+            "section": "system",
+            "id": "system",
+            "action": "keep",
+            "tokens": 38,
+            "reason": "required"
+          },
+          {
+            "section": "documents",
+            "id": "room-mica@2",
+            "action": "keep",
+            "tokens": 57,
+            "reason": "fits"
+          },
+          {
+            "section": "history",
+            "id": "history-0",
+            "action": "keep",
+            "tokens": 12,
+            "reason": "fits"
+          },
+          {
+            "section": "history",
+            "id": "history-1",
+            "action": "keep",
+            "tokens": 11,
+            "reason": "fits"
+          },
+          {
+            "section": "question",
+            "id": "question",
+            "action": "keep",
+            "tokens": 13,
+            "reason": "required"
+          }
+        ],
+        "promptSha256": "a2ec2ae2fb5bacab9690f47283b45d3cf702d4e4d7e904437b834d7edd386cca",
+        "called": true,
+        "text": "{\n  \"answer\": \"violet\"\n}",
+        "admission": {
+          "admitted": true,
+          "reason": null,
+          "contextTokens": 1024,
+          "modelBudget": 17179869184,
+          "hostReserve": 2576980377,
+          "additional": 0,
+          "estimate": 8243209207,
+          "source": "heuristic",
+          "available": 6643040256,
+          "pressure": 1,
+          "residentBytes": 12329443300,
+          "modelDigest": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911"
+        },
+        "usage": {
+          "inputTokens": 138,
+          "outputTokens": 12
+        },
+        "elapsedMs": 593
+      }
+    },
+    {
+      "id": "room-mica",
+      "arm": "baseline",
+      "correct": false,
+      "predicted": "unknown",
+      "expected": "violet",
+      "notes": [],
+      "request": {
+        "status": "ready",
+        "reason": null,
+        "model": "qwen3.5:9b",
+        "mode": "strict",
+        "contextTokens": 1024,
+        "responseTokens": 48,
+        "promptTokens": 81,
+        "sections": {
+          "system": {
+            "allocated": 38,
+            "used": 38
+          },
+          "question": {
+            "allocated": 13,
+            "used": 13
+          },
+          "documents": {
+            "allocated": 0,
+            "used": 0
+          },
+          "tools": {
+            "allocated": 0,
+            "used": 0
+          },
+          "history": {
+            "allocated": 23,
+            "used": 23
+          },
+          "framing": {
+            "allocated": 7,
+            "used": 7
+          }
+        },
+        "decisions": [
+          {
+            "section": "system",
+            "id": "system",
+            "action": "keep",
+            "tokens": 38,
+            "reason": "required"
+          },
+          {
+            "section": "history",
+            "id": "history-0",
+            "action": "keep",
+            "tokens": 12,
+            "reason": "fits"
+          },
+          {
+            "section": "history",
+            "id": "history-1",
+            "action": "keep",
+            "tokens": 11,
+            "reason": "fits"
+          },
+          {
+            "section": "question",
+            "id": "question",
+            "action": "keep",
+            "tokens": 13,
+            "reason": "required"
+          }
+        ],
+        "promptSha256": "2d9c07b09aa35c0cfb61fbd94b15e5cf663deecd27726718680fa002a5a75fa9",
+        "called": true,
+        "text": "{\n  \"answer\": \"unknown\"\n}",
+        "admission": {
+          "admitted": true,
+          "reason": null,
+          "contextTokens": 1024,
+          "modelBudget": 17179869184,
+          "hostReserve": 2576980377,
+          "additional": 0,
+          "estimate": 8243209207,
+          "source": "heuristic",
+          "available": 6538428416,
+          "pressure": 1,
+          "residentBytes": 12435603428,
+          "modelDigest": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911"
+        },
+        "usage": {
+          "inputTokens": 81,
+          "outputTokens": 11
+        },
+        "elapsedMs": 270
+      }
+    },
+    {
+      "id": "room-finch",
+      "arm": "baseline",
+      "correct": false,
+      "predicted": "unknown",
+      "expected": "amber",
+      "notes": [],
+      "request": {
+        "status": "ready",
+        "reason": null,
+        "model": "qwen3.5:9b",
+        "mode": "strict",
+        "contextTokens": 1024,
+        "responseTokens": 48,
+        "promptTokens": 81,
+        "sections": {
+          "system": {
+            "allocated": 38,
+            "used": 38
+          },
+          "question": {
+            "allocated": 13,
+            "used": 13
+          },
+          "documents": {
+            "allocated": 0,
+            "used": 0
+          },
+          "tools": {
+            "allocated": 0,
+            "used": 0
+          },
+          "history": {
+            "allocated": 23,
+            "used": 23
+          },
+          "framing": {
+            "allocated": 7,
+            "used": 7
+          }
+        },
+        "decisions": [
+          {
+            "section": "system",
+            "id": "system",
+            "action": "keep",
+            "tokens": 38,
+            "reason": "required"
+          },
+          {
+            "section": "history",
+            "id": "history-0",
+            "action": "keep",
+            "tokens": 12,
+            "reason": "fits"
+          },
+          {
+            "section": "history",
+            "id": "history-1",
+            "action": "keep",
+            "tokens": 11,
+            "reason": "fits"
+          },
+          {
+            "section": "question",
+            "id": "question",
+            "action": "keep",
+            "tokens": 13,
+            "reason": "required"
+          }
+        ],
+        "promptSha256": "2d9c07b09aa35c0cfb61fbd94b15e5cf663deecd27726718680fa002a5a75fa9",
+        "called": true,
+        "text": "{\n  \"answer\": \"unknown\"\n}",
+        "admission": {
+          "admitted": true,
+          "reason": null,
+          "contextTokens": 1024,
+          "modelBudget": 17179869184,
+          "hostReserve": 2576980377,
+          "additional": 0,
+          "estimate": 8243209207,
+          "source": "heuristic",
+          "available": 6567739392,
+          "pressure": 1,
+          "residentBytes": 12493987816,
+          "modelDigest": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911"
+        },
+        "usage": {
+          "inputTokens": 81,
+          "outputTokens": 11
+        },
+        "elapsedMs": 287
+      }
+    },
+    {
+      "id": "room-finch",
+      "arm": "memory",
+      "correct": true,
+      "predicted": "amber",
+      "expected": "amber",
+      "notes": [
+        "room-finch@2",
+        "shelf@1"
+      ],
+      "request": {
+        "status": "ready",
+        "reason": null,
+        "model": "qwen3.5:9b",
+        "mode": "strict",
+        "contextTokens": 1024,
+        "responseTokens": 48,
+        "promptTokens": 187,
+        "sections": {
+          "system": {
+            "allocated": 38,
+            "used": 38
+          },
+          "question": {
+            "allocated": 13,
+            "used": 13
+          },
+          "documents": {
+            "allocated": 106,
+            "used": 106
+          },
+          "tools": {
+            "allocated": 0,
+            "used": 0
+          },
+          "history": {
+            "allocated": 23,
+            "used": 23
+          },
+          "framing": {
+            "allocated": 7,
+            "used": 7
+          }
+        },
+        "decisions": [
+          {
+            "section": "system",
+            "id": "system",
+            "action": "keep",
+            "tokens": 38,
+            "reason": "required"
+          },
+          {
+            "section": "documents",
+            "id": "room-finch@2",
+            "action": "keep",
+            "tokens": 61,
+            "reason": "fits"
+          },
+          {
+            "section": "documents",
+            "id": "shelf@1",
+            "action": "keep",
+            "tokens": 45,
+            "reason": "fits"
+          },
+          {
+            "section": "history",
+            "id": "history-0",
+            "action": "keep",
+            "tokens": 12,
+            "reason": "fits"
+          },
+          {
+            "section": "history",
+            "id": "history-1",
+            "action": "keep",
+            "tokens": 11,
+            "reason": "fits"
+          },
+          {
+            "section": "question",
+            "id": "question",
+            "action": "keep",
+            "tokens": 13,
+            "reason": "required"
+          }
+        ],
+        "promptSha256": "fac19bf4b6bd76534a456d47e4bd6f51465b64ae4316dd915c4d3035c70cf0a0",
+        "called": true,
+        "text": "{\"answer\":\"amber\"}",
+        "admission": {
+          "admitted": true,
+          "reason": null,
+          "contextTokens": 1024,
+          "modelBudget": 17179869184,
+          "hostReserve": 2576980377,
+          "additional": 0,
+          "estimate": 8243209207,
+          "source": "heuristic",
+          "available": 6589562880,
+          "pressure": 1,
+          "residentBytes": 12490325988,
+          "modelDigest": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911"
+        },
+        "usage": {
+          "inputTokens": 187,
+          "outputTokens": 5
+        },
+        "elapsedMs": 586
+      }
+    },
+    {
+      "id": "signal",
+      "arm": "memory",
+      "correct": true,
+      "predicted": "harbor",
+      "expected": "harbor",
+      "notes": [
+        "signal@2"
+      ],
+      "request": {
+        "status": "ready",
+        "reason": null,
+        "model": "qwen3.5:9b",
+        "mode": "strict",
+        "contextTokens": 1024,
+        "responseTokens": 48,
+        "promptTokens": 127,
+        "sections": {
+          "system": {
+            "allocated": 38,
+            "used": 38
+          },
+          "question": {
+            "allocated": 12,
+            "used": 12
+          },
+          "documents": {
+            "allocated": 47,
+            "used": 47
+          },
+          "tools": {
+            "allocated": 0,
+            "used": 0
+          },
+          "history": {
+            "allocated": 23,
+            "used": 23
+          },
+          "framing": {
+            "allocated": 7,
+            "used": 7
+          }
+        },
+        "decisions": [
+          {
+            "section": "system",
+            "id": "system",
+            "action": "keep",
+            "tokens": 38,
+            "reason": "required"
+          },
+          {
+            "section": "documents",
+            "id": "signal@2",
+            "action": "keep",
+            "tokens": 47,
+            "reason": "fits"
+          },
+          {
+            "section": "history",
+            "id": "history-0",
+            "action": "keep",
+            "tokens": 12,
+            "reason": "fits"
+          },
+          {
+            "section": "history",
+            "id": "history-1",
+            "action": "keep",
+            "tokens": 11,
+            "reason": "fits"
+          },
+          {
+            "section": "question",
+            "id": "question",
+            "action": "keep",
+            "tokens": 12,
+            "reason": "required"
+          }
+        ],
+        "promptSha256": "69c1bdc0558fd8fda71615f59e842ba02446f41b76147c8bf07bea8e5cabdf2b",
+        "called": true,
+        "text": "{\n  \"answer\": \"harbor\"\n}",
+        "admission": {
+          "admitted": true,
+          "reason": null,
+          "contextTokens": 1024,
+          "modelBudget": 17179869184,
+          "hostReserve": 2576980377,
+          "additional": 0,
+          "estimate": 8243209207,
+          "source": "heuristic",
+          "available": 6418153472,
+          "pressure": 1,
+          "residentBytes": 12543508452,
+          "modelDigest": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911"
+        },
+        "usage": {
+          "inputTokens": 127,
+          "outputTokens": 12
+        },
+        "elapsedMs": 594
+      }
+    },
+    {
+      "id": "signal",
+      "arm": "baseline",
+      "correct": false,
+      "predicted": "unknown",
+      "expected": "harbor",
+      "notes": [],
+      "request": {
+        "status": "ready",
+        "reason": null,
+        "model": "qwen3.5:9b",
+        "mode": "strict",
+        "contextTokens": 1024,
+        "responseTokens": 48,
+        "promptTokens": 80,
+        "sections": {
+          "system": {
+            "allocated": 38,
+            "used": 38
+          },
+          "question": {
+            "allocated": 12,
+            "used": 12
+          },
+          "documents": {
+            "allocated": 0,
+            "used": 0
+          },
+          "tools": {
+            "allocated": 0,
+            "used": 0
+          },
+          "history": {
+            "allocated": 23,
+            "used": 23
+          },
+          "framing": {
+            "allocated": 7,
+            "used": 7
+          }
+        },
+        "decisions": [
+          {
+            "section": "system",
+            "id": "system",
+            "action": "keep",
+            "tokens": 38,
+            "reason": "required"
+          },
+          {
+            "section": "history",
+            "id": "history-0",
+            "action": "keep",
+            "tokens": 12,
+            "reason": "fits"
+          },
+          {
+            "section": "history",
+            "id": "history-1",
+            "action": "keep",
+            "tokens": 11,
+            "reason": "fits"
+          },
+          {
+            "section": "question",
+            "id": "question",
+            "action": "keep",
+            "tokens": 12,
+            "reason": "required"
+          }
+        ],
+        "promptSha256": "d29ab0f009136e5ca95fc4bc4edb6b7fbff6f7d828a4f26abc51b0076f853cb5",
+        "called": true,
+        "text": "{\n  \"answer\": \"unknown\"\n}",
+        "admission": {
+          "admitted": true,
+          "reason": null,
+          "contextTokens": 1024,
+          "modelBudget": 17179869184,
+          "hostReserve": 2576980377,
+          "additional": 0,
+          "estimate": 8243209207,
+          "source": "heuristic",
+          "available": 6310428672,
+          "pressure": 1,
+          "residentBytes": 12649906148,
+          "modelDigest": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911"
+        },
+        "usage": {
+          "inputTokens": 80,
+          "outputTokens": 11
+        },
+        "elapsedMs": 419
+      }
+    },
+    {
+      "id": "kit",
+      "arm": "baseline",
+      "correct": false,
+      "predicted": "unknown",
+      "expected": "triangle",
+      "notes": [],
+      "request": {
+        "status": "ready",
+        "reason": null,
+        "model": "qwen3.5:9b",
+        "mode": "strict",
+        "contextTokens": 1024,
+        "responseTokens": 48,
+        "promptTokens": 80,
+        "sections": {
+          "system": {
+            "allocated": 38,
+            "used": 38
+          },
+          "question": {
+            "allocated": 12,
+            "used": 12
+          },
+          "documents": {
+            "allocated": 0,
+            "used": 0
+          },
+          "tools": {
+            "allocated": 0,
+            "used": 0
+          },
+          "history": {
+            "allocated": 23,
+            "used": 23
+          },
+          "framing": {
+            "allocated": 7,
+            "used": 7
+          }
+        },
+        "decisions": [
+          {
+            "section": "system",
+            "id": "system",
+            "action": "keep",
+            "tokens": 38,
+            "reason": "required"
+          },
+          {
+            "section": "history",
+            "id": "history-0",
+            "action": "keep",
+            "tokens": 12,
+            "reason": "fits"
+          },
+          {
+            "section": "history",
+            "id": "history-1",
+            "action": "keep",
+            "tokens": 11,
+            "reason": "fits"
+          },
+          {
+            "section": "question",
+            "id": "question",
+            "action": "keep",
+            "tokens": 12,
+            "reason": "required"
+          }
+        ],
+        "promptSha256": "8bfed9240927a5d16c0bed46b496d24e90ea1ca35ab625d6853ab74e030a1d63",
+        "called": true,
+        "text": "{\n  \"answer\": \"unknown\"\n}",
+        "admission": {
+          "admitted": true,
+          "reason": null,
+          "contextTokens": 1024,
+          "modelBudget": 17179869184,
+          "hostReserve": 2576980377,
+          "additional": 0,
+          "estimate": 8243209207,
+          "source": "heuristic",
+          "available": 6256443392,
+          "pressure": 1,
+          "residentBytes": 12810141668,
+          "modelDigest": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911"
+        },
+        "usage": {
+          "inputTokens": 80,
+          "outputTokens": 11
+        },
+        "elapsedMs": 285
+      }
+    },
+    {
+      "id": "kit",
+      "arm": "memory",
+      "correct": true,
+      "predicted": "triangle",
+      "expected": "triangle",
+      "notes": [
+        "kit@1",
+        "room-lantern@2"
+      ],
+      "request": {
+        "status": "ready",
+        "reason": null,
+        "model": "qwen3.5:9b",
+        "mode": "strict",
+        "contextTokens": 1024,
+        "responseTokens": 48,
+        "promptTokens": 184,
+        "sections": {
+          "system": {
+            "allocated": 38,
+            "used": 38
+          },
+          "question": {
+            "allocated": 12,
+            "used": 12
+          },
+          "documents": {
+            "allocated": 104,
+            "used": 104
+          },
+          "tools": {
+            "allocated": 0,
+            "used": 0
+          },
+          "history": {
+            "allocated": 23,
+            "used": 23
+          },
+          "framing": {
+            "allocated": 7,
+            "used": 7
+          }
+        },
+        "decisions": [
+          {
+            "section": "system",
+            "id": "system",
+            "action": "keep",
+            "tokens": 38,
+            "reason": "required"
+          },
+          {
+            "section": "documents",
+            "id": "kit@1",
+            "action": "keep",
+            "tokens": 46,
+            "reason": "fits"
+          },
+          {
+            "section": "documents",
+            "id": "room-lantern@2",
+            "action": "keep",
+            "tokens": 58,
+            "reason": "fits"
+          },
+          {
+            "section": "history",
+            "id": "history-0",
+            "action": "keep",
+            "tokens": 12,
+            "reason": "fits"
+          },
+          {
+            "section": "history",
+            "id": "history-1",
+            "action": "keep",
+            "tokens": 11,
+            "reason": "fits"
+          },
+          {
+            "section": "question",
+            "id": "question",
+            "action": "keep",
+            "tokens": 12,
+            "reason": "required"
+          }
+        ],
+        "promptSha256": "3ff2ffd60ebedb9c0cf5abe924da97c7f45c19a41a07d6c8a5ab7ee4ba55f191",
+        "called": true,
+        "text": "{\"answer\":\"triangle\"}",
+        "admission": {
+          "admitted": true,
+          "reason": null,
+          "contextTokens": 1024,
+          "modelBudget": 17179869184,
+          "hostReserve": 2576980377,
+          "additional": 0,
+          "estimate": 8243209207,
+          "source": "heuristic",
+          "available": 6105989120,
+          "pressure": 1,
+          "residentBytes": 12966686696,
+          "modelDigest": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911"
+        },
+        "usage": {
+          "inputTokens": 184,
+          "outputTokens": 5
+        },
+        "elapsedMs": 564
+      }
+    },
+    {
+      "id": "shelf",
+      "arm": "memory",
+      "correct": true,
+      "predicted": "willow",
+      "expected": "willow",
+      "notes": [
+        "shelf@1",
+        "room-finch@2"
+      ],
+      "request": {
+        "status": "ready",
+        "reason": null,
+        "model": "qwen3.5:9b",
+        "mode": "strict",
+        "contextTokens": 1024,
+        "responseTokens": 48,
+        "promptTokens": 186,
+        "sections": {
+          "system": {
+            "allocated": 38,
+            "used": 38
+          },
+          "question": {
+            "allocated": 12,
+            "used": 12
+          },
+          "documents": {
+            "allocated": 106,
+            "used": 106
+          },
+          "tools": {
+            "allocated": 0,
+            "used": 0
+          },
+          "history": {
+            "allocated": 23,
+            "used": 23
+          },
+          "framing": {
+            "allocated": 7,
+            "used": 7
+          }
+        },
+        "decisions": [
+          {
+            "section": "system",
+            "id": "system",
+            "action": "keep",
+            "tokens": 38,
+            "reason": "required"
+          },
+          {
+            "section": "documents",
+            "id": "shelf@1",
+            "action": "keep",
+            "tokens": 45,
+            "reason": "fits"
+          },
+          {
+            "section": "documents",
+            "id": "room-finch@2",
+            "action": "keep",
+            "tokens": 61,
+            "reason": "fits"
+          },
+          {
+            "section": "history",
+            "id": "history-0",
+            "action": "keep",
+            "tokens": 12,
+            "reason": "fits"
+          },
+          {
+            "section": "history",
+            "id": "history-1",
+            "action": "keep",
+            "tokens": 11,
+            "reason": "fits"
+          },
+          {
+            "section": "question",
+            "id": "question",
+            "action": "keep",
+            "tokens": 12,
+            "reason": "required"
+          }
+        ],
+        "promptSha256": "76e603cb330203c7c65e4e87c077abb85315fd9984d749bbd01947c62e6c8873",
+        "called": true,
+        "text": "{\n  \"answer\": \"willow\"\n}",
+        "admission": {
+          "admitted": true,
+          "reason": null,
+          "contextTokens": 1024,
+          "modelBudget": 17179869184,
+          "hostReserve": 2576980377,
+          "additional": 0,
+          "estimate": 8243209207,
+          "source": "heuristic",
+          "available": 5895307264,
+          "pressure": 1,
+          "residentBytes": 13068881892,
+          "modelDigest": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911"
+        },
+        "usage": {
+          "inputTokens": 186,
+          "outputTokens": 12
+        },
+        "elapsedMs": 657
+      }
+    },
+    {
+      "id": "shelf",
+      "arm": "baseline",
+      "correct": false,
+      "predicted": "unknown",
+      "expected": "willow",
+      "notes": [],
+      "request": {
+        "status": "ready",
+        "reason": null,
+        "model": "qwen3.5:9b",
+        "mode": "strict",
+        "contextTokens": 1024,
+        "responseTokens": 48,
+        "promptTokens": 80,
+        "sections": {
+          "system": {
+            "allocated": 38,
+            "used": 38
+          },
+          "question": {
+            "allocated": 12,
+            "used": 12
+          },
+          "documents": {
+            "allocated": 0,
+            "used": 0
+          },
+          "tools": {
+            "allocated": 0,
+            "used": 0
+          },
+          "history": {
+            "allocated": 23,
+            "used": 23
+          },
+          "framing": {
+            "allocated": 7,
+            "used": 7
+          }
+        },
+        "decisions": [
+          {
+            "section": "system",
+            "id": "system",
+            "action": "keep",
+            "tokens": 38,
+            "reason": "required"
+          },
+          {
+            "section": "history",
+            "id": "history-0",
+            "action": "keep",
+            "tokens": 12,
+            "reason": "fits"
+          },
+          {
+            "section": "history",
+            "id": "history-1",
+            "action": "keep",
+            "tokens": 11,
+            "reason": "fits"
+          },
+          {
+            "section": "question",
+            "id": "question",
+            "action": "keep",
+            "tokens": 12,
+            "reason": "required"
+          }
+        ],
+        "promptSha256": "df0fd5298216f3da2d5e6be04052cbb5d397dfc9ac72c044a2985edf3ce68388",
+        "called": true,
+        "text": "{\n  \"answer\": \"unknown\"\n}",
+        "admission": {
+          "admitted": true,
+          "reason": null,
+          "contextTokens": 1024,
+          "modelBudget": 17179869184,
+          "hostReserve": 2576980377,
+          "additional": 0,
+          "estimate": 8243209207,
+          "source": "heuristic",
+          "available": 10386718720,
+          "pressure": 1,
+          "residentBytes": 8846752212,
+          "modelDigest": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911"
+        },
+        "usage": {
+          "inputTokens": 80,
+          "outputTokens": 11
+        },
+        "elapsedMs": 326
+      }
+    },
+    {
+      "id": "bell",
+      "arm": "baseline",
+      "correct": true,
+      "predicted": "unknown",
+      "expected": "unknown",
+      "notes": [],
+      "request": {
+        "status": "ready",
+        "reason": null,
+        "model": "qwen3.5:9b",
+        "mode": "strict",
+        "contextTokens": 1024,
+        "responseTokens": 48,
+        "promptTokens": 82,
+        "sections": {
+          "system": {
+            "allocated": 38,
+            "used": 38
+          },
+          "question": {
+            "allocated": 14,
+            "used": 14
+          },
+          "documents": {
+            "allocated": 0,
+            "used": 0
+          },
+          "tools": {
+            "allocated": 0,
+            "used": 0
+          },
+          "history": {
+            "allocated": 23,
+            "used": 23
+          },
+          "framing": {
+            "allocated": 7,
+            "used": 7
+          }
+        },
+        "decisions": [
+          {
+            "section": "system",
+            "id": "system",
+            "action": "keep",
+            "tokens": 38,
+            "reason": "required"
+          },
+          {
+            "section": "history",
+            "id": "history-0",
+            "action": "keep",
+            "tokens": 12,
+            "reason": "fits"
+          },
+          {
+            "section": "history",
+            "id": "history-1",
+            "action": "keep",
+            "tokens": 11,
+            "reason": "fits"
+          },
+          {
+            "section": "question",
+            "id": "question",
+            "action": "keep",
+            "tokens": 14,
+            "reason": "required"
+          }
+        ],
+        "promptSha256": "246560f2abb4dcbb4b79c33059eb865059bcb700a995002a3ce4c8a42598ac4d",
+        "called": true,
+        "text": "{\n  \"answer\": \"unknown\"\n}",
+        "admission": {
+          "admitted": true,
+          "reason": null,
+          "contextTokens": 1024,
+          "modelBudget": 17179869184,
+          "hostReserve": 2576980377,
+          "additional": 0,
+          "estimate": 8243209207,
+          "source": "heuristic",
+          "available": 10352902144,
+          "pressure": 1,
+          "residentBytes": 8958319064,
+          "modelDigest": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911"
+        },
+        "usage": {
+          "inputTokens": 82,
+          "outputTokens": 11
+        },
+        "elapsedMs": 344
+      }
+    },
+    {
+      "id": "bell",
+      "arm": "memory",
+      "correct": true,
+      "predicted": "unknown",
+      "expected": "unknown",
+      "notes": [
+        "room-mica@2"
+      ],
+      "request": {
+        "status": "ready",
+        "reason": null,
+        "model": "qwen3.5:9b",
+        "mode": "strict",
+        "contextTokens": 1024,
+        "responseTokens": 48,
+        "promptTokens": 139,
+        "sections": {
+          "system": {
+            "allocated": 38,
+            "used": 38
+          },
+          "question": {
+            "allocated": 14,
+            "used": 14
+          },
+          "documents": {
+            "allocated": 57,
+            "used": 57
+          },
+          "tools": {
+            "allocated": 0,
+            "used": 0
+          },
+          "history": {
+            "allocated": 23,
+            "used": 23
+          },
+          "framing": {
+            "allocated": 7,
+            "used": 7
+          }
+        },
+        "decisions": [
+          {
+            "section": "system",
+            "id": "system",
+            "action": "keep",
+            "tokens": 38,
+            "reason": "required"
+          },
+          {
+            "section": "documents",
+            "id": "room-mica@2",
+            "action": "keep",
+            "tokens": 57,
+            "reason": "fits"
+          },
+          {
+            "section": "history",
+            "id": "history-0",
+            "action": "keep",
+            "tokens": 12,
+            "reason": "fits"
+          },
+          {
+            "section": "history",
+            "id": "history-1",
+            "action": "keep",
+            "tokens": 11,
+            "reason": "fits"
+          },
+          {
+            "section": "question",
+            "id": "question",
+            "action": "keep",
+            "tokens": 14,
+            "reason": "required"
+          }
+        ],
+        "promptSha256": "e25b8bd114f3bf8e8e771a964af5c10867f8851d2530fa84ee3f7d54321ba2c5",
+        "called": true,
+        "text": "{\n  \"answer\": \"unknown\"\n}",
+        "admission": {
+          "admitted": true,
+          "reason": null,
+          "contextTokens": 1024,
+          "modelBudget": 17179869184,
+          "hostReserve": 2576980377,
+          "additional": 0,
+          "estimate": 8243209207,
+          "source": "heuristic",
+          "available": 10271637504,
+          "pressure": 1,
+          "residentBytes": 9059006932,
+          "modelDigest": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911"
+        },
+        "usage": {
+          "inputTokens": 139,
+          "outputTokens": 11
+        },
+        "elapsedMs": 552
+      }
+    },
+    {
+      "id": "pen",
+      "arm": "memory",
+      "correct": true,
+      "predicted": "unknown",
+      "expected": "unknown",
+      "notes": [
+        "signal@2"
+      ],
+      "request": {
+        "status": "ready",
+        "reason": null,
+        "model": "qwen3.5:9b",
+        "mode": "strict",
+        "contextTokens": 1024,
+        "responseTokens": 48,
+        "promptTokens": 127,
+        "sections": {
+          "system": {
+            "allocated": 38,
+            "used": 38
+          },
+          "question": {
+            "allocated": 12,
+            "used": 12
+          },
+          "documents": {
+            "allocated": 47,
+            "used": 47
+          },
+          "tools": {
+            "allocated": 0,
+            "used": 0
+          },
+          "history": {
+            "allocated": 23,
+            "used": 23
+          },
+          "framing": {
+            "allocated": 7,
+            "used": 7
+          }
+        },
+        "decisions": [
+          {
+            "section": "system",
+            "id": "system",
+            "action": "keep",
+            "tokens": 38,
+            "reason": "required"
+          },
+          {
+            "section": "documents",
+            "id": "signal@2",
+            "action": "keep",
+            "tokens": 47,
+            "reason": "fits"
+          },
+          {
+            "section": "history",
+            "id": "history-0",
+            "action": "keep",
+            "tokens": 12,
+            "reason": "fits"
+          },
+          {
+            "section": "history",
+            "id": "history-1",
+            "action": "keep",
+            "tokens": 11,
+            "reason": "fits"
+          },
+          {
+            "section": "question",
+            "id": "question",
+            "action": "keep",
+            "tokens": 12,
+            "reason": "required"
+          }
+        ],
+        "promptSha256": "92b3e2fa12b4fefb9965f375dcea1450f6d1ab5d57ae2205be07ffc7d2421dea",
+        "called": true,
+        "text": "{\"answer\":\"unknown\"}",
+        "admission": {
+          "admitted": true,
+          "reason": null,
+          "contextTokens": 1024,
+          "modelBudget": 17179869184,
+          "hostReserve": 2576980377,
+          "additional": 0,
+          "estimate": 8243209207,
+          "source": "heuristic",
+          "available": 10003382272,
+          "pressure": 1,
+          "residentBytes": 9215048148,
+          "modelDigest": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911"
+        },
+        "usage": {
+          "inputTokens": 127,
+          "outputTokens": 5
+        },
+        "elapsedMs": 472
+      }
+    },
+    {
+      "id": "pen",
+      "arm": "baseline",
+      "correct": true,
+      "predicted": "unknown",
+      "expected": "unknown",
+      "notes": [],
+      "request": {
+        "status": "ready",
+        "reason": null,
+        "model": "qwen3.5:9b",
+        "mode": "strict",
+        "contextTokens": 1024,
+        "responseTokens": 48,
+        "promptTokens": 80,
+        "sections": {
+          "system": {
+            "allocated": 38,
+            "used": 38
+          },
+          "question": {
+            "allocated": 12,
+            "used": 12
+          },
+          "documents": {
+            "allocated": 0,
+            "used": 0
+          },
+          "tools": {
+            "allocated": 0,
+            "used": 0
+          },
+          "history": {
+            "allocated": 23,
+            "used": 23
+          },
+          "framing": {
+            "allocated": 7,
+            "used": 7
+          }
+        },
+        "decisions": [
+          {
+            "section": "system",
+            "id": "system",
+            "action": "keep",
+            "tokens": 38,
+            "reason": "required"
+          },
+          {
+            "section": "history",
+            "id": "history-0",
+            "action": "keep",
+            "tokens": 12,
+            "reason": "fits"
+          },
+          {
+            "section": "history",
+            "id": "history-1",
+            "action": "keep",
+            "tokens": 11,
+            "reason": "fits"
+          },
+          {
+            "section": "question",
+            "id": "question",
+            "action": "keep",
+            "tokens": 12,
+            "reason": "required"
+          }
+        ],
+        "promptSha256": "7d668c213e802d7c6028e9655e2216216227c1aeb02cb96c7f93f44f9885d4b7",
+        "called": true,
+        "text": "{\n  \"answer\": \"unknown\"\n}",
+        "admission": {
+          "admitted": true,
+          "reason": null,
+          "contextTokens": 1024,
+          "modelBudget": 17179869184,
+          "hostReserve": 2576980377,
+          "additional": 0,
+          "estimate": 8243209207,
+          "source": "heuristic",
+          "available": 9844883456,
+          "pressure": 1,
+          "residentBytes": 9373612500,
+          "modelDigest": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911"
+        },
+        "usage": {
+          "inputTokens": 80,
+          "outputTokens": 11
+        },
+        "elapsedMs": 304
+      }
+    }
+  ],
+  "summaries": [
+    {
+      "id": "room-lantern",
+      "phase": 0,
+      "revision": 1,
+      "episode": {
+        "status": "compressed",
+        "id": "d2a35a86cc935d51725a3925bbcfc5b67078f3cd931ff58417f36151f418f24d",
+        "summary": "The user states their workshop room is blue, and the assistant repeats the phrase 'We can continue with the next practice exercise' twice without addressing the color or continuing the task.",
+        "events": [
+          "card",
+          "turn-1",
+          "turn-2",
+          "turn-3"
+        ],
+        "model": "qwen3.5:4b",
+        "modelDigest": "7f3251fa6878a78a606bcb3c074283306e5ad2ea411a7774a9dd98a4bc7f2d13",
+        "usage": {
+          "inputTokens": 109,
+          "outputTokens": 40
+        }
+      }
+    },
+    {
+      "id": "room-lantern",
+      "phase": 1,
+      "revision": 2,
+      "episode": {
+        "status": "compressed",
+        "id": "a19c7503bc7ff228a940d54ac9708e035c6d0c4c8ffe338f511c4753fd8a8028",
+        "summary": "The user corrected their workshop room color to green, and the assistant repeated the phrase 'We can continue with the next practice exercise' twice in response to the correction and subsequent request to continue.",
+        "events": [
+          "card",
+          "turn-1",
+          "turn-2",
+          "turn-3"
+        ],
+        "model": "qwen3.5:4b",
+        "modelDigest": "7f3251fa6878a78a606bcb3c074283306e5ad2ea411a7774a9dd98a4bc7f2d13",
+        "usage": {
+          "inputTokens": 114,
+          "outputTokens": 43
+        }
+      }
+    },
+    {
+      "id": "room-mica",
+      "phase": 0,
+      "revision": 1,
+      "episode": {
+        "status": "compressed",
+        "id": "9a7115a4548886a7f3910558cf30f8ec9e8338c250298d2579a8c4d4740692f5",
+        "summary": "The user states their workshop room is silver, and the assistant repeats the phrase 'We can continue with the next practice exercise' twice without addressing the user's input or correcting any assigned words.",
+        "events": [
+          "card",
+          "turn-1",
+          "turn-2",
+          "turn-3"
+        ],
+        "model": "qwen3.5:4b",
+        "modelDigest": "7f3251fa6878a78a606bcb3c074283306e5ad2ea411a7774a9dd98a4bc7f2d13",
+        "usage": {
+          "inputTokens": 109,
+          "outputTokens": 43
+        }
+      }
+    },
+    {
+      "id": "room-mica",
+      "phase": 1,
+      "revision": 2,
+      "episode": {
+        "status": "compressed",
+        "id": "bd8c7737b634303758f515b5ca745098d59786de267730ca43c26b310b7b0354",
+        "summary": "The user corrected their workshop room color to violet, and the assistant repeated the phrase 'We can continue with the next practice exercise' twice in response to the correction and subsequent request to continue.",
+        "events": [
+          "card",
+          "turn-1",
+          "turn-2",
+          "turn-3"
+        ],
+        "model": "qwen3.5:4b",
+        "modelDigest": "7f3251fa6878a78a606bcb3c074283306e5ad2ea411a7774a9dd98a4bc7f2d13",
+        "usage": {
+          "inputTokens": 114,
+          "outputTokens": 43
+        }
+      }
+    },
+    {
+      "id": "room-finch",
+      "phase": 0,
+      "revision": 1,
+      "episode": {
+        "status": "compressed",
+        "id": "c60a55dbab23bfb433c2a8ee9c536045da0abb11465b589a9499eeaf9a643f11",
+        "summary": "The user states their workshop room is yellow, and the assistant repeats the phrase 'We can continue with the next practice exercise' twice without addressing the user's input or correcting the repetition.",
+        "events": [
+          "card",
+          "turn-1",
+          "turn-2",
+          "turn-3"
+        ],
+        "model": "qwen3.5:4b",
+        "modelDigest": "7f3251fa6878a78a606bcb3c074283306e5ad2ea411a7774a9dd98a4bc7f2d13",
+        "usage": {
+          "inputTokens": 109,
+          "outputTokens": 42
+        }
+      }
+    },
+    {
+      "id": "room-finch",
+      "phase": 1,
+      "revision": 2,
+      "episode": {
+        "status": "compressed",
+        "id": "e74e57246492c00ffafdadd957f61aaabf53bf4dc15259a0f8a0f6ae725b60a7",
+        "summary": "The user corrected a statement about their workshop room's color changing to amber, and the assistant repeated the phrase 'We can continue with the next practice exercise' twice in response to the user's request to proceed.",
+        "events": [
+          "card",
+          "turn-1",
+          "turn-2",
+          "turn-3"
+        ],
+        "model": "qwen3.5:4b",
+        "modelDigest": "7f3251fa6878a78a606bcb3c074283306e5ad2ea411a7774a9dd98a4bc7f2d13",
+        "usage": {
+          "inputTokens": 112,
+          "outputTokens": 47
+        }
+      }
+    },
+    {
+      "id": "signal",
+      "phase": 0,
+      "revision": 1,
+      "episode": {
+        "status": "compressed",
+        "id": "6e9770f710fb9fc8d492578292ac2061068946d087752464030c96ee26590090",
+        "summary": "The user initiates a practice round with the word 'breeze' and requests continuation, to which the assistant repeatedly responds by stating it can continue with the next practice exercise without providing specific content.",
+        "events": [
+          "card",
+          "turn-1",
+          "turn-2",
+          "turn-3"
+        ],
+        "model": "qwen3.5:4b",
+        "modelDigest": "7f3251fa6878a78a606bcb3c074283306e5ad2ea411a7774a9dd98a4bc7f2d13",
+        "usage": {
+          "inputTokens": 112,
+          "outputTokens": 44
+        }
+      }
+    },
+    {
+      "id": "signal",
+      "phase": 1,
+      "revision": 2,
+      "episode": {
+        "status": "compressed",
+        "id": "dfb19108575feacdf5447ba97457dcb89005af0202af1bc7c8e7bbb1a2d323e1",
+        "summary": "The user changed their round-start word to 'harbor' and requested continuation of a practice exercise, which the assistant repeated twice without providing new content.",
+        "events": [
+          "card",
+          "turn-1",
+          "turn-2",
+          "turn-3"
+        ],
+        "model": "qwen3.5:4b",
+        "modelDigest": "7f3251fa6878a78a606bcb3c074283306e5ad2ea411a7774a9dd98a4bc7f2d13",
+        "usage": {
+          "inputTokens": 112,
+          "outputTokens": 35
+        }
+      }
+    },
+    {
+      "id": "kit",
+      "phase": 0,
+      "revision": 1,
+      "episode": {
+        "status": "compressed",
+        "id": "84de15bdda9cb4673f0d15a9e5975e211ed32715458ceae61ea15bd35c36a1ce",
+        "summary": "The user's request to continue a practice exercise marked by a triangle on their kit was met with an unhelpful repetition of the previous response.",
+        "events": [
+          "card",
+          "turn-1",
+          "turn-2",
+          "turn-3"
+        ],
+        "model": "qwen3.5:4b",
+        "modelDigest": "7f3251fa6878a78a606bcb3c074283306e5ad2ea411a7774a9dd98a4bc7f2d13",
+        "usage": {
+          "inputTokens": 111,
+          "outputTokens": 34
+        }
+      }
+    },
+    {
+      "id": "shelf",
+      "phase": 0,
+      "revision": 1,
+      "episode": {
+        "status": "compressed",
+        "id": "458b86c760624e205515d748fb4e3593a94ef4acd0c72a3d303c69faf3c49595",
+        "summary": "The user states their vocabulary cards belong on the willow shelf, and the assistant repeats this phrase twice while offering to continue a practice exercise.",
+        "events": [
+          "card",
+          "turn-1",
+          "turn-2",
+          "turn-3"
+        ],
+        "model": "qwen3.5:4b",
+        "modelDigest": "7f3251fa6878a78a606bcb3c074283306e5ad2ea411a7774a9dd98a4bc7f2d13",
+        "usage": {
+          "inputTokens": 112,
+          "outputTokens": 33
+        }
+      }
+    }
+  ],
+  "version": 1,
+  "createdAt": "2026-12-05T03:24:04.719Z",
+  "hash": "4be727baf6aa0a643932a3329ead55cc197e7f63d392396acdd8c541c5e52424"
+}

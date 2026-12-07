@@ -1,0 +1,1975 @@
+{
+  "model": "MiniLM bi-encoder and cross-encoder on ONNX CPU",
+  "seed": 0,
+  "inputs": {
+    "corpusSha256": "89ddfcc6c8c6269d0e39efd22bafcf2a442d1160f63ffda6b6d4bd3b34d35bde",
+    "judgmentsSha256": "a640df17e2637360e2ad3750943dfab3f79913e8beb3079493782a2bcbfd4c38",
+    "models": {
+      "dense": {
+        "repo": "sentence-transformers/all-MiniLM-L6-v2",
+        "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+        "license": "Apache-2.0",
+        "files": {
+          "model.onnx": {
+            "path": "onnx/model_qint8_arm64.onnx",
+            "size": 23026053,
+            "sha256": "4278337fd0ff3c68bfb6291042cad8ab363e1d9fbc43dcb499fe91c871902474"
+          },
+          "tokenizer.json": {
+            "path": "tokenizer.json",
+            "size": 466247,
+            "sha256": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037"
+          }
+        }
+      },
+      "cross": {
+        "repo": "cross-encoder/ms-marco-MiniLM-L6-v2",
+        "revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+        "license": "Apache-2.0",
+        "files": {
+          "model.onnx": {
+            "path": "onnx/model.onnx",
+            "size": 91011230,
+            "sha256": "5d3e70fd0c9ff14b9b5169a51e957b7a9c74897afd0a35ce4bd318150c1d4d4a"
+          },
+          "tokenizer.json": {
+            "path": "tokenizer.json",
+            "size": 711396,
+            "sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66"
+          }
+        }
+      }
+    },
+    "k": 3,
+    "rerankPool": 5,
+    "rrfConstant": 60,
+    "baselineReceipt": "retrieval-2026-12-04T10-26-28-927Z-e57d9d34-2812-4eee-921e-da4e603864ca.json",
+    "baselineHash": "36734c1db6bcef2cb2e56ed6a34cb31d78c05e1bb768b97341bc1f0a7362d4b1"
+  },
+  "scores": {
+    "queries": 24,
+    "rankings": 96,
+    "exactMatches": 96,
+    "batchResponses": 96,
+    "identicalBatchResponses": 96,
+    "singleProcessPerQueryMs": 16321.77,
+    "oneBatchProcessMs": 659.17
+  },
+  "decision": "pass",
+  "rows": [
+    {
+      "case": "q01",
+      "scope": "lantern",
+      "mode": "bm25",
+      "ids": [
+        "la-light",
+        "la-reed",
+        "la-amber",
+        "la-vale",
+        "la-finch",
+        "la-ember",
+        "la-bell",
+        "la-vane",
+        "la-clock",
+        "la-pearl",
+        "la-slate",
+        "la-jade",
+        "la-fern",
+        "la-bronze",
+        "la-ash",
+        "la-moss",
+        "la-ledger"
+      ],
+      "match": true
+    },
+    {
+      "case": "q01",
+      "scope": "lantern",
+      "mode": "vector",
+      "ids": [
+        "la-light",
+        "la-reed",
+        "la-amber",
+        "la-finch",
+        "la-ember",
+        "la-vale",
+        "la-vane",
+        "la-clock",
+        "la-bell",
+        "la-pearl",
+        "la-slate",
+        "la-moss",
+        "la-ash",
+        "la-fern",
+        "la-jade",
+        "la-bronze",
+        "la-ledger"
+      ],
+      "match": true
+    },
+    {
+      "case": "q01",
+      "scope": "lantern",
+      "mode": "hybrid",
+      "ids": [
+        "la-light",
+        "la-reed",
+        "la-amber",
+        "la-finch",
+        "la-vale",
+        "la-ember",
+        "la-vane",
+        "la-bell",
+        "la-clock",
+        "la-pearl",
+        "la-slate",
+        "la-jade",
+        "la-fern",
+        "la-moss",
+        "la-ash",
+        "la-bronze",
+        "la-ledger"
+      ],
+      "match": true
+    },
+    {
+      "case": "q01",
+      "scope": "lantern",
+      "mode": "reranked",
+      "ids": [
+        "la-light",
+        "la-reed",
+        "la-finch",
+        "la-amber",
+        "la-vale"
+      ],
+      "match": true
+    },
+    {
+      "case": "q02",
+      "scope": "lantern",
+      "mode": "bm25",
+      "ids": [
+        "la-reed",
+        "la-light",
+        "la-finch",
+        "la-vale",
+        "la-ember",
+        "la-bell",
+        "la-vane",
+        "la-clock"
+      ],
+      "match": true
+    },
+    {
+      "case": "q02",
+      "scope": "lantern",
+      "mode": "vector",
+      "ids": [
+        "la-reed",
+        "la-vale",
+        "la-ember",
+        "la-finch",
+        "la-slate",
+        "la-light",
+        "la-fern",
+        "la-moss",
+        "la-ash",
+        "la-bell",
+        "la-bronze",
+        "la-amber",
+        "la-clock",
+        "la-ledger",
+        "la-pearl",
+        "la-jade",
+        "la-vane"
+      ],
+      "match": true
+    },
+    {
+      "case": "q02",
+      "scope": "lantern",
+      "mode": "hybrid",
+      "ids": [
+        "la-reed",
+        "la-vale",
+        "la-finch",
+        "la-light",
+        "la-ember",
+        "la-bell",
+        "la-clock",
+        "la-vane",
+        "la-slate",
+        "la-fern",
+        "la-moss",
+        "la-ash",
+        "la-bronze",
+        "la-amber",
+        "la-ledger",
+        "la-pearl",
+        "la-jade"
+      ],
+      "match": true
+    },
+    {
+      "case": "q02",
+      "scope": "lantern",
+      "mode": "reranked",
+      "ids": [
+        "la-reed",
+        "la-vale",
+        "la-finch",
+        "la-light",
+        "la-ember"
+      ],
+      "match": true
+    },
+    {
+      "case": "q03",
+      "scope": "lantern",
+      "mode": "bm25",
+      "ids": [
+        "la-fern",
+        "la-reed",
+        "la-slate",
+        "la-ash",
+        "la-moss",
+        "la-finch",
+        "la-vale",
+        "la-ember",
+        "la-amber",
+        "la-jade",
+        "la-pearl",
+        "la-bronze",
+        "la-ledger",
+        "la-bell",
+        "la-light",
+        "la-vane",
+        "la-clock"
+      ],
+      "match": true
+    },
+    {
+      "case": "q03",
+      "scope": "lantern",
+      "mode": "vector",
+      "ids": [
+        "la-fern",
+        "la-ash",
+        "la-moss",
+        "la-slate",
+        "la-reed",
+        "la-vale",
+        "la-ember",
+        "la-pearl",
+        "la-finch",
+        "la-bronze",
+        "la-bell",
+        "la-ledger",
+        "la-jade",
+        "la-vane",
+        "la-amber",
+        "la-light",
+        "la-clock"
+      ],
+      "match": true
+    },
+    {
+      "case": "q03",
+      "scope": "lantern",
+      "mode": "hybrid",
+      "ids": [
+        "la-fern",
+        "la-ash",
+        "la-reed",
+        "la-slate",
+        "la-moss",
+        "la-vale",
+        "la-finch",
+        "la-ember",
+        "la-pearl",
+        "la-bronze",
+        "la-jade",
+        "la-amber",
+        "la-bell",
+        "la-ledger",
+        "la-vane",
+        "la-light",
+        "la-clock"
+      ],
+      "match": true
+    },
+    {
+      "case": "q03",
+      "scope": "lantern",
+      "mode": "reranked",
+      "ids": [
+        "la-fern",
+        "la-reed",
+        "la-slate",
+        "la-moss",
+        "la-ash"
+      ],
+      "match": true
+    },
+    {
+      "case": "q04",
+      "scope": "lantern",
+      "mode": "bm25",
+      "ids": [
+        "la-amber",
+        "la-light",
+        "la-jade",
+        "la-pearl",
+        "la-bronze",
+        "la-ledger",
+        "la-slate",
+        "la-fern",
+        "la-reed",
+        "la-vane",
+        "la-ash",
+        "la-clock",
+        "la-moss",
+        "la-bell",
+        "la-vale"
+      ],
+      "match": true
+    },
+    {
+      "case": "q04",
+      "scope": "lantern",
+      "mode": "vector",
+      "ids": [
+        "la-amber",
+        "la-pearl",
+        "la-light",
+        "la-bronze",
+        "la-moss",
+        "la-jade",
+        "la-bell",
+        "la-reed",
+        "la-clock",
+        "la-ledger",
+        "la-slate",
+        "la-ash",
+        "la-vale",
+        "la-ember",
+        "la-vane",
+        "la-fern",
+        "la-finch"
+      ],
+      "match": true
+    },
+    {
+      "case": "q04",
+      "scope": "lantern",
+      "mode": "hybrid",
+      "ids": [
+        "la-amber",
+        "la-light",
+        "la-pearl",
+        "la-jade",
+        "la-bronze",
+        "la-ledger",
+        "la-reed",
+        "la-moss",
+        "la-slate",
+        "la-bell",
+        "la-clock",
+        "la-ash",
+        "la-fern",
+        "la-vane",
+        "la-vale",
+        "la-ember",
+        "la-finch"
+      ],
+      "match": true
+    },
+    {
+      "case": "q04",
+      "scope": "lantern",
+      "mode": "reranked",
+      "ids": [
+        "la-amber",
+        "la-light",
+        "la-jade",
+        "la-pearl",
+        "la-bronze"
+      ],
+      "match": true
+    },
+    {
+      "case": "q05",
+      "scope": "lantern",
+      "mode": "bm25",
+      "ids": [
+        "la-bell",
+        "la-ember",
+        "la-light",
+        "la-vane",
+        "la-clock",
+        "la-pearl",
+        "la-slate",
+        "la-jade",
+        "la-fern",
+        "la-bronze",
+        "la-reed",
+        "la-amber",
+        "la-ash",
+        "la-moss",
+        "la-ledger",
+        "la-vale"
+      ],
+      "match": true
+    },
+    {
+      "case": "q05",
+      "scope": "lantern",
+      "mode": "vector",
+      "ids": [
+        "la-bell",
+        "la-finch",
+        "la-vane",
+        "la-ember",
+        "la-light",
+        "la-clock",
+        "la-bronze",
+        "la-pearl",
+        "la-reed",
+        "la-vale",
+        "la-jade",
+        "la-moss",
+        "la-slate",
+        "la-fern",
+        "la-ash",
+        "la-amber",
+        "la-ledger"
+      ],
+      "match": true
+    },
+    {
+      "case": "q05",
+      "scope": "lantern",
+      "mode": "hybrid",
+      "ids": [
+        "la-bell",
+        "la-ember",
+        "la-vane",
+        "la-light",
+        "la-clock",
+        "la-pearl",
+        "la-bronze",
+        "la-jade",
+        "la-slate",
+        "la-reed",
+        "la-fern",
+        "la-vale",
+        "la-moss",
+        "la-amber",
+        "la-ash",
+        "la-ledger",
+        "la-finch"
+      ],
+      "match": true
+    },
+    {
+      "case": "q05",
+      "scope": "lantern",
+      "mode": "reranked",
+      "ids": [
+        "la-bell",
+        "la-light",
+        "la-vane",
+        "la-ember",
+        "la-clock"
+      ],
+      "match": true
+    },
+    {
+      "case": "q06",
+      "scope": "lantern",
+      "mode": "bm25",
+      "ids": [
+        "la-ember",
+        "la-vale",
+        "la-bell",
+        "la-finch",
+        "la-reed",
+        "la-light",
+        "la-vane",
+        "la-clock"
+      ],
+      "match": true
+    },
+    {
+      "case": "q06",
+      "scope": "lantern",
+      "mode": "vector",
+      "ids": [
+        "la-ember",
+        "la-vale",
+        "la-reed",
+        "la-finch",
+        "la-bell",
+        "la-ash",
+        "la-pearl",
+        "la-bronze",
+        "la-amber",
+        "la-clock",
+        "la-moss",
+        "la-jade",
+        "la-light",
+        "la-ledger",
+        "la-vane",
+        "la-fern",
+        "la-slate"
+      ],
+      "match": true
+    },
+    {
+      "case": "q06",
+      "scope": "lantern",
+      "mode": "hybrid",
+      "ids": [
+        "la-ember",
+        "la-vale",
+        "la-bell",
+        "la-reed",
+        "la-finch",
+        "la-clock",
+        "la-light",
+        "la-vane",
+        "la-ash",
+        "la-pearl",
+        "la-bronze",
+        "la-amber",
+        "la-moss",
+        "la-jade",
+        "la-ledger",
+        "la-fern",
+        "la-slate"
+      ],
+      "match": true
+    },
+    {
+      "case": "q06",
+      "scope": "lantern",
+      "mode": "reranked",
+      "ids": [
+        "la-ember",
+        "la-finch",
+        "la-bell",
+        "la-vale",
+        "la-reed"
+      ],
+      "match": true
+    },
+    {
+      "case": "q07",
+      "scope": "lantern",
+      "mode": "bm25",
+      "ids": [
+        "la-slate",
+        "la-moss",
+        "la-bronze",
+        "la-fern",
+        "la-ash",
+        "la-reed",
+        "la-vale",
+        "la-amber",
+        "la-pearl",
+        "la-jade",
+        "la-light",
+        "la-vane",
+        "la-clock",
+        "la-ledger",
+        "la-bell",
+        "la-finch",
+        "la-ember"
+      ],
+      "match": true
+    },
+    {
+      "case": "q07",
+      "scope": "lantern",
+      "mode": "vector",
+      "ids": [
+        "la-slate",
+        "la-ash",
+        "la-fern",
+        "la-moss",
+        "la-reed",
+        "la-ember",
+        "la-vale",
+        "la-finch",
+        "la-pearl",
+        "la-jade",
+        "la-bronze",
+        "la-ledger",
+        "la-bell",
+        "la-vane",
+        "la-clock",
+        "la-amber",
+        "la-light"
+      ],
+      "match": true
+    },
+    {
+      "case": "q07",
+      "scope": "lantern",
+      "mode": "hybrid",
+      "ids": [
+        "la-slate",
+        "la-moss",
+        "la-ash",
+        "la-fern",
+        "la-reed",
+        "la-bronze",
+        "la-vale",
+        "la-pearl",
+        "la-jade",
+        "la-ember",
+        "la-amber",
+        "la-finch",
+        "la-ledger",
+        "la-vane",
+        "la-light",
+        "la-bell",
+        "la-clock"
+      ],
+      "match": true
+    },
+    {
+      "case": "q07",
+      "scope": "lantern",
+      "mode": "reranked",
+      "ids": [
+        "la-slate",
+        "la-moss",
+        "la-ash",
+        "la-fern",
+        "la-reed"
+      ],
+      "match": true
+    },
+    {
+      "case": "q08",
+      "scope": "lantern",
+      "mode": "bm25",
+      "ids": [
+        "la-bell",
+        "la-amber",
+        "la-ember",
+        "la-bronze",
+        "la-slate",
+        "la-pearl",
+        "la-jade",
+        "la-fern",
+        "la-reed",
+        "la-ash",
+        "la-moss",
+        "la-light",
+        "la-vane",
+        "la-clock",
+        "la-vale",
+        "la-ledger",
+        "la-finch"
+      ],
+      "match": true
+    },
+    {
+      "case": "q08",
+      "scope": "lantern",
+      "mode": "vector",
+      "ids": [
+        "la-bronze",
+        "la-bell",
+        "la-pearl",
+        "la-amber",
+        "la-jade",
+        "la-ember",
+        "la-vale",
+        "la-moss",
+        "la-vane",
+        "la-finch",
+        "la-light",
+        "la-reed",
+        "la-clock",
+        "la-ledger",
+        "la-ash",
+        "la-fern",
+        "la-slate"
+      ],
+      "match": true
+    },
+    {
+      "case": "q08",
+      "scope": "lantern",
+      "mode": "hybrid",
+      "ids": [
+        "la-bell",
+        "la-bronze",
+        "la-amber",
+        "la-ember",
+        "la-pearl",
+        "la-jade",
+        "la-moss",
+        "la-reed",
+        "la-slate",
+        "la-vale",
+        "la-vane",
+        "la-light",
+        "la-fern",
+        "la-ash",
+        "la-finch",
+        "la-clock",
+        "la-ledger"
+      ],
+      "match": true
+    },
+    {
+      "case": "q08",
+      "scope": "lantern",
+      "mode": "reranked",
+      "ids": [
+        "la-bell",
+        "la-bronze",
+        "la-amber",
+        "la-pearl",
+        "la-ember"
+      ],
+      "match": true
+    },
+    {
+      "case": "q09",
+      "scope": "lantern",
+      "mode": "bm25",
+      "ids": [
+        "la-clock",
+        "la-pearl",
+        "la-light",
+        "la-vane",
+        "la-slate",
+        "la-jade",
+        "la-fern",
+        "la-bronze",
+        "la-reed",
+        "la-amber",
+        "la-ash",
+        "la-moss",
+        "la-ledger",
+        "la-bell",
+        "la-vale"
+      ],
+      "match": true
+    },
+    {
+      "case": "q09",
+      "scope": "lantern",
+      "mode": "vector",
+      "ids": [
+        "la-clock",
+        "la-pearl",
+        "la-finch",
+        "la-vane",
+        "la-jade",
+        "la-vale",
+        "la-ember",
+        "la-slate",
+        "la-bell",
+        "la-bronze",
+        "la-moss",
+        "la-ash",
+        "la-ledger",
+        "la-reed",
+        "la-amber",
+        "la-fern",
+        "la-light"
+      ],
+      "match": true
+    },
+    {
+      "case": "q09",
+      "scope": "lantern",
+      "mode": "hybrid",
+      "ids": [
+        "la-clock",
+        "la-pearl",
+        "la-vane",
+        "la-jade",
+        "la-slate",
+        "la-bronze",
+        "la-light",
+        "la-vale",
+        "la-fern",
+        "la-bell",
+        "la-reed",
+        "la-ash",
+        "la-moss",
+        "la-amber",
+        "la-ledger",
+        "la-finch",
+        "la-ember"
+      ],
+      "match": true
+    },
+    {
+      "case": "q09",
+      "scope": "lantern",
+      "mode": "reranked",
+      "ids": [
+        "la-clock",
+        "la-pearl",
+        "la-vane",
+        "la-jade",
+        "la-slate"
+      ],
+      "match": true
+    },
+    {
+      "case": "q10",
+      "scope": "lantern",
+      "mode": "bm25",
+      "ids": [
+        "la-vale",
+        "la-reed"
+      ],
+      "match": true
+    },
+    {
+      "case": "q10",
+      "scope": "lantern",
+      "mode": "vector",
+      "ids": [
+        "la-vale",
+        "la-clock",
+        "la-ledger",
+        "la-bell",
+        "la-reed",
+        "la-fern",
+        "la-ash",
+        "la-ember",
+        "la-finch",
+        "la-pearl",
+        "la-slate",
+        "la-moss",
+        "la-vane",
+        "la-bronze",
+        "la-jade",
+        "la-light",
+        "la-amber"
+      ],
+      "match": true
+    },
+    {
+      "case": "q10",
+      "scope": "lantern",
+      "mode": "hybrid",
+      "ids": [
+        "la-vale",
+        "la-reed",
+        "la-clock",
+        "la-ledger",
+        "la-bell",
+        "la-fern",
+        "la-ash",
+        "la-ember",
+        "la-finch",
+        "la-pearl",
+        "la-slate",
+        "la-moss",
+        "la-vane",
+        "la-bronze",
+        "la-jade",
+        "la-light",
+        "la-amber"
+      ],
+      "match": true
+    },
+    {
+      "case": "q10",
+      "scope": "lantern",
+      "mode": "reranked",
+      "ids": [
+        "la-vale",
+        "la-reed",
+        "la-clock",
+        "la-ledger",
+        "la-bell"
+      ],
+      "match": true
+    },
+    {
+      "case": "q11",
+      "scope": "lantern",
+      "mode": "bm25",
+      "ids": [
+        "la-moss",
+        "la-reed",
+        "la-slate",
+        "la-ash",
+        "la-fern",
+        "la-finch",
+        "la-vale",
+        "la-ember",
+        "la-amber",
+        "la-jade",
+        "la-pearl",
+        "la-bronze",
+        "la-ledger",
+        "la-bell",
+        "la-light",
+        "la-vane",
+        "la-clock"
+      ],
+      "match": true
+    },
+    {
+      "case": "q11",
+      "scope": "lantern",
+      "mode": "vector",
+      "ids": [
+        "la-moss",
+        "la-ash",
+        "la-fern",
+        "la-pearl",
+        "la-slate",
+        "la-vale",
+        "la-ledger",
+        "la-jade",
+        "la-finch",
+        "la-ember",
+        "la-reed",
+        "la-clock",
+        "la-bronze",
+        "la-bell",
+        "la-vane",
+        "la-amber",
+        "la-light"
+      ],
+      "match": true
+    },
+    {
+      "case": "q11",
+      "scope": "lantern",
+      "mode": "hybrid",
+      "ids": [
+        "la-moss",
+        "la-ash",
+        "la-fern",
+        "la-slate",
+        "la-reed",
+        "la-vale",
+        "la-pearl",
+        "la-finch",
+        "la-ember",
+        "la-jade",
+        "la-ledger",
+        "la-amber",
+        "la-bronze",
+        "la-bell",
+        "la-clock",
+        "la-vane",
+        "la-light"
+      ],
+      "match": true
+    },
+    {
+      "case": "q11",
+      "scope": "lantern",
+      "mode": "reranked",
+      "ids": [
+        "la-moss",
+        "la-ash",
+        "la-slate",
+        "la-fern",
+        "la-reed"
+      ],
+      "match": true
+    },
+    {
+      "case": "q12",
+      "scope": "lantern",
+      "mode": "bm25",
+      "ids": [
+        "la-pearl",
+        "la-clock",
+        "la-jade",
+        "la-bronze",
+        "la-amber",
+        "la-slate",
+        "la-fern",
+        "la-reed",
+        "la-ash",
+        "la-moss",
+        "la-light",
+        "la-vane",
+        "la-bell",
+        "la-vale",
+        "la-ledger",
+        "la-finch",
+        "la-ember"
+      ],
+      "match": true
+    },
+    {
+      "case": "q12",
+      "scope": "lantern",
+      "mode": "vector",
+      "ids": [
+        "la-pearl",
+        "la-clock",
+        "la-bronze",
+        "la-jade",
+        "la-amber",
+        "la-moss",
+        "la-finch",
+        "la-vale",
+        "la-bell",
+        "la-ledger",
+        "la-ash",
+        "la-vane",
+        "la-fern",
+        "la-slate",
+        "la-ember",
+        "la-reed",
+        "la-light"
+      ],
+      "match": true
+    },
+    {
+      "case": "q12",
+      "scope": "lantern",
+      "mode": "hybrid",
+      "ids": [
+        "la-pearl",
+        "la-clock",
+        "la-bronze",
+        "la-jade",
+        "la-amber",
+        "la-moss",
+        "la-slate",
+        "la-fern",
+        "la-ash",
+        "la-vale",
+        "la-bell",
+        "la-finch",
+        "la-reed",
+        "la-vane",
+        "la-ledger",
+        "la-light",
+        "la-ember"
+      ],
+      "match": true
+    },
+    {
+      "case": "q12",
+      "scope": "lantern",
+      "mode": "reranked",
+      "ids": [
+        "la-pearl",
+        "la-bronze",
+        "la-clock",
+        "la-jade",
+        "la-amber"
+      ],
+      "match": true
+    },
+    {
+      "case": "q13",
+      "scope": "lantern",
+      "mode": "bm25",
+      "ids": [
+        "la-vane",
+        "la-jade",
+        "la-finch",
+        "la-pearl",
+        "la-slate",
+        "la-fern",
+        "la-bronze",
+        "la-reed",
+        "la-amber",
+        "la-light",
+        "la-ash",
+        "la-clock",
+        "la-moss",
+        "la-ledger",
+        "la-bell",
+        "la-vale"
+      ],
+      "match": true
+    },
+    {
+      "case": "q13",
+      "scope": "lantern",
+      "mode": "vector",
+      "ids": [
+        "la-vane",
+        "la-jade",
+        "la-finch",
+        "la-clock",
+        "la-bell",
+        "la-pearl",
+        "la-bronze",
+        "la-ash",
+        "la-moss",
+        "la-light",
+        "la-slate",
+        "la-ember",
+        "la-fern",
+        "la-ledger",
+        "la-amber",
+        "la-reed",
+        "la-vale"
+      ],
+      "match": true
+    },
+    {
+      "case": "q13",
+      "scope": "lantern",
+      "mode": "hybrid",
+      "ids": [
+        "la-vane",
+        "la-jade",
+        "la-finch",
+        "la-pearl",
+        "la-bronze",
+        "la-clock",
+        "la-slate",
+        "la-fern",
+        "la-ash",
+        "la-bell",
+        "la-light",
+        "la-moss",
+        "la-reed",
+        "la-amber",
+        "la-ledger",
+        "la-vale",
+        "la-ember"
+      ],
+      "match": true
+    },
+    {
+      "case": "q13",
+      "scope": "lantern",
+      "mode": "reranked",
+      "ids": [
+        "la-vane",
+        "la-jade",
+        "la-finch",
+        "la-pearl",
+        "la-bronze"
+      ],
+      "match": true
+    },
+    {
+      "case": "q14",
+      "scope": "lantern",
+      "mode": "bm25",
+      "ids": [
+        "la-finch",
+        "la-vale",
+        "la-reed",
+        "la-jade",
+        "la-vane",
+        "la-ember",
+        "la-bell",
+        "la-light",
+        "la-clock"
+      ],
+      "match": true
+    },
+    {
+      "case": "q14",
+      "scope": "lantern",
+      "mode": "vector",
+      "ids": [
+        "la-finch",
+        "la-clock",
+        "la-ember",
+        "la-jade",
+        "la-vane",
+        "la-vale",
+        "la-bell",
+        "la-reed",
+        "la-slate",
+        "la-pearl",
+        "la-ash",
+        "la-moss",
+        "la-bronze",
+        "la-light",
+        "la-fern",
+        "la-ledger",
+        "la-amber"
+      ],
+      "match": true
+    },
+    {
+      "case": "q14",
+      "scope": "lantern",
+      "mode": "hybrid",
+      "ids": [
+        "la-finch",
+        "la-vale",
+        "la-jade",
+        "la-ember",
+        "la-vane",
+        "la-clock",
+        "la-reed",
+        "la-bell",
+        "la-light",
+        "la-slate",
+        "la-pearl",
+        "la-ash",
+        "la-moss",
+        "la-bronze",
+        "la-fern",
+        "la-ledger",
+        "la-amber"
+      ],
+      "match": true
+    },
+    {
+      "case": "q14",
+      "scope": "lantern",
+      "mode": "reranked",
+      "ids": [
+        "la-finch",
+        "la-vane",
+        "la-vale",
+        "la-ember",
+        "la-jade"
+      ],
+      "match": true
+    },
+    {
+      "case": "q15",
+      "scope": "lantern",
+      "mode": "bm25",
+      "ids": [
+        "la-ash",
+        "la-moss",
+        "la-finch",
+        "la-slate",
+        "la-fern",
+        "la-vale",
+        "la-ember",
+        "la-reed",
+        "la-ledger"
+      ],
+      "match": true
+    },
+    {
+      "case": "q15",
+      "scope": "lantern",
+      "mode": "vector",
+      "ids": [
+        "la-ash",
+        "la-fern",
+        "la-moss",
+        "la-slate",
+        "la-finch",
+        "la-vale",
+        "la-reed",
+        "la-ember",
+        "la-jade",
+        "la-vane",
+        "la-bell",
+        "la-ledger",
+        "la-pearl",
+        "la-clock",
+        "la-light",
+        "la-bronze",
+        "la-amber"
+      ],
+      "match": true
+    },
+    {
+      "case": "q15",
+      "scope": "lantern",
+      "mode": "hybrid",
+      "ids": [
+        "la-ash",
+        "la-moss",
+        "la-fern",
+        "la-finch",
+        "la-slate",
+        "la-vale",
+        "la-ember",
+        "la-reed",
+        "la-ledger",
+        "la-jade",
+        "la-vane",
+        "la-bell",
+        "la-pearl",
+        "la-clock",
+        "la-light",
+        "la-bronze",
+        "la-amber"
+      ],
+      "match": true
+    },
+    {
+      "case": "q15",
+      "scope": "lantern",
+      "mode": "reranked",
+      "ids": [
+        "la-ash",
+        "la-fern",
+        "la-moss",
+        "la-finch",
+        "la-slate"
+      ],
+      "match": true
+    },
+    {
+      "case": "q16",
+      "scope": "lantern",
+      "mode": "bm25",
+      "ids": [
+        "la-jade",
+        "la-vane",
+        "la-pearl",
+        "la-finch",
+        "la-bronze",
+        "la-fern",
+        "la-ledger",
+        "la-amber",
+        "la-clock",
+        "la-slate",
+        "la-reed",
+        "la-light",
+        "la-ash",
+        "la-moss",
+        "la-bell",
+        "la-vale"
+      ],
+      "match": true
+    },
+    {
+      "case": "q16",
+      "scope": "lantern",
+      "mode": "vector",
+      "ids": [
+        "la-jade",
+        "la-pearl",
+        "la-vane",
+        "la-finch",
+        "la-ash",
+        "la-moss",
+        "la-clock",
+        "la-bronze",
+        "la-slate",
+        "la-bell",
+        "la-ember",
+        "la-fern",
+        "la-amber",
+        "la-vale",
+        "la-reed",
+        "la-ledger",
+        "la-light"
+      ],
+      "match": true
+    },
+    {
+      "case": "q16",
+      "scope": "lantern",
+      "mode": "hybrid",
+      "ids": [
+        "la-jade",
+        "la-pearl",
+        "la-vane",
+        "la-finch",
+        "la-bronze",
+        "la-clock",
+        "la-ash",
+        "la-fern",
+        "la-slate",
+        "la-moss",
+        "la-amber",
+        "la-ledger",
+        "la-bell",
+        "la-reed",
+        "la-light",
+        "la-vale",
+        "la-ember"
+      ],
+      "match": true
+    },
+    {
+      "case": "q16",
+      "scope": "lantern",
+      "mode": "reranked",
+      "ids": [
+        "la-jade",
+        "la-pearl",
+        "la-vane",
+        "la-finch",
+        "la-bronze"
+      ],
+      "match": true
+    },
+    {
+      "case": "q17",
+      "scope": "lantern",
+      "mode": "bm25",
+      "ids": [
+        "la-ledger",
+        "la-amber",
+        "la-fern",
+        "la-clock",
+        "la-jade",
+        "la-pearl",
+        "la-bronze",
+        "la-slate",
+        "la-reed",
+        "la-ash",
+        "la-moss",
+        "la-light",
+        "la-vane",
+        "la-bell",
+        "la-vale",
+        "la-finch",
+        "la-ember"
+      ],
+      "match": true
+    },
+    {
+      "case": "q17",
+      "scope": "lantern",
+      "mode": "vector",
+      "ids": [
+        "la-ledger",
+        "la-bronze",
+        "la-pearl",
+        "la-vale",
+        "la-jade",
+        "la-moss",
+        "la-clock",
+        "la-amber",
+        "la-ember",
+        "la-bell",
+        "la-slate",
+        "la-finch",
+        "la-ash",
+        "la-reed",
+        "la-fern",
+        "la-light",
+        "la-vane"
+      ],
+      "match": true
+    },
+    {
+      "case": "q17",
+      "scope": "lantern",
+      "mode": "hybrid",
+      "ids": [
+        "la-ledger",
+        "la-bronze",
+        "la-pearl",
+        "la-amber",
+        "la-jade",
+        "la-clock",
+        "la-moss",
+        "la-fern",
+        "la-vale",
+        "la-slate",
+        "la-reed",
+        "la-ash",
+        "la-bell",
+        "la-ember",
+        "la-finch",
+        "la-light",
+        "la-vane"
+      ],
+      "match": true
+    },
+    {
+      "case": "q17",
+      "scope": "lantern",
+      "mode": "reranked",
+      "ids": [
+        "la-ledger",
+        "la-bronze",
+        "la-amber",
+        "la-pearl",
+        "la-jade"
+      ],
+      "match": true
+    },
+    {
+      "case": "q18",
+      "scope": "mica",
+      "mode": "bm25",
+      "ids": [
+        "mi-light",
+        "mi-clear",
+        "mi-lake",
+        "mi-ledger",
+        "mi-cove"
+      ],
+      "match": true
+    },
+    {
+      "case": "q18",
+      "scope": "mica",
+      "mode": "vector",
+      "ids": [
+        "mi-light",
+        "mi-lake",
+        "mi-clear",
+        "mi-cove",
+        "mi-ledger"
+      ],
+      "match": true
+    },
+    {
+      "case": "q18",
+      "scope": "mica",
+      "mode": "hybrid",
+      "ids": [
+        "mi-light",
+        "mi-clear",
+        "mi-lake",
+        "mi-cove",
+        "mi-ledger"
+      ],
+      "match": true
+    },
+    {
+      "case": "q18",
+      "scope": "mica",
+      "mode": "reranked",
+      "ids": [
+        "mi-light",
+        "mi-lake",
+        "mi-clear",
+        "mi-cove",
+        "mi-ledger"
+      ],
+      "match": true
+    },
+    {
+      "case": "q19",
+      "scope": "mica",
+      "mode": "bm25",
+      "ids": [
+        "mi-clear",
+        "mi-ledger",
+        "mi-light",
+        "mi-cove",
+        "mi-lake"
+      ],
+      "match": true
+    },
+    {
+      "case": "q19",
+      "scope": "mica",
+      "mode": "vector",
+      "ids": [
+        "mi-clear",
+        "mi-light",
+        "mi-ledger",
+        "mi-cove",
+        "mi-lake"
+      ],
+      "match": true
+    },
+    {
+      "case": "q19",
+      "scope": "mica",
+      "mode": "hybrid",
+      "ids": [
+        "mi-clear",
+        "mi-ledger",
+        "mi-light",
+        "mi-cove",
+        "mi-lake"
+      ],
+      "match": true
+    },
+    {
+      "case": "q19",
+      "scope": "mica",
+      "mode": "reranked",
+      "ids": [
+        "mi-clear",
+        "mi-light",
+        "mi-cove",
+        "mi-lake",
+        "mi-ledger"
+      ],
+      "match": true
+    },
+    {
+      "case": "q20",
+      "scope": "mica",
+      "mode": "bm25",
+      "ids": [
+        "mi-ledger",
+        "mi-clear",
+        "mi-cove",
+        "mi-lake",
+        "mi-light"
+      ],
+      "match": true
+    },
+    {
+      "case": "q20",
+      "scope": "mica",
+      "mode": "vector",
+      "ids": [
+        "mi-ledger",
+        "mi-clear",
+        "mi-cove",
+        "mi-light",
+        "mi-lake"
+      ],
+      "match": true
+    },
+    {
+      "case": "q20",
+      "scope": "mica",
+      "mode": "hybrid",
+      "ids": [
+        "mi-ledger",
+        "mi-clear",
+        "mi-cove",
+        "mi-lake",
+        "mi-light"
+      ],
+      "match": true
+    },
+    {
+      "case": "q20",
+      "scope": "mica",
+      "mode": "reranked",
+      "ids": [
+        "mi-ledger",
+        "mi-clear",
+        "mi-cove",
+        "mi-lake",
+        "mi-light"
+      ],
+      "match": true
+    },
+    {
+      "case": "q21",
+      "scope": "lantern",
+      "mode": "bm25",
+      "ids": [
+        "la-amber",
+        "la-light",
+        "la-bell",
+        "la-vane",
+        "la-clock",
+        "la-vale",
+        "la-ember",
+        "la-ledger",
+        "la-jade",
+        "la-pearl",
+        "la-bronze",
+        "la-slate",
+        "la-fern",
+        "la-reed",
+        "la-ash",
+        "la-moss"
+      ],
+      "match": true
+    },
+    {
+      "case": "q21",
+      "scope": "lantern",
+      "mode": "vector",
+      "ids": [
+        "la-amber",
+        "la-light",
+        "la-pearl",
+        "la-reed",
+        "la-clock",
+        "la-ledger",
+        "la-vale",
+        "la-ember",
+        "la-bell",
+        "la-bronze",
+        "la-vane",
+        "la-finch",
+        "la-ash",
+        "la-moss",
+        "la-jade",
+        "la-fern",
+        "la-slate"
+      ],
+      "match": true
+    },
+    {
+      "case": "q21",
+      "scope": "lantern",
+      "mode": "hybrid",
+      "ids": [
+        "la-amber",
+        "la-light",
+        "la-clock",
+        "la-bell",
+        "la-pearl",
+        "la-vale",
+        "la-ledger",
+        "la-vane",
+        "la-ember",
+        "la-reed",
+        "la-bronze",
+        "la-jade",
+        "la-ash",
+        "la-slate",
+        "la-fern",
+        "la-moss",
+        "la-finch"
+      ],
+      "match": true
+    },
+    {
+      "case": "q21",
+      "scope": "lantern",
+      "mode": "reranked",
+      "ids": [
+        "la-amber",
+        "la-light",
+        "la-clock",
+        "la-bell",
+        "la-pearl"
+      ],
+      "match": true
+    },
+    {
+      "case": "q22",
+      "scope": "lantern",
+      "mode": "bm25",
+      "ids": [
+        "la-clock",
+        "la-pearl",
+        "la-ledger",
+        "la-bronze",
+        "la-jade",
+        "la-amber",
+        "la-vane",
+        "la-slate",
+        "la-fern",
+        "la-reed",
+        "la-light",
+        "la-ash",
+        "la-moss",
+        "la-bell",
+        "la-vale"
+      ],
+      "match": true
+    },
+    {
+      "case": "q22",
+      "scope": "lantern",
+      "mode": "vector",
+      "ids": [
+        "la-clock",
+        "la-pearl",
+        "la-jade",
+        "la-bronze",
+        "la-amber",
+        "la-bell",
+        "la-ledger",
+        "la-finch",
+        "la-vane",
+        "la-vale",
+        "la-ember",
+        "la-slate",
+        "la-light",
+        "la-moss",
+        "la-ash",
+        "la-reed",
+        "la-fern"
+      ],
+      "match": true
+    },
+    {
+      "case": "q22",
+      "scope": "lantern",
+      "mode": "hybrid",
+      "ids": [
+        "la-clock",
+        "la-pearl",
+        "la-jade",
+        "la-bronze",
+        "la-ledger",
+        "la-amber",
+        "la-vane",
+        "la-bell",
+        "la-slate",
+        "la-light",
+        "la-vale",
+        "la-fern",
+        "la-reed",
+        "la-ash",
+        "la-moss",
+        "la-finch",
+        "la-ember"
+      ],
+      "match": true
+    },
+    {
+      "case": "q22",
+      "scope": "lantern",
+      "mode": "reranked",
+      "ids": [
+        "la-clock",
+        "la-pearl",
+        "la-ledger",
+        "la-jade",
+        "la-bronze"
+      ],
+      "match": true
+    },
+    {
+      "case": "q23",
+      "scope": "lantern",
+      "mode": "bm25",
+      "ids": [
+        "la-ember",
+        "la-slate",
+        "la-reed",
+        "la-vale",
+        "la-fern",
+        "la-ash",
+        "la-moss",
+        "la-ledger",
+        "la-pearl",
+        "la-jade",
+        "la-bronze",
+        "la-amber",
+        "la-light",
+        "la-vane",
+        "la-clock",
+        "la-bell",
+        "la-finch"
+      ],
+      "match": true
+    },
+    {
+      "case": "q23",
+      "scope": "lantern",
+      "mode": "vector",
+      "ids": [
+        "la-slate",
+        "la-ash",
+        "la-ember",
+        "la-reed",
+        "la-moss",
+        "la-fern",
+        "la-vale",
+        "la-finch",
+        "la-ledger",
+        "la-jade",
+        "la-pearl",
+        "la-bronze",
+        "la-vane",
+        "la-clock",
+        "la-bell",
+        "la-amber",
+        "la-light"
+      ],
+      "match": true
+    },
+    {
+      "case": "q23",
+      "scope": "lantern",
+      "mode": "hybrid",
+      "ids": [
+        "la-slate",
+        "la-ember",
+        "la-reed",
+        "la-ash",
+        "la-vale",
+        "la-fern",
+        "la-moss",
+        "la-ledger",
+        "la-pearl",
+        "la-jade",
+        "la-bronze",
+        "la-finch",
+        "la-vane",
+        "la-amber",
+        "la-clock",
+        "la-light",
+        "la-bell"
+      ],
+      "match": true
+    },
+    {
+      "case": "q23",
+      "scope": "lantern",
+      "mode": "reranked",
+      "ids": [
+        "la-slate",
+        "la-ember",
+        "la-reed",
+        "la-ash",
+        "la-vale"
+      ],
+      "match": true
+    },
+    {
+      "case": "q24",
+      "scope": "mica",
+      "mode": "bm25",
+      "ids": [
+        "mi-cove",
+        "mi-lake",
+        "mi-ledger",
+        "mi-light",
+        "mi-clear"
+      ],
+      "match": true
+    },
+    {
+      "case": "q24",
+      "scope": "mica",
+      "mode": "vector",
+      "ids": [
+        "mi-cove",
+        "mi-lake",
+        "mi-ledger",
+        "mi-clear",
+        "mi-light"
+      ],
+      "match": true
+    },
+    {
+      "case": "q24",
+      "scope": "mica",
+      "mode": "hybrid",
+      "ids": [
+        "mi-cove",
+        "mi-lake",
+        "mi-ledger",
+        "mi-clear",
+        "mi-light"
+      ],
+      "match": true
+    },
+    {
+      "case": "q24",
+      "scope": "mica",
+      "mode": "reranked",
+      "ids": [
+        "mi-cove",
+        "mi-lake",
+        "mi-ledger",
+        "mi-clear",
+        "mi-light"
+      ],
+      "match": true
+    }
+  ],
+  "mismatches": [],
+  "batchDifferences": [],
+  "version": 1,
+  "createdAt": "2026-12-05T03:55:44.625Z",
+  "hash": "d3187ead0f76052f3f1869d0ae5d31f7122bca0732c5aab34f86f50fd0f8f41a"
+}

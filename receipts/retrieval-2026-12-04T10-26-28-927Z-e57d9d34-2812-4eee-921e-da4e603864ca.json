@@ -1,0 +1,1467 @@
+{
+  "model": "MiniLM bi-encoder and cross-encoder on ONNX CPU",
+  "seed": 0,
+  "inputs": {
+    "corpusSha256": "89ddfcc6c8c6269d0e39efd22bafcf2a442d1160f63ffda6b6d4bd3b34d35bde",
+    "judgmentsSha256": "a640df17e2637360e2ad3750943dfab3f79913e8beb3079493782a2bcbfd4c38",
+    "models": {
+      "dense": {
+        "repo": "sentence-transformers/all-MiniLM-L6-v2",
+        "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+        "license": "Apache-2.0",
+        "files": {
+          "model.onnx": {
+            "path": "onnx/model_qint8_arm64.onnx",
+            "size": 23026053,
+            "sha256": "4278337fd0ff3c68bfb6291042cad8ab363e1d9fbc43dcb499fe91c871902474"
+          },
+          "tokenizer.json": {
+            "path": "tokenizer.json",
+            "size": 466247,
+            "sha256": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037"
+          }
+        }
+      },
+      "cross": {
+        "repo": "cross-encoder/ms-marco-MiniLM-L6-v2",
+        "revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+        "license": "Apache-2.0",
+        "files": {
+          "model.onnx": {
+            "path": "onnx/model.onnx",
+            "size": 91011230,
+            "sha256": "5d3e70fd0c9ff14b9b5169a51e957b7a9c74897afd0a35ce4bd318150c1d4d4a"
+          },
+          "tokenizer.json": {
+            "path": "tokenizer.json",
+            "size": 711396,
+            "sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66"
+          }
+        }
+      }
+    },
+    "k": 3,
+    "rerankPool": 5,
+    "rrfConstant": 60
+  },
+  "scores": {
+    "bm25": {
+      "top1": 23,
+      "recallAt3": 0.9583333333333334,
+      "mrrAt3": 0.9583333333333334
+    },
+    "vector": {
+      "top1": 24,
+      "recallAt3": 1,
+      "mrrAt3": 1
+    },
+    "hybrid": {
+      "top1": 23,
+      "recallAt3": 1,
+      "mrrAt3": 0.9791666666666666
+    },
+    "reranked": {
+      "top1": 23,
+      "recallAt3": 1,
+      "mrrAt3": 0.9791666666666666
+    }
+  },
+  "decision": "retain",
+  "decisionRule": "Reranked versus BM25 on first-place relevance, at least one gain and zero losses",
+  "top1GatesAgainstBm25": {
+    "vector": {
+      "improved": 1,
+      "regressed": 0,
+      "unchanged": 23,
+      "decision": "promote"
+    },
+    "hybrid": {
+      "improved": 0,
+      "regressed": 0,
+      "unchanged": 24,
+      "decision": "retain"
+    },
+    "reranked": {
+      "improved": 0,
+      "regressed": 0,
+      "unchanged": 24,
+      "decision": "retain"
+    }
+  },
+  "cases": [
+    {
+      "id": "q01",
+      "scope": "lantern",
+      "query": "Which crew maintains the Beacon Lamp?",
+      "relevant": [
+        "la-light"
+      ],
+      "rerankCandidates": [
+        "la-light",
+        "la-reed",
+        "la-amber",
+        "la-finch",
+        "la-vale"
+      ],
+      "results": {
+        "bm25": {
+          "ids": [
+            "la-light",
+            "la-reed",
+            "la-amber"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        },
+        "vector": {
+          "ids": [
+            "la-light",
+            "la-reed",
+            "la-amber"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        },
+        "hybrid": {
+          "ids": [
+            "la-light",
+            "la-reed",
+            "la-amber"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        },
+        "reranked": {
+          "ids": [
+            "la-light",
+            "la-reed",
+            "la-finch"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        }
+      }
+    },
+    {
+      "id": "q02",
+      "scope": "lantern",
+      "query": "Where are Reed Crew's benches based?",
+      "relevant": [
+        "la-reed"
+      ],
+      "rerankCandidates": [
+        "la-reed",
+        "la-vale",
+        "la-finch",
+        "la-light",
+        "la-ember"
+      ],
+      "results": {
+        "bm25": {
+          "ids": [
+            "la-reed",
+            "la-light",
+            "la-finch"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        },
+        "vector": {
+          "ids": [
+            "la-reed",
+            "la-vale",
+            "la-ember"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        },
+        "hybrid": {
+          "ids": [
+            "la-reed",
+            "la-vale",
+            "la-finch"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        },
+        "reranked": {
+          "ids": [
+            "la-reed",
+            "la-vale",
+            "la-finch"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        }
+      }
+    },
+    {
+      "id": "q03",
+      "scope": "lantern",
+      "query": "What landmark is beside Fern Depot?",
+      "relevant": [
+        "la-fern"
+      ],
+      "rerankCandidates": [
+        "la-fern",
+        "la-ash",
+        "la-reed",
+        "la-slate",
+        "la-moss"
+      ],
+      "results": {
+        "bm25": {
+          "ids": [
+            "la-fern",
+            "la-reed",
+            "la-slate"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        },
+        "vector": {
+          "ids": [
+            "la-fern",
+            "la-ash",
+            "la-moss"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        },
+        "hybrid": {
+          "ids": [
+            "la-fern",
+            "la-ash",
+            "la-reed"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        },
+        "reranked": {
+          "ids": [
+            "la-fern",
+            "la-reed",
+            "la-slate"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        }
+      }
+    },
+    {
+      "id": "q04",
+      "scope": "lantern",
+      "query": "Which locker holds the spare Amber Lens?",
+      "relevant": [
+        "la-amber"
+      ],
+      "rerankCandidates": [
+        "la-amber",
+        "la-light",
+        "la-pearl",
+        "la-jade",
+        "la-bronze"
+      ],
+      "results": {
+        "bm25": {
+          "ids": [
+            "la-amber",
+            "la-light",
+            "la-jade"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        },
+        "vector": {
+          "ids": [
+            "la-amber",
+            "la-pearl",
+            "la-light"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        },
+        "hybrid": {
+          "ids": [
+            "la-amber",
+            "la-light",
+            "la-pearl"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        },
+        "reranked": {
+          "ids": [
+            "la-amber",
+            "la-light",
+            "la-jade"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        }
+      }
+    },
+    {
+      "id": "q05",
+      "scope": "lantern",
+      "query": "What makes the Summit Bell sound dull?",
+      "relevant": [
+        "la-bell"
+      ],
+      "rerankCandidates": [
+        "la-bell",
+        "la-ember",
+        "la-vane",
+        "la-light",
+        "la-clock"
+      ],
+      "results": {
+        "bm25": {
+          "ids": [
+            "la-bell",
+            "la-ember",
+            "la-light"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        },
+        "vector": {
+          "ids": [
+            "la-bell",
+            "la-finch",
+            "la-vane"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        },
+        "hybrid": {
+          "ids": [
+            "la-bell",
+            "la-ember",
+            "la-vane"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        },
+        "reranked": {
+          "ids": [
+            "la-bell",
+            "la-light",
+            "la-vane"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        }
+      }
+    },
+    {
+      "id": "q06",
+      "scope": "lantern",
+      "query": "Where does Ember Crew receive repair notices?",
+      "relevant": [
+        "la-ember"
+      ],
+      "rerankCandidates": [
+        "la-ember",
+        "la-vale",
+        "la-bell",
+        "la-reed",
+        "la-finch"
+      ],
+      "results": {
+        "bm25": {
+          "ids": [
+            "la-ember",
+            "la-vale",
+            "la-bell"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        },
+        "vector": {
+          "ids": [
+            "la-ember",
+            "la-vale",
+            "la-reed"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        },
+        "hybrid": {
+          "ids": [
+            "la-ember",
+            "la-vale",
+            "la-bell"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        },
+        "reranked": {
+          "ids": [
+            "la-ember",
+            "la-finch",
+            "la-bell"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        }
+      }
+    },
+    {
+      "id": "q07",
+      "scope": "lantern",
+      "query": "Which depot is close to the East Weir?",
+      "relevant": [
+        "la-slate"
+      ],
+      "rerankCandidates": [
+        "la-slate",
+        "la-moss",
+        "la-ash",
+        "la-fern",
+        "la-reed"
+      ],
+      "results": {
+        "bm25": {
+          "ids": [
+            "la-slate",
+            "la-moss",
+            "la-bronze"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        },
+        "vector": {
+          "ids": [
+            "la-slate",
+            "la-ash",
+            "la-fern"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        },
+        "hybrid": {
+          "ids": [
+            "la-slate",
+            "la-moss",
+            "la-ash"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        },
+        "reranked": {
+          "ids": [
+            "la-slate",
+            "la-moss",
+            "la-ash"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        }
+      }
+    },
+    {
+      "id": "q08",
+      "scope": "lantern",
+      "query": "How is the spare bell striker packaged?",
+      "relevant": [
+        "la-bronze"
+      ],
+      "rerankCandidates": [
+        "la-bell",
+        "la-bronze",
+        "la-amber",
+        "la-ember",
+        "la-pearl"
+      ],
+      "results": {
+        "bm25": {
+          "ids": [
+            "la-bell",
+            "la-amber",
+            "la-ember"
+          ],
+          "top1": 0,
+          "recallAt3": 0,
+          "reciprocalRankAt3": 0
+        },
+        "vector": {
+          "ids": [
+            "la-bronze",
+            "la-bell",
+            "la-pearl"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        },
+        "hybrid": {
+          "ids": [
+            "la-bell",
+            "la-bronze",
+            "la-amber"
+          ],
+          "top1": 0,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 0.5
+        },
+        "reranked": {
+          "ids": [
+            "la-bell",
+            "la-bronze",
+            "la-amber"
+          ],
+          "top1": 0,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 0.5
+        }
+      }
+    },
+    {
+      "id": "q09",
+      "scope": "lantern",
+      "query": "What makes the Tide Clock minute hand pause?",
+      "relevant": [
+        "la-clock"
+      ],
+      "rerankCandidates": [
+        "la-clock",
+        "la-pearl",
+        "la-vane",
+        "la-jade",
+        "la-slate"
+      ],
+      "results": {
+        "bm25": {
+          "ids": [
+            "la-clock",
+            "la-pearl",
+            "la-light"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        },
+        "vector": {
+          "ids": [
+            "la-clock",
+            "la-pearl",
+            "la-finch"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        },
+        "hybrid": {
+          "ids": [
+            "la-clock",
+            "la-pearl",
+            "la-vane"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        },
+        "reranked": {
+          "ids": [
+            "la-clock",
+            "la-pearl",
+            "la-vane"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        }
+      }
+    },
+    {
+      "id": "q10",
+      "scope": "lantern",
+      "query": "Which base handles timekeeping tickets?",
+      "relevant": [
+        "la-vale"
+      ],
+      "rerankCandidates": [
+        "la-vale",
+        "la-reed",
+        "la-clock",
+        "la-ledger",
+        "la-bell"
+      ],
+      "results": {
+        "bm25": {
+          "ids": [
+            "la-vale",
+            "la-reed"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        },
+        "vector": {
+          "ids": [
+            "la-vale",
+            "la-clock",
+            "la-ledger"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        },
+        "hybrid": {
+          "ids": [
+            "la-vale",
+            "la-reed",
+            "la-clock"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        },
+        "reranked": {
+          "ids": [
+            "la-vale",
+            "la-reed",
+            "la-clock"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        }
+      }
+    },
+    {
+      "id": "q11",
+      "scope": "lantern",
+      "query": "Which depot loading bay is reached from North Lock?",
+      "relevant": [
+        "la-moss"
+      ],
+      "rerankCandidates": [
+        "la-moss",
+        "la-ash",
+        "la-fern",
+        "la-slate",
+        "la-reed"
+      ],
+      "results": {
+        "bm25": {
+          "ids": [
+            "la-moss",
+            "la-reed",
+            "la-slate"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        },
+        "vector": {
+          "ids": [
+            "la-moss",
+            "la-ash",
+            "la-fern"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        },
+        "hybrid": {
+          "ids": [
+            "la-moss",
+            "la-ash",
+            "la-fern"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        },
+        "reranked": {
+          "ids": [
+            "la-moss",
+            "la-ash",
+            "la-slate"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        }
+      }
+    },
+    {
+      "id": "q12",
+      "scope": "lantern",
+      "query": "Where is the replacement clock cog kept?",
+      "relevant": [
+        "la-pearl"
+      ],
+      "rerankCandidates": [
+        "la-pearl",
+        "la-clock",
+        "la-bronze",
+        "la-jade",
+        "la-amber"
+      ],
+      "results": {
+        "bm25": {
+          "ids": [
+            "la-pearl",
+            "la-clock",
+            "la-jade"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        },
+        "vector": {
+          "ids": [
+            "la-pearl",
+            "la-clock",
+            "la-bronze"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        },
+        "hybrid": {
+          "ids": [
+            "la-pearl",
+            "la-clock",
+            "la-bronze"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        },
+        "reranked": {
+          "ids": [
+            "la-pearl",
+            "la-bronze",
+            "la-clock"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        }
+      }
+    },
+    {
+      "id": "q13",
+      "scope": "lantern",
+      "query": "Which component can make the wind arrow stick?",
+      "relevant": [
+        "la-vane"
+      ],
+      "rerankCandidates": [
+        "la-vane",
+        "la-jade",
+        "la-finch",
+        "la-pearl",
+        "la-bronze"
+      ],
+      "results": {
+        "bm25": {
+          "ids": [
+            "la-vane",
+            "la-jade",
+            "la-finch"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        },
+        "vector": {
+          "ids": [
+            "la-vane",
+            "la-jade",
+            "la-finch"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        },
+        "hybrid": {
+          "ids": [
+            "la-vane",
+            "la-jade",
+            "la-finch"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        },
+        "reranked": {
+          "ids": [
+            "la-vane",
+            "la-jade",
+            "la-finch"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        }
+      }
+    },
+    {
+      "id": "q14",
+      "scope": "lantern",
+      "query": "Which crew's base handles wind direction instruments?",
+      "relevant": [
+        "la-finch"
+      ],
+      "rerankCandidates": [
+        "la-finch",
+        "la-vale",
+        "la-jade",
+        "la-ember",
+        "la-vane"
+      ],
+      "results": {
+        "bm25": {
+          "ids": [
+            "la-finch",
+            "la-vale",
+            "la-reed"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        },
+        "vector": {
+          "ids": [
+            "la-finch",
+            "la-clock",
+            "la-ember"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        },
+        "hybrid": {
+          "ids": [
+            "la-finch",
+            "la-vale",
+            "la-jade"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        },
+        "reranked": {
+          "ids": [
+            "la-finch",
+            "la-vane",
+            "la-vale"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        }
+      }
+    },
+    {
+      "id": "q15",
+      "scope": "lantern",
+      "query": "Which landmark meets Ash Depot's delivery lane?",
+      "relevant": [
+        "la-ash"
+      ],
+      "rerankCandidates": [
+        "la-ash",
+        "la-moss",
+        "la-fern",
+        "la-finch",
+        "la-slate"
+      ],
+      "results": {
+        "bm25": {
+          "ids": [
+            "la-ash",
+            "la-moss",
+            "la-finch"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        },
+        "vector": {
+          "ids": [
+            "la-ash",
+            "la-fern",
+            "la-moss"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        },
+        "hybrid": {
+          "ids": [
+            "la-ash",
+            "la-moss",
+            "la-fern"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        },
+        "reranked": {
+          "ids": [
+            "la-ash",
+            "la-fern",
+            "la-moss"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        }
+      }
+    },
+    {
+      "id": "q16",
+      "scope": "lantern",
+      "query": "Where do we keep the replacement spindle for the wind arrow?",
+      "relevant": [
+        "la-jade"
+      ],
+      "rerankCandidates": [
+        "la-jade",
+        "la-pearl",
+        "la-vane",
+        "la-finch",
+        "la-bronze"
+      ],
+      "results": {
+        "bm25": {
+          "ids": [
+            "la-jade",
+            "la-vane",
+            "la-pearl"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        },
+        "vector": {
+          "ids": [
+            "la-jade",
+            "la-pearl",
+            "la-vane"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        },
+        "hybrid": {
+          "ids": [
+            "la-jade",
+            "la-pearl",
+            "la-vane"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        },
+        "reranked": {
+          "ids": [
+            "la-jade",
+            "la-pearl",
+            "la-vane"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        }
+      }
+    },
+    {
+      "id": "q17",
+      "scope": "lantern",
+      "query": "What paperwork is used for the quarterly locker count?",
+      "relevant": [
+        "la-ledger"
+      ],
+      "rerankCandidates": [
+        "la-ledger",
+        "la-bronze",
+        "la-pearl",
+        "la-amber",
+        "la-jade"
+      ],
+      "results": {
+        "bm25": {
+          "ids": [
+            "la-ledger",
+            "la-amber",
+            "la-fern"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        },
+        "vector": {
+          "ids": [
+            "la-ledger",
+            "la-bronze",
+            "la-pearl"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        },
+        "hybrid": {
+          "ids": [
+            "la-ledger",
+            "la-bronze",
+            "la-pearl"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        },
+        "reranked": {
+          "ids": [
+            "la-ledger",
+            "la-bronze",
+            "la-amber"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        }
+      }
+    },
+    {
+      "id": "q18",
+      "scope": "mica",
+      "query": "Which crew takes care of the Beacon Lamp?",
+      "relevant": [
+        "mi-light"
+      ],
+      "rerankCandidates": [
+        "mi-light",
+        "mi-clear",
+        "mi-lake",
+        "mi-cove",
+        "mi-ledger"
+      ],
+      "results": {
+        "bm25": {
+          "ids": [
+            "mi-light",
+            "mi-clear",
+            "mi-lake"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        },
+        "vector": {
+          "ids": [
+            "mi-light",
+            "mi-lake",
+            "mi-clear"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        },
+        "hybrid": {
+          "ids": [
+            "mi-light",
+            "mi-clear",
+            "mi-lake"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        },
+        "reranked": {
+          "ids": [
+            "mi-light",
+            "mi-lake",
+            "mi-clear"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        }
+      }
+    },
+    {
+      "id": "q19",
+      "scope": "mica",
+      "query": "Which spare glass is issued in green sleeves?",
+      "relevant": [
+        "mi-clear"
+      ],
+      "rerankCandidates": [
+        "mi-clear",
+        "mi-ledger",
+        "mi-light",
+        "mi-cove",
+        "mi-lake"
+      ],
+      "results": {
+        "bm25": {
+          "ids": [
+            "mi-clear",
+            "mi-ledger",
+            "mi-light"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        },
+        "vector": {
+          "ids": [
+            "mi-clear",
+            "mi-light",
+            "mi-ledger"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        },
+        "hybrid": {
+          "ids": [
+            "mi-clear",
+            "mi-ledger",
+            "mi-light"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        },
+        "reranked": {
+          "ids": [
+            "mi-clear",
+            "mi-light",
+            "mi-cove"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        }
+      }
+    },
+    {
+      "id": "q20",
+      "scope": "mica",
+      "query": "What color ledger is used for inventory counts?",
+      "relevant": [
+        "mi-ledger"
+      ],
+      "rerankCandidates": [
+        "mi-ledger",
+        "mi-clear",
+        "mi-cove",
+        "mi-lake",
+        "mi-light"
+      ],
+      "results": {
+        "bm25": {
+          "ids": [
+            "mi-ledger",
+            "mi-clear",
+            "mi-cove"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        },
+        "vector": {
+          "ids": [
+            "mi-ledger",
+            "mi-clear",
+            "mi-cove"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        },
+        "hybrid": {
+          "ids": [
+            "mi-ledger",
+            "mi-clear",
+            "mi-cove"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        },
+        "reranked": {
+          "ids": [
+            "mi-ledger",
+            "mi-clear",
+            "mi-cove"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        }
+      }
+    },
+    {
+      "id": "q21",
+      "scope": "lantern",
+      "query": "Find the service card and spare inventory entry that mention Amber Lens.",
+      "relevant": [
+        "la-light",
+        "la-amber"
+      ],
+      "rerankCandidates": [
+        "la-amber",
+        "la-light",
+        "la-clock",
+        "la-bell",
+        "la-pearl"
+      ],
+      "results": {
+        "bm25": {
+          "ids": [
+            "la-amber",
+            "la-light",
+            "la-bell"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        },
+        "vector": {
+          "ids": [
+            "la-amber",
+            "la-light",
+            "la-pearl"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        },
+        "hybrid": {
+          "ids": [
+            "la-amber",
+            "la-light",
+            "la-clock"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        },
+        "reranked": {
+          "ids": [
+            "la-amber",
+            "la-light",
+            "la-clock"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        }
+      }
+    },
+    {
+      "id": "q22",
+      "scope": "lantern",
+      "query": "Which records name the Pearl Gear used in the Tide Clock?",
+      "relevant": [
+        "la-clock",
+        "la-pearl"
+      ],
+      "rerankCandidates": [
+        "la-clock",
+        "la-pearl",
+        "la-jade",
+        "la-bronze",
+        "la-ledger"
+      ],
+      "results": {
+        "bm25": {
+          "ids": [
+            "la-clock",
+            "la-pearl",
+            "la-ledger"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        },
+        "vector": {
+          "ids": [
+            "la-clock",
+            "la-pearl",
+            "la-jade"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        },
+        "hybrid": {
+          "ids": [
+            "la-clock",
+            "la-pearl",
+            "la-jade"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        },
+        "reranked": {
+          "ids": [
+            "la-clock",
+            "la-pearl",
+            "la-ledger"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        }
+      }
+    },
+    {
+      "id": "q23",
+      "scope": "lantern",
+      "query": "Find the depot map and team assignment that identify Slate Depot.",
+      "relevant": [
+        "la-ember",
+        "la-slate"
+      ],
+      "rerankCandidates": [
+        "la-slate",
+        "la-ember",
+        "la-reed",
+        "la-ash",
+        "la-vale"
+      ],
+      "results": {
+        "bm25": {
+          "ids": [
+            "la-ember",
+            "la-slate",
+            "la-reed"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        },
+        "vector": {
+          "ids": [
+            "la-slate",
+            "la-ash",
+            "la-ember"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        },
+        "hybrid": {
+          "ids": [
+            "la-slate",
+            "la-ember",
+            "la-reed"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        },
+        "reranked": {
+          "ids": [
+            "la-slate",
+            "la-ember",
+            "la-reed"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        }
+      }
+    },
+    {
+      "id": "q24",
+      "scope": "mica",
+      "query": "Find the assignment and wayfinding entries associated with Cove Depot.",
+      "relevant": [
+        "mi-lake",
+        "mi-cove"
+      ],
+      "rerankCandidates": [
+        "mi-cove",
+        "mi-lake",
+        "mi-ledger",
+        "mi-clear",
+        "mi-light"
+      ],
+      "results": {
+        "bm25": {
+          "ids": [
+            "mi-cove",
+            "mi-lake",
+            "mi-ledger"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        },
+        "vector": {
+          "ids": [
+            "mi-cove",
+            "mi-lake",
+            "mi-ledger"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        },
+        "hybrid": {
+          "ids": [
+            "mi-cove",
+            "mi-lake",
+            "mi-ledger"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        },
+        "reranked": {
+          "ids": [
+            "mi-cove",
+            "mi-lake",
+            "mi-ledger"
+          ],
+          "top1": 1,
+          "recallAt3": 1,
+          "reciprocalRankAt3": 1
+        }
+      }
+    }
+  ],
+  "version": 1,
+  "createdAt": "2026-12-04T10:26:28.927Z",
+  "hash": "36734c1db6bcef2cb2e56ed6a34cb31d78c05e1bb768b97341bc1f0a7362d4b1"
+}

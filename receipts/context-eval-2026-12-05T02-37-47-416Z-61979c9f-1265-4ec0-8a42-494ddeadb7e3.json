@@ -1,0 +1,5566 @@
+{
+  "model": "qwen3.5:9b",
+  "seed": 7,
+  "inputs": {
+    "contextTokens": 1024,
+    "responseTokens": 48,
+    "limits": {
+      "documents": 100,
+      "history": 65
+    },
+    "system": "Use the workshop records and the most recent conversation updates. Answer the question with one word (spell out numbers). If the answer is absent, use unknown. Respond as JSON with the key answer.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "answer": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "answer"
+      ],
+      "additionalProperties": false
+    },
+    "modelDigests": [
+      "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911"
+    ],
+    "tokenizerRevision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+    "fixtureSha256": "1927abb71be4fc443775c6b7061e9d432dfa55aecdae311c915467567bc001ee"
+  },
+  "scores": {
+    "full": {
+      "questions": 20,
+      "correct": 20,
+      "completed": 20,
+      "errors": 0,
+      "declined": 0,
+      "inputTokens": 5406,
+      "outputTokens": 233,
+      "elapsedMs": 15595,
+      "sectionTokens": {
+        "system": 880,
+        "question": 268,
+        "documents": 3447,
+        "tools": 0,
+        "history": 671,
+        "framing": 140
+      }
+    },
+    "budgeted": {
+      "questions": 20,
+      "correct": 18,
+      "completed": 20,
+      "errors": 0,
+      "declined": 0,
+      "inputTokens": 3715,
+      "outputTokens": 232,
+      "elapsedMs": 12035,
+      "sectionTokens": {
+        "system": 880,
+        "question": 268,
+        "documents": 1756,
+        "tools": 0,
+        "history": 671,
+        "framing": 140
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "label",
+      "arm": "full",
+      "expected": "amber",
+      "status": "ready",
+      "reason": null,
+      "model": "qwen3.5:9b",
+      "mode": "strict",
+      "contextTokens": 1024,
+      "responseTokens": 48,
+      "promptTokens": 279,
+      "sections": {
+        "system": {
+          "allocated": 44,
+          "used": 44
+        },
+        "question": {
+          "allocated": 17,
+          "used": 17
+        },
+        "documents": {
+          "allocated": 183,
+          "used": 183
+        },
+        "tools": {
+          "allocated": 0,
+          "used": 0
+        },
+        "history": {
+          "allocated": 28,
+          "used": 28
+        },
+        "framing": {
+          "allocated": 7,
+          "used": 7
+        }
+      },
+      "decisions": [
+        {
+          "section": "system",
+          "id": "system",
+          "action": "keep",
+          "tokens": 44,
+          "reason": "required"
+        },
+        {
+          "section": "documents",
+          "id": "label-record",
+          "action": "keep",
+          "tokens": 27,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "label-adjacent",
+          "action": "keep",
+          "tokens": 30,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "label-note-0",
+          "action": "keep",
+          "tokens": 32,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "label-note-1",
+          "action": "keep",
+          "tokens": 31,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "label-note-2",
+          "action": "keep",
+          "tokens": 31,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "label-note-3",
+          "action": "keep",
+          "tokens": 32,
+          "reason": "fits"
+        },
+        {
+          "section": "history",
+          "id": "history-0",
+          "action": "keep",
+          "tokens": 15,
+          "reason": "fits"
+        },
+        {
+          "section": "history",
+          "id": "history-1",
+          "action": "keep",
+          "tokens": 13,
+          "reason": "fits"
+        },
+        {
+          "section": "question",
+          "id": "question",
+          "action": "keep",
+          "tokens": 17,
+          "reason": "required"
+        }
+      ],
+      "promptSha256": "0e90aed15e20024362a648f2aa97a9522d1157fb63c0540c15c588d2d1b1d946",
+      "called": true,
+      "text": "{\n  \"answer\": \"amber\"\n}",
+      "admission": {
+        "admitted": true,
+        "reason": null,
+        "contextTokens": 1024,
+        "modelBudget": 17179869184,
+        "hostReserve": 2576980377,
+        "additional": 0,
+        "estimate": 8243209207,
+        "source": "heuristic",
+        "available": 7375831040,
+        "pressure": 1,
+        "residentBytes": 7808960980,
+        "modelDigest": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911"
+      },
+      "usage": {
+        "inputTokens": 279,
+        "outputTokens": 11
+      },
+      "elapsedMs": 920,
+      "correct": true
+    },
+    {
+      "id": "label",
+      "arm": "budgeted",
+      "expected": "amber",
+      "status": "ready",
+      "reason": null,
+      "model": "qwen3.5:9b",
+      "mode": "strict",
+      "contextTokens": 1024,
+      "responseTokens": 48,
+      "promptTokens": 185,
+      "sections": {
+        "system": {
+          "allocated": 44,
+          "used": 44
+        },
+        "question": {
+          "allocated": 17,
+          "used": 17
+        },
+        "documents": {
+          "allocated": 100,
+          "used": 89
+        },
+        "tools": {
+          "allocated": 0,
+          "used": 0
+        },
+        "history": {
+          "allocated": 28,
+          "used": 28
+        },
+        "framing": {
+          "allocated": 7,
+          "used": 7
+        }
+      },
+      "decisions": [
+        {
+          "section": "system",
+          "id": "system",
+          "action": "keep",
+          "tokens": 44,
+          "reason": "required"
+        },
+        {
+          "section": "documents",
+          "id": "label-record",
+          "action": "keep",
+          "tokens": 27,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "label-adjacent",
+          "action": "keep",
+          "tokens": 30,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "label-note-0",
+          "action": "keep",
+          "tokens": 32,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "label-note-1",
+          "action": "drop",
+          "tokens": 31,
+          "reason": "section-budget"
+        },
+        {
+          "section": "documents",
+          "id": "label-note-2",
+          "action": "drop",
+          "tokens": 31,
+          "reason": "section-budget"
+        },
+        {
+          "section": "documents",
+          "id": "label-note-3",
+          "action": "drop",
+          "tokens": 32,
+          "reason": "section-budget"
+        },
+        {
+          "section": "history",
+          "id": "history-0",
+          "action": "keep",
+          "tokens": 15,
+          "reason": "fits"
+        },
+        {
+          "section": "history",
+          "id": "history-1",
+          "action": "keep",
+          "tokens": 13,
+          "reason": "fits"
+        },
+        {
+          "section": "question",
+          "id": "question",
+          "action": "keep",
+          "tokens": 17,
+          "reason": "required"
+        }
+      ],
+      "promptSha256": "ea0a1e0b870f89248d2c839972a5e7210938851754514b8ce181a243488acd97",
+      "called": true,
+      "text": "{\n  \"answer\": \"amber\"\n}",
+      "admission": {
+        "admitted": true,
+        "reason": null,
+        "contextTokens": 1024,
+        "modelBudget": 17179869184,
+        "hostReserve": 2576980377,
+        "additional": 0,
+        "estimate": 8243209207,
+        "source": "heuristic",
+        "available": 6941294592,
+        "pressure": 1,
+        "residentBytes": 8041720276,
+        "modelDigest": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911"
+      },
+      "usage": {
+        "inputTokens": 185,
+        "outputTokens": 11
+      },
+      "elapsedMs": 662,
+      "correct": true
+    },
+    {
+      "id": "desk",
+      "arm": "budgeted",
+      "expected": "linden",
+      "status": "ready",
+      "reason": null,
+      "model": "qwen3.5:9b",
+      "mode": "strict",
+      "contextTokens": 1024,
+      "responseTokens": 48,
+      "promptTokens": 179,
+      "sections": {
+        "system": {
+          "allocated": 44,
+          "used": 44
+        },
+        "question": {
+          "allocated": 13,
+          "used": 13
+        },
+        "documents": {
+          "allocated": 100,
+          "used": 87
+        },
+        "tools": {
+          "allocated": 0,
+          "used": 0
+        },
+        "history": {
+          "allocated": 28,
+          "used": 28
+        },
+        "framing": {
+          "allocated": 7,
+          "used": 7
+        }
+      },
+      "decisions": [
+        {
+          "section": "system",
+          "id": "system",
+          "action": "keep",
+          "tokens": 44,
+          "reason": "required"
+        },
+        {
+          "section": "documents",
+          "id": "desk-record",
+          "action": "keep",
+          "tokens": 27,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "desk-adjacent",
+          "action": "keep",
+          "tokens": 28,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "desk-note-0",
+          "action": "keep",
+          "tokens": 32,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "desk-note-1",
+          "action": "drop",
+          "tokens": 31,
+          "reason": "section-budget"
+        },
+        {
+          "section": "documents",
+          "id": "desk-note-2",
+          "action": "drop",
+          "tokens": 31,
+          "reason": "section-budget"
+        },
+        {
+          "section": "documents",
+          "id": "desk-note-3",
+          "action": "drop",
+          "tokens": 32,
+          "reason": "section-budget"
+        },
+        {
+          "section": "history",
+          "id": "history-0",
+          "action": "keep",
+          "tokens": 15,
+          "reason": "fits"
+        },
+        {
+          "section": "history",
+          "id": "history-1",
+          "action": "keep",
+          "tokens": 13,
+          "reason": "fits"
+        },
+        {
+          "section": "question",
+          "id": "question",
+          "action": "keep",
+          "tokens": 13,
+          "reason": "required"
+        }
+      ],
+      "promptSha256": "fac1cc75bcc9f4492b2534230393e7bfbf28c3b170f4b58e5e8bfdd946e7ed13",
+      "called": true,
+      "text": "{\n  \"answer\": \"Linden\"\n}",
+      "admission": {
+        "admitted": true,
+        "reason": null,
+        "contextTokens": 1024,
+        "modelBudget": 17179869184,
+        "hostReserve": 2576980377,
+        "additional": 0,
+        "estimate": 8243209207,
+        "source": "heuristic",
+        "available": 6522585088,
+        "pressure": 1,
+        "residentBytes": 8206576084,
+        "modelDigest": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911"
+      },
+      "usage": {
+        "inputTokens": 179,
+        "outputTokens": 12
+      },
+      "elapsedMs": 700,
+      "correct": true
+    },
+    {
+      "id": "desk",
+      "arm": "full",
+      "expected": "linden",
+      "status": "ready",
+      "reason": null,
+      "model": "qwen3.5:9b",
+      "mode": "strict",
+      "contextTokens": 1024,
+      "responseTokens": 48,
+      "promptTokens": 273,
+      "sections": {
+        "system": {
+          "allocated": 44,
+          "used": 44
+        },
+        "question": {
+          "allocated": 13,
+          "used": 13
+        },
+        "documents": {
+          "allocated": 181,
+          "used": 181
+        },
+        "tools": {
+          "allocated": 0,
+          "used": 0
+        },
+        "history": {
+          "allocated": 28,
+          "used": 28
+        },
+        "framing": {
+          "allocated": 7,
+          "used": 7
+        }
+      },
+      "decisions": [
+        {
+          "section": "system",
+          "id": "system",
+          "action": "keep",
+          "tokens": 44,
+          "reason": "required"
+        },
+        {
+          "section": "documents",
+          "id": "desk-record",
+          "action": "keep",
+          "tokens": 27,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "desk-adjacent",
+          "action": "keep",
+          "tokens": 28,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "desk-note-0",
+          "action": "keep",
+          "tokens": 32,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "desk-note-1",
+          "action": "keep",
+          "tokens": 31,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "desk-note-2",
+          "action": "keep",
+          "tokens": 31,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "desk-note-3",
+          "action": "keep",
+          "tokens": 32,
+          "reason": "fits"
+        },
+        {
+          "section": "history",
+          "id": "history-0",
+          "action": "keep",
+          "tokens": 15,
+          "reason": "fits"
+        },
+        {
+          "section": "history",
+          "id": "history-1",
+          "action": "keep",
+          "tokens": 13,
+          "reason": "fits"
+        },
+        {
+          "section": "question",
+          "id": "question",
+          "action": "keep",
+          "tokens": 13,
+          "reason": "required"
+        }
+      ],
+      "promptSha256": "ea2ce4a3a819481a492b085ec781b433009629a1bed9ba7db31fc61c5e484cdb",
+      "called": true,
+      "text": "{\n  \"answer\": \"Linden\"\n}",
+      "admission": {
+        "admitted": true,
+        "reason": null,
+        "contextTokens": 1024,
+        "modelBudget": 17179869184,
+        "hostReserve": 2576980377,
+        "additional": 0,
+        "estimate": 8243209207,
+        "source": "heuristic",
+        "available": 6419070976,
+        "pressure": 1,
+        "residentBytes": 8363764180,
+        "modelDigest": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911"
+      },
+      "usage": {
+        "inputTokens": 273,
+        "outputTokens": 12
+      },
+      "elapsedMs": 772,
+      "correct": true
+    },
+    {
+      "id": "shelf",
+      "arm": "full",
+      "expected": "copper",
+      "status": "ready",
+      "reason": null,
+      "model": "qwen3.5:9b",
+      "mode": "strict",
+      "contextTokens": 1024,
+      "responseTokens": 48,
+      "promptTokens": 273,
+      "sections": {
+        "system": {
+          "allocated": 44,
+          "used": 44
+        },
+        "question": {
+          "allocated": 13,
+          "used": 13
+        },
+        "documents": {
+          "allocated": 181,
+          "used": 181
+        },
+        "tools": {
+          "allocated": 0,
+          "used": 0
+        },
+        "history": {
+          "allocated": 28,
+          "used": 28
+        },
+        "framing": {
+          "allocated": 7,
+          "used": 7
+        }
+      },
+      "decisions": [
+        {
+          "section": "system",
+          "id": "system",
+          "action": "keep",
+          "tokens": 44,
+          "reason": "required"
+        },
+        {
+          "section": "documents",
+          "id": "shelf-record",
+          "action": "keep",
+          "tokens": 26,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "shelf-adjacent",
+          "action": "keep",
+          "tokens": 29,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "shelf-note-0",
+          "action": "keep",
+          "tokens": 32,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "shelf-note-1",
+          "action": "keep",
+          "tokens": 31,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "shelf-note-2",
+          "action": "keep",
+          "tokens": 31,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "shelf-note-3",
+          "action": "keep",
+          "tokens": 32,
+          "reason": "fits"
+        },
+        {
+          "section": "history",
+          "id": "history-0",
+          "action": "keep",
+          "tokens": 15,
+          "reason": "fits"
+        },
+        {
+          "section": "history",
+          "id": "history-1",
+          "action": "keep",
+          "tokens": 13,
+          "reason": "fits"
+        },
+        {
+          "section": "question",
+          "id": "question",
+          "action": "keep",
+          "tokens": 13,
+          "reason": "required"
+        }
+      ],
+      "promptSha256": "0247a2bf7f0225b5b8a263b19b252c17b0d1ba8190b4f41f6ae78a5f0bfce6d4",
+      "called": true,
+      "text": "{\n  \"answer\": \"Copper\"\n}",
+      "admission": {
+        "admitted": true,
+        "reason": null,
+        "contextTokens": 1024,
+        "modelBudget": 17179869184,
+        "hostReserve": 2576980377,
+        "additional": 0,
+        "estimate": 8243209207,
+        "source": "heuristic",
+        "available": 6636126208,
+        "pressure": 1,
+        "residentBytes": 8524802516,
+        "modelDigest": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911"
+      },
+      "usage": {
+        "inputTokens": 273,
+        "outputTokens": 12
+      },
+      "elapsedMs": 783,
+      "correct": true
+    },
+    {
+      "id": "shelf",
+      "arm": "budgeted",
+      "expected": "copper",
+      "status": "ready",
+      "reason": null,
+      "model": "qwen3.5:9b",
+      "mode": "strict",
+      "contextTokens": 1024,
+      "responseTokens": 48,
+      "promptTokens": 179,
+      "sections": {
+        "system": {
+          "allocated": 44,
+          "used": 44
+        },
+        "question": {
+          "allocated": 13,
+          "used": 13
+        },
+        "documents": {
+          "allocated": 100,
+          "used": 87
+        },
+        "tools": {
+          "allocated": 0,
+          "used": 0
+        },
+        "history": {
+          "allocated": 28,
+          "used": 28
+        },
+        "framing": {
+          "allocated": 7,
+          "used": 7
+        }
+      },
+      "decisions": [
+        {
+          "section": "system",
+          "id": "system",
+          "action": "keep",
+          "tokens": 44,
+          "reason": "required"
+        },
+        {
+          "section": "documents",
+          "id": "shelf-record",
+          "action": "keep",
+          "tokens": 26,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "shelf-adjacent",
+          "action": "keep",
+          "tokens": 29,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "shelf-note-0",
+          "action": "keep",
+          "tokens": 32,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "shelf-note-1",
+          "action": "drop",
+          "tokens": 31,
+          "reason": "section-budget"
+        },
+        {
+          "section": "documents",
+          "id": "shelf-note-2",
+          "action": "drop",
+          "tokens": 31,
+          "reason": "section-budget"
+        },
+        {
+          "section": "documents",
+          "id": "shelf-note-3",
+          "action": "drop",
+          "tokens": 32,
+          "reason": "section-budget"
+        },
+        {
+          "section": "history",
+          "id": "history-0",
+          "action": "keep",
+          "tokens": 15,
+          "reason": "fits"
+        },
+        {
+          "section": "history",
+          "id": "history-1",
+          "action": "keep",
+          "tokens": 13,
+          "reason": "fits"
+        },
+        {
+          "section": "question",
+          "id": "question",
+          "action": "keep",
+          "tokens": 13,
+          "reason": "required"
+        }
+      ],
+      "promptSha256": "9d43a353d019e54dc0123981d806ee6798bf525b4d72765a59ce4a22531bf8db",
+      "called": true,
+      "text": "{\n  \"answer\": \"Copper\"\n}",
+      "admission": {
+        "admitted": true,
+        "reason": null,
+        "contextTokens": 1024,
+        "modelBudget": 17179869184,
+        "hostReserve": 2576980377,
+        "additional": 0,
+        "estimate": 8243209207,
+        "source": "heuristic",
+        "available": 6656770048,
+        "pressure": 1,
+        "residentBytes": 8633739732,
+        "modelDigest": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911"
+      },
+      "usage": {
+        "inputTokens": 179,
+        "outputTokens": 12
+      },
+      "elapsedMs": 572,
+      "correct": true
+    },
+    {
+      "id": "bell",
+      "arm": "budgeted",
+      "expected": "three",
+      "status": "ready",
+      "reason": null,
+      "model": "qwen3.5:9b",
+      "mode": "strict",
+      "contextTokens": 1024,
+      "responseTokens": 48,
+      "promptTokens": 177,
+      "sections": {
+        "system": {
+          "allocated": 44,
+          "used": 44
+        },
+        "question": {
+          "allocated": 14,
+          "used": 14
+        },
+        "documents": {
+          "allocated": 100,
+          "used": 84
+        },
+        "tools": {
+          "allocated": 0,
+          "used": 0
+        },
+        "history": {
+          "allocated": 28,
+          "used": 28
+        },
+        "framing": {
+          "allocated": 7,
+          "used": 7
+        }
+      },
+      "decisions": [
+        {
+          "section": "system",
+          "id": "system",
+          "action": "keep",
+          "tokens": 44,
+          "reason": "required"
+        },
+        {
+          "section": "documents",
+          "id": "bell-record",
+          "action": "keep",
+          "tokens": 25,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "bell-adjacent",
+          "action": "keep",
+          "tokens": 27,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "bell-note-0",
+          "action": "keep",
+          "tokens": 32,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "bell-note-1",
+          "action": "drop",
+          "tokens": 31,
+          "reason": "section-budget"
+        },
+        {
+          "section": "documents",
+          "id": "bell-note-2",
+          "action": "drop",
+          "tokens": 31,
+          "reason": "section-budget"
+        },
+        {
+          "section": "documents",
+          "id": "bell-note-3",
+          "action": "drop",
+          "tokens": 32,
+          "reason": "section-budget"
+        },
+        {
+          "section": "history",
+          "id": "history-0",
+          "action": "keep",
+          "tokens": 15,
+          "reason": "fits"
+        },
+        {
+          "section": "history",
+          "id": "history-1",
+          "action": "keep",
+          "tokens": 13,
+          "reason": "fits"
+        },
+        {
+          "section": "question",
+          "id": "question",
+          "action": "keep",
+          "tokens": 14,
+          "reason": "required"
+        }
+      ],
+      "promptSha256": "ba36d788a34691012d07511c0b206c65b796d5af0f62e3912ad2ba1b049b178b",
+      "called": true,
+      "text": "{\n  \"answer\": \"three\"\n}",
+      "admission": {
+        "admitted": true,
+        "reason": null,
+        "contextTokens": 1024,
+        "modelBudget": 17179869184,
+        "hostReserve": 2576980377,
+        "additional": 0,
+        "estimate": 8243209207,
+        "source": "heuristic",
+        "available": 6541737984,
+        "pressure": 1,
+        "residentBytes": 8796531156,
+        "modelDigest": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911"
+      },
+      "usage": {
+        "inputTokens": 177,
+        "outputTokens": 11
+      },
+      "elapsedMs": 530,
+      "correct": true
+    },
+    {
+      "id": "bell",
+      "arm": "full",
+      "expected": "three",
+      "status": "ready",
+      "reason": null,
+      "model": "qwen3.5:9b",
+      "mode": "strict",
+      "contextTokens": 1024,
+      "responseTokens": 48,
+      "promptTokens": 271,
+      "sections": {
+        "system": {
+          "allocated": 44,
+          "used": 44
+        },
+        "question": {
+          "allocated": 14,
+          "used": 14
+        },
+        "documents": {
+          "allocated": 178,
+          "used": 178
+        },
+        "tools": {
+          "allocated": 0,
+          "used": 0
+        },
+        "history": {
+          "allocated": 28,
+          "used": 28
+        },
+        "framing": {
+          "allocated": 7,
+          "used": 7
+        }
+      },
+      "decisions": [
+        {
+          "section": "system",
+          "id": "system",
+          "action": "keep",
+          "tokens": 44,
+          "reason": "required"
+        },
+        {
+          "section": "documents",
+          "id": "bell-record",
+          "action": "keep",
+          "tokens": 25,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "bell-adjacent",
+          "action": "keep",
+          "tokens": 27,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "bell-note-0",
+          "action": "keep",
+          "tokens": 32,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "bell-note-1",
+          "action": "keep",
+          "tokens": 31,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "bell-note-2",
+          "action": "keep",
+          "tokens": 31,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "bell-note-3",
+          "action": "keep",
+          "tokens": 32,
+          "reason": "fits"
+        },
+        {
+          "section": "history",
+          "id": "history-0",
+          "action": "keep",
+          "tokens": 15,
+          "reason": "fits"
+        },
+        {
+          "section": "history",
+          "id": "history-1",
+          "action": "keep",
+          "tokens": 13,
+          "reason": "fits"
+        },
+        {
+          "section": "question",
+          "id": "question",
+          "action": "keep",
+          "tokens": 14,
+          "reason": "required"
+        }
+      ],
+      "promptSha256": "172ddbe33532b628134c9c57a426c78cac41877528a2404107a80b0505183b9d",
+      "called": true,
+      "text": "{\n  \"answer\": \"three\"\n}",
+      "admission": {
+        "admitted": true,
+        "reason": null,
+        "contextTokens": 1024,
+        "modelBudget": 17179869184,
+        "hostReserve": 2576980377,
+        "additional": 0,
+        "estimate": 8243209207,
+        "source": "heuristic",
+        "available": 6477856768,
+        "pressure": 1,
+        "residentBytes": 8905292248,
+        "modelDigest": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911"
+      },
+      "usage": {
+        "inputTokens": 271,
+        "outputTokens": 11
+      },
+      "elapsedMs": 755,
+      "correct": true
+    },
+    {
+      "id": "route",
+      "arm": "full",
+      "expected": "larch",
+      "status": "ready",
+      "reason": null,
+      "model": "qwen3.5:9b",
+      "mode": "strict",
+      "contextTokens": 1024,
+      "responseTokens": 48,
+      "promptTokens": 268,
+      "sections": {
+        "system": {
+          "allocated": 44,
+          "used": 44
+        },
+        "question": {
+          "allocated": 12,
+          "used": 12
+        },
+        "documents": {
+          "allocated": 177,
+          "used": 177
+        },
+        "tools": {
+          "allocated": 0,
+          "used": 0
+        },
+        "history": {
+          "allocated": 28,
+          "used": 28
+        },
+        "framing": {
+          "allocated": 7,
+          "used": 7
+        }
+      },
+      "decisions": [
+        {
+          "section": "system",
+          "id": "system",
+          "action": "keep",
+          "tokens": 44,
+          "reason": "required"
+        },
+        {
+          "section": "documents",
+          "id": "route-record",
+          "action": "keep",
+          "tokens": 25,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "route-adjacent",
+          "action": "keep",
+          "tokens": 26,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "route-note-0",
+          "action": "keep",
+          "tokens": 32,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "route-note-1",
+          "action": "keep",
+          "tokens": 31,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "route-note-2",
+          "action": "keep",
+          "tokens": 31,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "route-note-3",
+          "action": "keep",
+          "tokens": 32,
+          "reason": "fits"
+        },
+        {
+          "section": "history",
+          "id": "history-0",
+          "action": "keep",
+          "tokens": 15,
+          "reason": "fits"
+        },
+        {
+          "section": "history",
+          "id": "history-1",
+          "action": "keep",
+          "tokens": 13,
+          "reason": "fits"
+        },
+        {
+          "section": "question",
+          "id": "question",
+          "action": "keep",
+          "tokens": 12,
+          "reason": "required"
+        }
+      ],
+      "promptSha256": "503938d061a15895d8fb38de9fbe44599cd3faf8b2f043648cfc4f245220582e",
+      "called": true,
+      "text": "{\n  \"answer\": \"Larch\"\n}",
+      "admission": {
+        "admitted": true,
+        "reason": null,
+        "contextTokens": 1024,
+        "modelBudget": 17179869184,
+        "hostReserve": 2576980377,
+        "additional": 0,
+        "estimate": 8243209207,
+        "source": "heuristic",
+        "available": 6637404160,
+        "pressure": 1,
+        "residentBytes": 9062934996,
+        "modelDigest": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911"
+      },
+      "usage": {
+        "inputTokens": 268,
+        "outputTokens": 12
+      },
+      "elapsedMs": 781,
+      "correct": true
+    },
+    {
+      "id": "route",
+      "arm": "budgeted",
+      "expected": "larch",
+      "status": "ready",
+      "reason": null,
+      "model": "qwen3.5:9b",
+      "mode": "strict",
+      "contextTokens": 1024,
+      "responseTokens": 48,
+      "promptTokens": 174,
+      "sections": {
+        "system": {
+          "allocated": 44,
+          "used": 44
+        },
+        "question": {
+          "allocated": 12,
+          "used": 12
+        },
+        "documents": {
+          "allocated": 100,
+          "used": 83
+        },
+        "tools": {
+          "allocated": 0,
+          "used": 0
+        },
+        "history": {
+          "allocated": 28,
+          "used": 28
+        },
+        "framing": {
+          "allocated": 7,
+          "used": 7
+        }
+      },
+      "decisions": [
+        {
+          "section": "system",
+          "id": "system",
+          "action": "keep",
+          "tokens": 44,
+          "reason": "required"
+        },
+        {
+          "section": "documents",
+          "id": "route-record",
+          "action": "keep",
+          "tokens": 25,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "route-adjacent",
+          "action": "keep",
+          "tokens": 26,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "route-note-0",
+          "action": "keep",
+          "tokens": 32,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "route-note-1",
+          "action": "drop",
+          "tokens": 31,
+          "reason": "section-budget"
+        },
+        {
+          "section": "documents",
+          "id": "route-note-2",
+          "action": "drop",
+          "tokens": 31,
+          "reason": "section-budget"
+        },
+        {
+          "section": "documents",
+          "id": "route-note-3",
+          "action": "drop",
+          "tokens": 32,
+          "reason": "section-budget"
+        },
+        {
+          "section": "history",
+          "id": "history-0",
+          "action": "keep",
+          "tokens": 15,
+          "reason": "fits"
+        },
+        {
+          "section": "history",
+          "id": "history-1",
+          "action": "keep",
+          "tokens": 13,
+          "reason": "fits"
+        },
+        {
+          "section": "question",
+          "id": "question",
+          "action": "keep",
+          "tokens": 12,
+          "reason": "required"
+        }
+      ],
+      "promptSha256": "c3e2c27af53966461ed01aec4aff63d2ac4faf127be3790d57733ace78af59d1",
+      "called": true,
+      "text": "{\n  \"answer\": \"Larch\"\n}",
+      "admission": {
+        "admitted": true,
+        "reason": null,
+        "contextTokens": 1024,
+        "modelBudget": 17179869184,
+        "hostReserve": 2576980377,
+        "additional": 0,
+        "estimate": 8243209207,
+        "source": "heuristic",
+        "available": 6625492992,
+        "pressure": 1,
+        "residentBytes": 9171577300,
+        "modelDigest": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911"
+      },
+      "usage": {
+        "inputTokens": 174,
+        "outputTokens": 12
+      },
+      "elapsedMs": 572,
+      "correct": true
+    },
+    {
+      "id": "slot",
+      "arm": "budgeted",
+      "expected": "north",
+      "status": "ready",
+      "reason": null,
+      "model": "qwen3.5:9b",
+      "mode": "strict",
+      "contextTokens": 1024,
+      "responseTokens": 48,
+      "promptTokens": 177,
+      "sections": {
+        "system": {
+          "allocated": 44,
+          "used": 44
+        },
+        "question": {
+          "allocated": 13,
+          "used": 13
+        },
+        "documents": {
+          "allocated": 100,
+          "used": 85
+        },
+        "tools": {
+          "allocated": 0,
+          "used": 0
+        },
+        "history": {
+          "allocated": 28,
+          "used": 28
+        },
+        "framing": {
+          "allocated": 7,
+          "used": 7
+        }
+      },
+      "decisions": [
+        {
+          "section": "system",
+          "id": "system",
+          "action": "keep",
+          "tokens": 44,
+          "reason": "required"
+        },
+        {
+          "section": "documents",
+          "id": "slot-record",
+          "action": "keep",
+          "tokens": 25,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "slot-adjacent",
+          "action": "keep",
+          "tokens": 28,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "slot-note-0",
+          "action": "keep",
+          "tokens": 32,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "slot-note-1",
+          "action": "drop",
+          "tokens": 31,
+          "reason": "section-budget"
+        },
+        {
+          "section": "documents",
+          "id": "slot-note-2",
+          "action": "drop",
+          "tokens": 31,
+          "reason": "section-budget"
+        },
+        {
+          "section": "documents",
+          "id": "slot-note-3",
+          "action": "drop",
+          "tokens": 32,
+          "reason": "section-budget"
+        },
+        {
+          "section": "history",
+          "id": "history-0",
+          "action": "keep",
+          "tokens": 15,
+          "reason": "fits"
+        },
+        {
+          "section": "history",
+          "id": "history-1",
+          "action": "keep",
+          "tokens": 13,
+          "reason": "fits"
+        },
+        {
+          "section": "question",
+          "id": "question",
+          "action": "keep",
+          "tokens": 13,
+          "reason": "required"
+        }
+      ],
+      "promptSha256": "a115b43461482e4c8cef5827390f8c17438f28502f4edd1d7a3a89a74e433e48",
+      "called": true,
+      "text": "{\n  \"answer\": \"North\"\n}",
+      "admission": {
+        "admitted": true,
+        "reason": null,
+        "contextTokens": 1024,
+        "modelBudget": 17179869184,
+        "hostReserve": 2576980377,
+        "additional": 0,
+        "estimate": 8243209207,
+        "source": "heuristic",
+        "available": 6493339648,
+        "pressure": 1,
+        "residentBytes": 9336433108,
+        "modelDigest": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911"
+      },
+      "usage": {
+        "inputTokens": 177,
+        "outputTokens": 11
+      },
+      "elapsedMs": 577,
+      "correct": true
+    },
+    {
+      "id": "slot",
+      "arm": "full",
+      "expected": "north",
+      "status": "ready",
+      "reason": null,
+      "model": "qwen3.5:9b",
+      "mode": "strict",
+      "contextTokens": 1024,
+      "responseTokens": 48,
+      "promptTokens": 271,
+      "sections": {
+        "system": {
+          "allocated": 44,
+          "used": 44
+        },
+        "question": {
+          "allocated": 13,
+          "used": 13
+        },
+        "documents": {
+          "allocated": 179,
+          "used": 179
+        },
+        "tools": {
+          "allocated": 0,
+          "used": 0
+        },
+        "history": {
+          "allocated": 28,
+          "used": 28
+        },
+        "framing": {
+          "allocated": 7,
+          "used": 7
+        }
+      },
+      "decisions": [
+        {
+          "section": "system",
+          "id": "system",
+          "action": "keep",
+          "tokens": 44,
+          "reason": "required"
+        },
+        {
+          "section": "documents",
+          "id": "slot-record",
+          "action": "keep",
+          "tokens": 25,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "slot-adjacent",
+          "action": "keep",
+          "tokens": 28,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "slot-note-0",
+          "action": "keep",
+          "tokens": 32,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "slot-note-1",
+          "action": "keep",
+          "tokens": 31,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "slot-note-2",
+          "action": "keep",
+          "tokens": 31,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "slot-note-3",
+          "action": "keep",
+          "tokens": 32,
+          "reason": "fits"
+        },
+        {
+          "section": "history",
+          "id": "history-0",
+          "action": "keep",
+          "tokens": 15,
+          "reason": "fits"
+        },
+        {
+          "section": "history",
+          "id": "history-1",
+          "action": "keep",
+          "tokens": 13,
+          "reason": "fits"
+        },
+        {
+          "section": "question",
+          "id": "question",
+          "action": "keep",
+          "tokens": 13,
+          "reason": "required"
+        }
+      ],
+      "promptSha256": "c3f054cb9beb122c4b1dc0676e701b2343315a7b2d57e37c023fff6c056dfbc4",
+      "called": true,
+      "text": "{\n  \"answer\": \"North\"\n}",
+      "admission": {
+        "admitted": true,
+        "reason": null,
+        "contextTokens": 1024,
+        "modelBudget": 17179869184,
+        "hostReserve": 2576980377,
+        "additional": 0,
+        "estimate": 8243209207,
+        "source": "heuristic",
+        "available": 6532218880,
+        "pressure": 1,
+        "residentBytes": 9441814996,
+        "modelDigest": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911"
+      },
+      "usage": {
+        "inputTokens": 271,
+        "outputTokens": 11
+      },
+      "elapsedMs": 782,
+      "correct": true
+    },
+    {
+      "id": "stitch",
+      "arm": "full",
+      "expected": "woven",
+      "status": "ready",
+      "reason": null,
+      "model": "qwen3.5:9b",
+      "mode": "strict",
+      "contextTokens": 1024,
+      "responseTokens": 48,
+      "promptTokens": 276,
+      "sections": {
+        "system": {
+          "allocated": 44,
+          "used": 44
+        },
+        "question": {
+          "allocated": 12,
+          "used": 12
+        },
+        "documents": {
+          "allocated": 185,
+          "used": 185
+        },
+        "tools": {
+          "allocated": 0,
+          "used": 0
+        },
+        "history": {
+          "allocated": 28,
+          "used": 28
+        },
+        "framing": {
+          "allocated": 7,
+          "used": 7
+        }
+      },
+      "decisions": [
+        {
+          "section": "system",
+          "id": "system",
+          "action": "keep",
+          "tokens": 44,
+          "reason": "required"
+        },
+        {
+          "section": "documents",
+          "id": "stitch-record",
+          "action": "keep",
+          "tokens": 26,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "stitch-adjacent",
+          "action": "keep",
+          "tokens": 29,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "stitch-note-0",
+          "action": "keep",
+          "tokens": 33,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "stitch-note-1",
+          "action": "keep",
+          "tokens": 32,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "stitch-note-2",
+          "action": "keep",
+          "tokens": 32,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "stitch-note-3",
+          "action": "keep",
+          "tokens": 33,
+          "reason": "fits"
+        },
+        {
+          "section": "history",
+          "id": "history-0",
+          "action": "keep",
+          "tokens": 15,
+          "reason": "fits"
+        },
+        {
+          "section": "history",
+          "id": "history-1",
+          "action": "keep",
+          "tokens": 13,
+          "reason": "fits"
+        },
+        {
+          "section": "question",
+          "id": "question",
+          "action": "keep",
+          "tokens": 12,
+          "reason": "required"
+        }
+      ],
+      "promptSha256": "eb7228b0b1ba9a384e0953c983ab708953c9c744425a48d2ebc063e12bb147fe",
+      "called": true,
+      "text": "{\n  \"answer\": \"woven\"\n}",
+      "admission": {
+        "admitted": true,
+        "reason": null,
+        "contextTokens": 1024,
+        "modelBudget": 17179869184,
+        "hostReserve": 2576980377,
+        "additional": 0,
+        "estimate": 8243209207,
+        "source": "heuristic",
+        "available": 6527238144,
+        "pressure": 1,
+        "residentBytes": 9600199124,
+        "modelDigest": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911"
+      },
+      "usage": {
+        "inputTokens": 276,
+        "outputTokens": 12
+      },
+      "elapsedMs": 784,
+      "correct": true
+    },
+    {
+      "id": "stitch",
+      "arm": "budgeted",
+      "expected": "woven",
+      "status": "ready",
+      "reason": null,
+      "model": "qwen3.5:9b",
+      "mode": "strict",
+      "contextTokens": 1024,
+      "responseTokens": 48,
+      "promptTokens": 179,
+      "sections": {
+        "system": {
+          "allocated": 44,
+          "used": 44
+        },
+        "question": {
+          "allocated": 12,
+          "used": 12
+        },
+        "documents": {
+          "allocated": 100,
+          "used": 88
+        },
+        "tools": {
+          "allocated": 0,
+          "used": 0
+        },
+        "history": {
+          "allocated": 28,
+          "used": 28
+        },
+        "framing": {
+          "allocated": 7,
+          "used": 7
+        }
+      },
+      "decisions": [
+        {
+          "section": "system",
+          "id": "system",
+          "action": "keep",
+          "tokens": 44,
+          "reason": "required"
+        },
+        {
+          "section": "documents",
+          "id": "stitch-record",
+          "action": "keep",
+          "tokens": 26,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "stitch-adjacent",
+          "action": "keep",
+          "tokens": 29,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "stitch-note-0",
+          "action": "keep",
+          "tokens": 33,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "stitch-note-1",
+          "action": "drop",
+          "tokens": 32,
+          "reason": "section-budget"
+        },
+        {
+          "section": "documents",
+          "id": "stitch-note-2",
+          "action": "drop",
+          "tokens": 32,
+          "reason": "section-budget"
+        },
+        {
+          "section": "documents",
+          "id": "stitch-note-3",
+          "action": "drop",
+          "tokens": 33,
+          "reason": "section-budget"
+        },
+        {
+          "section": "history",
+          "id": "history-0",
+          "action": "keep",
+          "tokens": 15,
+          "reason": "fits"
+        },
+        {
+          "section": "history",
+          "id": "history-1",
+          "action": "keep",
+          "tokens": 13,
+          "reason": "fits"
+        },
+        {
+          "section": "question",
+          "id": "question",
+          "action": "keep",
+          "tokens": 12,
+          "reason": "required"
+        }
+      ],
+      "promptSha256": "41cf2f069c39f4b900e7a2a5ac78274fb52e3faa5ac652677c9c410cc4e9d3a9",
+      "called": true,
+      "text": "{\n  \"answer\": \"woven\"\n}",
+      "admission": {
+        "admitted": true,
+        "reason": null,
+        "contextTokens": 1024,
+        "modelBudget": 17179869184,
+        "hostReserve": 2576980377,
+        "additional": 0,
+        "estimate": 8243209207,
+        "source": "heuristic",
+        "available": 6656475136,
+        "pressure": 1,
+        "residentBytes": 9708841428,
+        "modelDigest": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911"
+      },
+      "usage": {
+        "inputTokens": 179,
+        "outputTokens": 12
+      },
+      "elapsedMs": 569,
+      "correct": true
+    },
+    {
+      "id": "pin",
+      "arm": "budgeted",
+      "expected": "oval",
+      "status": "ready",
+      "reason": null,
+      "model": "qwen3.5:9b",
+      "mode": "strict",
+      "contextTokens": 1024,
+      "responseTokens": 48,
+      "promptTokens": 178,
+      "sections": {
+        "system": {
+          "allocated": 44,
+          "used": 44
+        },
+        "question": {
+          "allocated": 15,
+          "used": 15
+        },
+        "documents": {
+          "allocated": 100,
+          "used": 84
+        },
+        "tools": {
+          "allocated": 0,
+          "used": 0
+        },
+        "history": {
+          "allocated": 28,
+          "used": 28
+        },
+        "framing": {
+          "allocated": 7,
+          "used": 7
+        }
+      },
+      "decisions": [
+        {
+          "section": "system",
+          "id": "system",
+          "action": "keep",
+          "tokens": 44,
+          "reason": "required"
+        },
+        {
+          "section": "documents",
+          "id": "pin-record",
+          "action": "keep",
+          "tokens": 26,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "pin-adjacent",
+          "action": "keep",
+          "tokens": 26,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "pin-note-0",
+          "action": "keep",
+          "tokens": 32,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "pin-note-1",
+          "action": "drop",
+          "tokens": 31,
+          "reason": "section-budget"
+        },
+        {
+          "section": "documents",
+          "id": "pin-note-2",
+          "action": "drop",
+          "tokens": 31,
+          "reason": "section-budget"
+        },
+        {
+          "section": "documents",
+          "id": "pin-note-3",
+          "action": "drop",
+          "tokens": 32,
+          "reason": "section-budget"
+        },
+        {
+          "section": "history",
+          "id": "history-0",
+          "action": "keep",
+          "tokens": 15,
+          "reason": "fits"
+        },
+        {
+          "section": "history",
+          "id": "history-1",
+          "action": "keep",
+          "tokens": 13,
+          "reason": "fits"
+        },
+        {
+          "section": "question",
+          "id": "question",
+          "action": "keep",
+          "tokens": 15,
+          "reason": "required"
+        }
+      ],
+      "promptSha256": "8c35ca1b33ed7090f88ffc13d6d16454d820b0ec6620531b1a3228ac5e51f500",
+      "called": true,
+      "text": "{\n  \"answer\": \"oval\"\n}",
+      "admission": {
+        "admitted": true,
+        "reason": null,
+        "contextTokens": 1024,
+        "modelBudget": 17179869184,
+        "hostReserve": 2576980377,
+        "additional": 0,
+        "estimate": 8243209207,
+        "source": "heuristic",
+        "available": 6536380416,
+        "pressure": 1,
+        "residentBytes": 9874287060,
+        "modelDigest": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911"
+      },
+      "usage": {
+        "inputTokens": 178,
+        "outputTokens": 11
+      },
+      "elapsedMs": 526,
+      "correct": true
+    },
+    {
+      "id": "pin",
+      "arm": "full",
+      "expected": "oval",
+      "status": "ready",
+      "reason": null,
+      "model": "qwen3.5:9b",
+      "mode": "strict",
+      "contextTokens": 1024,
+      "responseTokens": 48,
+      "promptTokens": 272,
+      "sections": {
+        "system": {
+          "allocated": 44,
+          "used": 44
+        },
+        "question": {
+          "allocated": 15,
+          "used": 15
+        },
+        "documents": {
+          "allocated": 178,
+          "used": 178
+        },
+        "tools": {
+          "allocated": 0,
+          "used": 0
+        },
+        "history": {
+          "allocated": 28,
+          "used": 28
+        },
+        "framing": {
+          "allocated": 7,
+          "used": 7
+        }
+      },
+      "decisions": [
+        {
+          "section": "system",
+          "id": "system",
+          "action": "keep",
+          "tokens": 44,
+          "reason": "required"
+        },
+        {
+          "section": "documents",
+          "id": "pin-record",
+          "action": "keep",
+          "tokens": 26,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "pin-adjacent",
+          "action": "keep",
+          "tokens": 26,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "pin-note-0",
+          "action": "keep",
+          "tokens": 32,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "pin-note-1",
+          "action": "keep",
+          "tokens": 31,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "pin-note-2",
+          "action": "keep",
+          "tokens": 31,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "pin-note-3",
+          "action": "keep",
+          "tokens": 32,
+          "reason": "fits"
+        },
+        {
+          "section": "history",
+          "id": "history-0",
+          "action": "keep",
+          "tokens": 15,
+          "reason": "fits"
+        },
+        {
+          "section": "history",
+          "id": "history-1",
+          "action": "keep",
+          "tokens": 13,
+          "reason": "fits"
+        },
+        {
+          "section": "question",
+          "id": "question",
+          "action": "keep",
+          "tokens": 15,
+          "reason": "required"
+        }
+      ],
+      "promptSha256": "303ccd6de8370078887f885bd3763eec3e57de05623563d864bc26e4e37ad4fd",
+      "called": true,
+      "text": "{\n  \"answer\": \"oval\"\n}",
+      "admission": {
+        "admitted": true,
+        "reason": null,
+        "contextTokens": 1024,
+        "modelBudget": 17179869184,
+        "hostReserve": 2576980377,
+        "additional": 0,
+        "estimate": 8243209207,
+        "source": "heuristic",
+        "available": 6566395904,
+        "pressure": 1,
+        "residentBytes": 9980656216,
+        "modelDigest": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911"
+      },
+      "usage": {
+        "inputTokens": 272,
+        "outputTokens": 11
+      },
+      "elapsedMs": 743,
+      "correct": true
+    },
+    {
+      "id": "flag",
+      "arm": "full",
+      "expected": "gold",
+      "status": "ready",
+      "reason": null,
+      "model": "qwen3.5:9b",
+      "mode": "strict",
+      "contextTokens": 1024,
+      "responseTokens": 48,
+      "promptTokens": 275,
+      "sections": {
+        "system": {
+          "allocated": 44,
+          "used": 44
+        },
+        "question": {
+          "allocated": 15,
+          "used": 15
+        },
+        "documents": {
+          "allocated": 181,
+          "used": 181
+        },
+        "tools": {
+          "allocated": 0,
+          "used": 0
+        },
+        "history": {
+          "allocated": 28,
+          "used": 28
+        },
+        "framing": {
+          "allocated": 7,
+          "used": 7
+        }
+      },
+      "decisions": [
+        {
+          "section": "system",
+          "id": "system",
+          "action": "keep",
+          "tokens": 44,
+          "reason": "required"
+        },
+        {
+          "section": "documents",
+          "id": "flag-record",
+          "action": "keep",
+          "tokens": 27,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "flag-adjacent",
+          "action": "keep",
+          "tokens": 28,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "flag-note-0",
+          "action": "keep",
+          "tokens": 32,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "flag-note-1",
+          "action": "keep",
+          "tokens": 31,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "flag-note-2",
+          "action": "keep",
+          "tokens": 31,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "flag-note-3",
+          "action": "keep",
+          "tokens": 32,
+          "reason": "fits"
+        },
+        {
+          "section": "history",
+          "id": "history-0",
+          "action": "keep",
+          "tokens": 15,
+          "reason": "fits"
+        },
+        {
+          "section": "history",
+          "id": "history-1",
+          "action": "keep",
+          "tokens": 13,
+          "reason": "fits"
+        },
+        {
+          "section": "question",
+          "id": "question",
+          "action": "keep",
+          "tokens": 15,
+          "reason": "required"
+        }
+      ],
+      "promptSha256": "d0cc6053c12a88bdcf0afc016acc550a492c9b80cdf64519e08f373ac7a8f2ee",
+      "called": true,
+      "text": "{\n  \"answer\": \"gold\"\n}",
+      "admission": {
+        "admitted": true,
+        "reason": null,
+        "contextTokens": 1024,
+        "modelBudget": 17179869184,
+        "hostReserve": 2576980377,
+        "additional": 0,
+        "estimate": 8243209207,
+        "source": "heuristic",
+        "available": 6601015296,
+        "pressure": 1,
+        "residentBytes": 10138347988,
+        "modelDigest": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911"
+      },
+      "usage": {
+        "inputTokens": 275,
+        "outputTokens": 11
+      },
+      "elapsedMs": 745,
+      "correct": true
+    },
+    {
+      "id": "flag",
+      "arm": "budgeted",
+      "expected": "gold",
+      "status": "ready",
+      "reason": null,
+      "model": "qwen3.5:9b",
+      "mode": "strict",
+      "contextTokens": 1024,
+      "responseTokens": 48,
+      "promptTokens": 181,
+      "sections": {
+        "system": {
+          "allocated": 44,
+          "used": 44
+        },
+        "question": {
+          "allocated": 15,
+          "used": 15
+        },
+        "documents": {
+          "allocated": 100,
+          "used": 87
+        },
+        "tools": {
+          "allocated": 0,
+          "used": 0
+        },
+        "history": {
+          "allocated": 28,
+          "used": 28
+        },
+        "framing": {
+          "allocated": 7,
+          "used": 7
+        }
+      },
+      "decisions": [
+        {
+          "section": "system",
+          "id": "system",
+          "action": "keep",
+          "tokens": 44,
+          "reason": "required"
+        },
+        {
+          "section": "documents",
+          "id": "flag-record",
+          "action": "keep",
+          "tokens": 27,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "flag-adjacent",
+          "action": "keep",
+          "tokens": 28,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "flag-note-0",
+          "action": "keep",
+          "tokens": 32,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "flag-note-1",
+          "action": "drop",
+          "tokens": 31,
+          "reason": "section-budget"
+        },
+        {
+          "section": "documents",
+          "id": "flag-note-2",
+          "action": "drop",
+          "tokens": 31,
+          "reason": "section-budget"
+        },
+        {
+          "section": "documents",
+          "id": "flag-note-3",
+          "action": "drop",
+          "tokens": 32,
+          "reason": "section-budget"
+        },
+        {
+          "section": "history",
+          "id": "history-0",
+          "action": "keep",
+          "tokens": 15,
+          "reason": "fits"
+        },
+        {
+          "section": "history",
+          "id": "history-1",
+          "action": "keep",
+          "tokens": 13,
+          "reason": "fits"
+        },
+        {
+          "section": "question",
+          "id": "question",
+          "action": "keep",
+          "tokens": 15,
+          "reason": "required"
+        }
+      ],
+      "promptSha256": "598f15dde2265f230b01e6fa1df6f2d77613a7c05f6df04b3e3c86e940297118",
+      "called": true,
+      "text": "{\n  \"answer\": \"gold\"\n}",
+      "admission": {
+        "admitted": true,
+        "reason": null,
+        "contextTokens": 1024,
+        "modelBudget": 17179869184,
+        "hostReserve": 2576980377,
+        "additional": 0,
+        "estimate": 8243209207,
+        "source": "heuristic",
+        "available": 6673203200,
+        "pressure": 1,
+        "residentBytes": 10247285204,
+        "modelDigest": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911"
+      },
+      "usage": {
+        "inputTokens": 181,
+        "outputTokens": 11
+      },
+      "elapsedMs": 599,
+      "correct": true
+    },
+    {
+      "id": "tile",
+      "arm": "budgeted",
+      "expected": "hexagon",
+      "status": "ready",
+      "reason": null,
+      "model": "qwen3.5:9b",
+      "mode": "strict",
+      "contextTokens": 1024,
+      "responseTokens": 48,
+      "promptTokens": 176,
+      "sections": {
+        "system": {
+          "allocated": 44,
+          "used": 44
+        },
+        "question": {
+          "allocated": 12,
+          "used": 12
+        },
+        "documents": {
+          "allocated": 100,
+          "used": 85
+        },
+        "tools": {
+          "allocated": 0,
+          "used": 0
+        },
+        "history": {
+          "allocated": 28,
+          "used": 28
+        },
+        "framing": {
+          "allocated": 7,
+          "used": 7
+        }
+      },
+      "decisions": [
+        {
+          "section": "system",
+          "id": "system",
+          "action": "keep",
+          "tokens": 44,
+          "reason": "required"
+        },
+        {
+          "section": "documents",
+          "id": "tile-record",
+          "action": "keep",
+          "tokens": 27,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "tile-adjacent",
+          "action": "keep",
+          "tokens": 26,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "tile-note-0",
+          "action": "keep",
+          "tokens": 32,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "tile-note-1",
+          "action": "drop",
+          "tokens": 31,
+          "reason": "section-budget"
+        },
+        {
+          "section": "documents",
+          "id": "tile-note-2",
+          "action": "drop",
+          "tokens": 31,
+          "reason": "section-budget"
+        },
+        {
+          "section": "documents",
+          "id": "tile-note-3",
+          "action": "drop",
+          "tokens": 32,
+          "reason": "section-budget"
+        },
+        {
+          "section": "history",
+          "id": "history-0",
+          "action": "keep",
+          "tokens": 15,
+          "reason": "fits"
+        },
+        {
+          "section": "history",
+          "id": "history-1",
+          "action": "keep",
+          "tokens": 13,
+          "reason": "fits"
+        },
+        {
+          "section": "question",
+          "id": "question",
+          "action": "keep",
+          "tokens": 12,
+          "reason": "required"
+        }
+      ],
+      "promptSha256": "1ade1d99e9cdd67bc0427227101813812301c3b917071a4236e09ae00db45bfb",
+      "called": true,
+      "text": "{\n  \"answer\": \"hexagon\"\n}",
+      "admission": {
+        "admitted": true,
+        "reason": null,
+        "contextTokens": 1024,
+        "modelBudget": 17179869184,
+        "hostReserve": 2576980377,
+        "additional": 0,
+        "estimate": 8243209207,
+        "source": "heuristic",
+        "available": 6607454208,
+        "pressure": 1,
+        "residentBytes": 10410879444,
+        "modelDigest": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911"
+      },
+      "usage": {
+        "inputTokens": 176,
+        "outputTokens": 12
+      },
+      "elapsedMs": 573,
+      "correct": true
+    },
+    {
+      "id": "tile",
+      "arm": "full",
+      "expected": "hexagon",
+      "status": "ready",
+      "reason": null,
+      "model": "qwen3.5:9b",
+      "mode": "strict",
+      "contextTokens": 1024,
+      "responseTokens": 48,
+      "promptTokens": 270,
+      "sections": {
+        "system": {
+          "allocated": 44,
+          "used": 44
+        },
+        "question": {
+          "allocated": 12,
+          "used": 12
+        },
+        "documents": {
+          "allocated": 179,
+          "used": 179
+        },
+        "tools": {
+          "allocated": 0,
+          "used": 0
+        },
+        "history": {
+          "allocated": 28,
+          "used": 28
+        },
+        "framing": {
+          "allocated": 7,
+          "used": 7
+        }
+      },
+      "decisions": [
+        {
+          "section": "system",
+          "id": "system",
+          "action": "keep",
+          "tokens": 44,
+          "reason": "required"
+        },
+        {
+          "section": "documents",
+          "id": "tile-record",
+          "action": "keep",
+          "tokens": 27,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "tile-adjacent",
+          "action": "keep",
+          "tokens": 26,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "tile-note-0",
+          "action": "keep",
+          "tokens": 32,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "tile-note-1",
+          "action": "keep",
+          "tokens": 31,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "tile-note-2",
+          "action": "keep",
+          "tokens": 31,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "tile-note-3",
+          "action": "keep",
+          "tokens": 32,
+          "reason": "fits"
+        },
+        {
+          "section": "history",
+          "id": "history-0",
+          "action": "keep",
+          "tokens": 15,
+          "reason": "fits"
+        },
+        {
+          "section": "history",
+          "id": "history-1",
+          "action": "keep",
+          "tokens": 13,
+          "reason": "fits"
+        },
+        {
+          "section": "question",
+          "id": "question",
+          "action": "keep",
+          "tokens": 12,
+          "reason": "required"
+        }
+      ],
+      "promptSha256": "76236e38fe46ae2bcbf8008964e2b17af94245b05c0c81890b30709722b98612",
+      "called": true,
+      "text": "{\n  \"answer\": \"hexagon\"\n}",
+      "admission": {
+        "admitted": true,
+        "reason": null,
+        "contextTokens": 1024,
+        "modelBudget": 17179869184,
+        "hostReserve": 2576980377,
+        "additional": 0,
+        "estimate": 8243209207,
+        "source": "heuristic",
+        "available": 6643187712,
+        "pressure": 1,
+        "residentBytes": 10518620628,
+        "modelDigest": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911"
+      },
+      "usage": {
+        "inputTokens": 270,
+        "outputTokens": 12
+      },
+      "elapsedMs": 788,
+      "correct": true
+    },
+    {
+      "id": "bay",
+      "arm": "full",
+      "expected": "chalk",
+      "status": "ready",
+      "reason": null,
+      "model": "qwen3.5:9b",
+      "mode": "strict",
+      "contextTokens": 1024,
+      "responseTokens": 48,
+      "promptTokens": 271,
+      "sections": {
+        "system": {
+          "allocated": 44,
+          "used": 44
+        },
+        "question": {
+          "allocated": 13,
+          "used": 13
+        },
+        "documents": {
+          "allocated": 179,
+          "used": 179
+        },
+        "tools": {
+          "allocated": 0,
+          "used": 0
+        },
+        "history": {
+          "allocated": 28,
+          "used": 28
+        },
+        "framing": {
+          "allocated": 7,
+          "used": 7
+        }
+      },
+      "decisions": [
+        {
+          "section": "system",
+          "id": "system",
+          "action": "keep",
+          "tokens": 44,
+          "reason": "required"
+        },
+        {
+          "section": "documents",
+          "id": "bay-record",
+          "action": "keep",
+          "tokens": 26,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "bay-adjacent",
+          "action": "keep",
+          "tokens": 27,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "bay-note-0",
+          "action": "keep",
+          "tokens": 32,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "bay-note-1",
+          "action": "keep",
+          "tokens": 31,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "bay-note-2",
+          "action": "keep",
+          "tokens": 31,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "bay-note-3",
+          "action": "keep",
+          "tokens": 32,
+          "reason": "fits"
+        },
+        {
+          "section": "history",
+          "id": "history-0",
+          "action": "keep",
+          "tokens": 15,
+          "reason": "fits"
+        },
+        {
+          "section": "history",
+          "id": "history-1",
+          "action": "keep",
+          "tokens": 13,
+          "reason": "fits"
+        },
+        {
+          "section": "question",
+          "id": "question",
+          "action": "keep",
+          "tokens": 13,
+          "reason": "required"
+        }
+      ],
+      "promptSha256": "685041041cec7cb4d1543878770bf9ca00434a66032dc72c9a0f2bb8275d8d37",
+      "called": true,
+      "text": "{\n  \"answer\": \"Chalk\"\n}",
+      "admission": {
+        "admitted": true,
+        "reason": null,
+        "contextTokens": 1024,
+        "modelBudget": 17179869184,
+        "hostReserve": 2576980377,
+        "additional": 0,
+        "estimate": 8243209207,
+        "source": "heuristic",
+        "available": 6647152640,
+        "pressure": 1,
+        "residentBytes": 10676709844,
+        "modelDigest": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911"
+      },
+      "usage": {
+        "inputTokens": 271,
+        "outputTokens": 12
+      },
+      "elapsedMs": 790,
+      "correct": true
+    },
+    {
+      "id": "bay",
+      "arm": "budgeted",
+      "expected": "chalk",
+      "status": "ready",
+      "reason": null,
+      "model": "qwen3.5:9b",
+      "mode": "strict",
+      "contextTokens": 1024,
+      "responseTokens": 48,
+      "promptTokens": 177,
+      "sections": {
+        "system": {
+          "allocated": 44,
+          "used": 44
+        },
+        "question": {
+          "allocated": 13,
+          "used": 13
+        },
+        "documents": {
+          "allocated": 100,
+          "used": 85
+        },
+        "tools": {
+          "allocated": 0,
+          "used": 0
+        },
+        "history": {
+          "allocated": 28,
+          "used": 28
+        },
+        "framing": {
+          "allocated": 7,
+          "used": 7
+        }
+      },
+      "decisions": [
+        {
+          "section": "system",
+          "id": "system",
+          "action": "keep",
+          "tokens": 44,
+          "reason": "required"
+        },
+        {
+          "section": "documents",
+          "id": "bay-record",
+          "action": "keep",
+          "tokens": 26,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "bay-adjacent",
+          "action": "keep",
+          "tokens": 27,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "bay-note-0",
+          "action": "keep",
+          "tokens": 32,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "bay-note-1",
+          "action": "drop",
+          "tokens": 31,
+          "reason": "section-budget"
+        },
+        {
+          "section": "documents",
+          "id": "bay-note-2",
+          "action": "drop",
+          "tokens": 31,
+          "reason": "section-budget"
+        },
+        {
+          "section": "documents",
+          "id": "bay-note-3",
+          "action": "drop",
+          "tokens": 32,
+          "reason": "section-budget"
+        },
+        {
+          "section": "history",
+          "id": "history-0",
+          "action": "keep",
+          "tokens": 15,
+          "reason": "fits"
+        },
+        {
+          "section": "history",
+          "id": "history-1",
+          "action": "keep",
+          "tokens": 13,
+          "reason": "fits"
+        },
+        {
+          "section": "question",
+          "id": "question",
+          "action": "keep",
+          "tokens": 13,
+          "reason": "required"
+        }
+      ],
+      "promptSha256": "cb9cf9739c7e6fa562807967a49f6d7f141167e21969ce1eedde6fbab5c8c84b",
+      "called": true,
+      "text": "{\n  \"answer\": \"Chalk\"\n}",
+      "admission": {
+        "admitted": true,
+        "reason": null,
+        "contextTokens": 1024,
+        "modelBudget": 17179869184,
+        "hostReserve": 2576980377,
+        "additional": 0,
+        "estimate": 8243209207,
+        "source": "heuristic",
+        "available": 6730776576,
+        "pressure": 1,
+        "residentBytes": 10785647060,
+        "modelDigest": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911"
+      },
+      "usage": {
+        "inputTokens": 177,
+        "outputTokens": 12
+      },
+      "elapsedMs": 542,
+      "correct": true
+    },
+    {
+      "id": "ink",
+      "arm": "budgeted",
+      "expected": "teal",
+      "status": "ready",
+      "reason": null,
+      "model": "qwen3.5:9b",
+      "mode": "strict",
+      "contextTokens": 1024,
+      "responseTokens": 48,
+      "promptTokens": 177,
+      "sections": {
+        "system": {
+          "allocated": 44,
+          "used": 44
+        },
+        "question": {
+          "allocated": 14,
+          "used": 14
+        },
+        "documents": {
+          "allocated": 100,
+          "used": 84
+        },
+        "tools": {
+          "allocated": 0,
+          "used": 0
+        },
+        "history": {
+          "allocated": 28,
+          "used": 28
+        },
+        "framing": {
+          "allocated": 7,
+          "used": 7
+        }
+      },
+      "decisions": [
+        {
+          "section": "system",
+          "id": "system",
+          "action": "keep",
+          "tokens": 44,
+          "reason": "required"
+        },
+        {
+          "section": "documents",
+          "id": "ink-record",
+          "action": "keep",
+          "tokens": 26,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "ink-adjacent",
+          "action": "keep",
+          "tokens": 26,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "ink-note-0",
+          "action": "keep",
+          "tokens": 32,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "ink-note-1",
+          "action": "drop",
+          "tokens": 31,
+          "reason": "section-budget"
+        },
+        {
+          "section": "documents",
+          "id": "ink-note-2",
+          "action": "drop",
+          "tokens": 31,
+          "reason": "section-budget"
+        },
+        {
+          "section": "documents",
+          "id": "ink-note-3",
+          "action": "drop",
+          "tokens": 32,
+          "reason": "section-budget"
+        },
+        {
+          "section": "history",
+          "id": "history-0",
+          "action": "keep",
+          "tokens": 15,
+          "reason": "fits"
+        },
+        {
+          "section": "history",
+          "id": "history-1",
+          "action": "keep",
+          "tokens": 13,
+          "reason": "fits"
+        },
+        {
+          "section": "question",
+          "id": "question",
+          "action": "keep",
+          "tokens": 14,
+          "reason": "required"
+        }
+      ],
+      "promptSha256": "aae27fe23c3df50e4602874fee0eb2f4af6bc6ad0618d0a84b7d539f4ec750f4",
+      "called": true,
+      "text": "{\n  \"answer\": \"teal\"\n}",
+      "admission": {
+        "admitted": true,
+        "reason": null,
+        "contextTokens": 1024,
+        "modelBudget": 17179869184,
+        "hostReserve": 2576980377,
+        "additional": 0,
+        "estimate": 8243209207,
+        "source": "heuristic",
+        "available": 6608896000,
+        "pressure": 1,
+        "residentBytes": 10951313996,
+        "modelDigest": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911"
+      },
+      "usage": {
+        "inputTokens": 177,
+        "outputTokens": 12
+      },
+      "elapsedMs": 586,
+      "correct": true
+    },
+    {
+      "id": "ink",
+      "arm": "full",
+      "expected": "teal",
+      "status": "ready",
+      "reason": null,
+      "model": "qwen3.5:9b",
+      "mode": "strict",
+      "contextTokens": 1024,
+      "responseTokens": 48,
+      "promptTokens": 271,
+      "sections": {
+        "system": {
+          "allocated": 44,
+          "used": 44
+        },
+        "question": {
+          "allocated": 14,
+          "used": 14
+        },
+        "documents": {
+          "allocated": 178,
+          "used": 178
+        },
+        "tools": {
+          "allocated": 0,
+          "used": 0
+        },
+        "history": {
+          "allocated": 28,
+          "used": 28
+        },
+        "framing": {
+          "allocated": 7,
+          "used": 7
+        }
+      },
+      "decisions": [
+        {
+          "section": "system",
+          "id": "system",
+          "action": "keep",
+          "tokens": 44,
+          "reason": "required"
+        },
+        {
+          "section": "documents",
+          "id": "ink-record",
+          "action": "keep",
+          "tokens": 26,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "ink-adjacent",
+          "action": "keep",
+          "tokens": 26,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "ink-note-0",
+          "action": "keep",
+          "tokens": 32,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "ink-note-1",
+          "action": "keep",
+          "tokens": 31,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "ink-note-2",
+          "action": "keep",
+          "tokens": 31,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "ink-note-3",
+          "action": "keep",
+          "tokens": 32,
+          "reason": "fits"
+        },
+        {
+          "section": "history",
+          "id": "history-0",
+          "action": "keep",
+          "tokens": 15,
+          "reason": "fits"
+        },
+        {
+          "section": "history",
+          "id": "history-1",
+          "action": "keep",
+          "tokens": 13,
+          "reason": "fits"
+        },
+        {
+          "section": "question",
+          "id": "question",
+          "action": "keep",
+          "tokens": 14,
+          "reason": "required"
+        }
+      ],
+      "promptSha256": "08a3cde326ae254e25f0915316ca8bf07763a3c50a5b3e142a8962ff911304a1",
+      "called": true,
+      "text": "{\n  \"answer\": \"teal\"\n}",
+      "admission": {
+        "admitted": true,
+        "reason": null,
+        "contextTokens": 1024,
+        "modelBudget": 17179869184,
+        "hostReserve": 2576980377,
+        "additional": 0,
+        "estimate": 8243209207,
+        "source": "heuristic",
+        "available": 6688997376,
+        "pressure": 1,
+        "residentBytes": 11053853140,
+        "modelDigest": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911"
+      },
+      "usage": {
+        "inputTokens": 271,
+        "outputTokens": 12
+      },
+      "elapsedMs": 808,
+      "correct": true
+    },
+    {
+      "id": "rope",
+      "arm": "full",
+      "expected": "navy",
+      "status": "ready",
+      "reason": null,
+      "model": "qwen3.5:9b",
+      "mode": "strict",
+      "contextTokens": 1024,
+      "responseTokens": 48,
+      "promptTokens": 276,
+      "sections": {
+        "system": {
+          "allocated": 44,
+          "used": 44
+        },
+        "question": {
+          "allocated": 14,
+          "used": 14
+        },
+        "documents": {
+          "allocated": 157,
+          "used": 157
+        },
+        "tools": {
+          "allocated": 0,
+          "used": 0
+        },
+        "history": {
+          "allocated": 54,
+          "used": 54
+        },
+        "framing": {
+          "allocated": 7,
+          "used": 7
+        }
+      },
+      "decisions": [
+        {
+          "section": "system",
+          "id": "system",
+          "action": "keep",
+          "tokens": 44,
+          "reason": "required"
+        },
+        {
+          "section": "documents",
+          "id": "rope-adjacent",
+          "action": "keep",
+          "tokens": 27,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "rope-note-0",
+          "action": "keep",
+          "tokens": 33,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "rope-note-1",
+          "action": "keep",
+          "tokens": 32,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "rope-note-2",
+          "action": "keep",
+          "tokens": 32,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "rope-note-3",
+          "action": "keep",
+          "tokens": 33,
+          "reason": "fits"
+        },
+        {
+          "section": "history",
+          "id": "history-0",
+          "action": "keep",
+          "tokens": 15,
+          "reason": "fits"
+        },
+        {
+          "section": "history",
+          "id": "history-1",
+          "action": "keep",
+          "tokens": 13,
+          "reason": "fits"
+        },
+        {
+          "section": "history",
+          "id": "history-2",
+          "action": "keep",
+          "tokens": 14,
+          "reason": "fits"
+        },
+        {
+          "section": "history",
+          "id": "history-3",
+          "action": "keep",
+          "tokens": 12,
+          "reason": "fits"
+        },
+        {
+          "section": "question",
+          "id": "question",
+          "action": "keep",
+          "tokens": 14,
+          "reason": "required"
+        }
+      ],
+      "promptSha256": "139c035abda2af9c14131370ef8ce5204babd6ee57cc88472c32a2768cc39693",
+      "called": true,
+      "text": "{\n  \"answer\": \"navy\"\n}",
+      "admission": {
+        "admitted": true,
+        "reason": null,
+        "contextTokens": 1024,
+        "modelBudget": 17179869184,
+        "hostReserve": 2576980377,
+        "additional": 0,
+        "estimate": 8243209207,
+        "source": "heuristic",
+        "available": 6689161216,
+        "pressure": 1,
+        "residentBytes": 11214891476,
+        "modelDigest": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911"
+      },
+      "usage": {
+        "inputTokens": 276,
+        "outputTokens": 12
+      },
+      "elapsedMs": 785,
+      "correct": true
+    },
+    {
+      "id": "rope",
+      "arm": "budgeted",
+      "expected": "navy",
+      "status": "ready",
+      "reason": null,
+      "model": "qwen3.5:9b",
+      "mode": "strict",
+      "contextTokens": 1024,
+      "responseTokens": 48,
+      "promptTokens": 211,
+      "sections": {
+        "system": {
+          "allocated": 44,
+          "used": 44
+        },
+        "question": {
+          "allocated": 14,
+          "used": 14
+        },
+        "documents": {
+          "allocated": 100,
+          "used": 92
+        },
+        "tools": {
+          "allocated": 0,
+          "used": 0
+        },
+        "history": {
+          "allocated": 54,
+          "used": 54
+        },
+        "framing": {
+          "allocated": 7,
+          "used": 7
+        }
+      },
+      "decisions": [
+        {
+          "section": "system",
+          "id": "system",
+          "action": "keep",
+          "tokens": 44,
+          "reason": "required"
+        },
+        {
+          "section": "documents",
+          "id": "rope-adjacent",
+          "action": "keep",
+          "tokens": 27,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "rope-note-0",
+          "action": "keep",
+          "tokens": 33,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "rope-note-1",
+          "action": "keep",
+          "tokens": 32,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "rope-note-2",
+          "action": "drop",
+          "tokens": 32,
+          "reason": "section-budget"
+        },
+        {
+          "section": "documents",
+          "id": "rope-note-3",
+          "action": "drop",
+          "tokens": 33,
+          "reason": "section-budget"
+        },
+        {
+          "section": "history",
+          "id": "history-0",
+          "action": "keep",
+          "tokens": 15,
+          "reason": "fits"
+        },
+        {
+          "section": "history",
+          "id": "history-1",
+          "action": "keep",
+          "tokens": 13,
+          "reason": "fits"
+        },
+        {
+          "section": "history",
+          "id": "history-2",
+          "action": "keep",
+          "tokens": 14,
+          "reason": "fits"
+        },
+        {
+          "section": "history",
+          "id": "history-3",
+          "action": "keep",
+          "tokens": 12,
+          "reason": "fits"
+        },
+        {
+          "section": "question",
+          "id": "question",
+          "action": "keep",
+          "tokens": 14,
+          "reason": "required"
+        }
+      ],
+      "promptSha256": "62dc2b97740db2cacbd5367227baa0dab6070dd60050cb24b623f2849b751761",
+      "called": true,
+      "text": "{\n  \"answer\": \"navy\"\n}",
+      "admission": {
+        "admitted": true,
+        "reason": null,
+        "contextTokens": 1024,
+        "modelBudget": 17179869184,
+        "hostReserve": 2576980377,
+        "additional": 0,
+        "estimate": 8243209207,
+        "source": "heuristic",
+        "available": 6729646080,
+        "pressure": 1,
+        "residentBytes": 11323828692,
+        "modelDigest": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911"
+      },
+      "usage": {
+        "inputTokens": 211,
+        "outputTokens": 12
+      },
+      "elapsedMs": 616,
+      "correct": true
+    },
+    {
+      "id": "card",
+      "arm": "budgeted",
+      "expected": "willow",
+      "status": "ready",
+      "reason": null,
+      "model": "qwen3.5:9b",
+      "mode": "strict",
+      "contextTokens": 1024,
+      "responseTokens": 48,
+      "promptTokens": 209,
+      "sections": {
+        "system": {
+          "allocated": 44,
+          "used": 44
+        },
+        "question": {
+          "allocated": 13,
+          "used": 13
+        },
+        "documents": {
+          "allocated": 100,
+          "used": 89
+        },
+        "tools": {
+          "allocated": 0,
+          "used": 0
+        },
+        "history": {
+          "allocated": 56,
+          "used": 56
+        },
+        "framing": {
+          "allocated": 7,
+          "used": 7
+        }
+      },
+      "decisions": [
+        {
+          "section": "system",
+          "id": "system",
+          "action": "keep",
+          "tokens": 44,
+          "reason": "required"
+        },
+        {
+          "section": "documents",
+          "id": "card-adjacent",
+          "action": "keep",
+          "tokens": 26,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "card-note-0",
+          "action": "keep",
+          "tokens": 32,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "card-note-1",
+          "action": "keep",
+          "tokens": 31,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "card-note-2",
+          "action": "drop",
+          "tokens": 31,
+          "reason": "section-budget"
+        },
+        {
+          "section": "documents",
+          "id": "card-note-3",
+          "action": "drop",
+          "tokens": 32,
+          "reason": "section-budget"
+        },
+        {
+          "section": "history",
+          "id": "history-0",
+          "action": "keep",
+          "tokens": 15,
+          "reason": "fits"
+        },
+        {
+          "section": "history",
+          "id": "history-1",
+          "action": "keep",
+          "tokens": 13,
+          "reason": "fits"
+        },
+        {
+          "section": "history",
+          "id": "history-2",
+          "action": "keep",
+          "tokens": 16,
+          "reason": "fits"
+        },
+        {
+          "section": "history",
+          "id": "history-3",
+          "action": "keep",
+          "tokens": 12,
+          "reason": "fits"
+        },
+        {
+          "section": "question",
+          "id": "question",
+          "action": "keep",
+          "tokens": 13,
+          "reason": "required"
+        }
+      ],
+      "promptSha256": "5f7b8700ce23ebed854d943195bebd8dc2216cb3210ca8d34a5fd636bd0c52e4",
+      "called": true,
+      "text": "{\n  \"answer\": \"Willow\"\n}",
+      "admission": {
+        "admitted": true,
+        "reason": null,
+        "contextTokens": 1024,
+        "modelBudget": 17179869184,
+        "hostReserve": 2576980377,
+        "additional": 0,
+        "estimate": 8243209207,
+        "source": "heuristic",
+        "available": 6645612544,
+        "pressure": 1,
+        "residentBytes": 11486620116,
+        "modelDigest": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911"
+      },
+      "usage": {
+        "inputTokens": 209,
+        "outputTokens": 12
+      },
+      "elapsedMs": 644,
+      "correct": true
+    },
+    {
+      "id": "card",
+      "arm": "full",
+      "expected": "willow",
+      "status": "ready",
+      "reason": null,
+      "model": "qwen3.5:9b",
+      "mode": "strict",
+      "contextTokens": 1024,
+      "responseTokens": 48,
+      "promptTokens": 272,
+      "sections": {
+        "system": {
+          "allocated": 44,
+          "used": 44
+        },
+        "question": {
+          "allocated": 13,
+          "used": 13
+        },
+        "documents": {
+          "allocated": 152,
+          "used": 152
+        },
+        "tools": {
+          "allocated": 0,
+          "used": 0
+        },
+        "history": {
+          "allocated": 56,
+          "used": 56
+        },
+        "framing": {
+          "allocated": 7,
+          "used": 7
+        }
+      },
+      "decisions": [
+        {
+          "section": "system",
+          "id": "system",
+          "action": "keep",
+          "tokens": 44,
+          "reason": "required"
+        },
+        {
+          "section": "documents",
+          "id": "card-adjacent",
+          "action": "keep",
+          "tokens": 26,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "card-note-0",
+          "action": "keep",
+          "tokens": 32,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "card-note-1",
+          "action": "keep",
+          "tokens": 31,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "card-note-2",
+          "action": "keep",
+          "tokens": 31,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "card-note-3",
+          "action": "keep",
+          "tokens": 32,
+          "reason": "fits"
+        },
+        {
+          "section": "history",
+          "id": "history-0",
+          "action": "keep",
+          "tokens": 15,
+          "reason": "fits"
+        },
+        {
+          "section": "history",
+          "id": "history-1",
+          "action": "keep",
+          "tokens": 13,
+          "reason": "fits"
+        },
+        {
+          "section": "history",
+          "id": "history-2",
+          "action": "keep",
+          "tokens": 16,
+          "reason": "fits"
+        },
+        {
+          "section": "history",
+          "id": "history-3",
+          "action": "keep",
+          "tokens": 12,
+          "reason": "fits"
+        },
+        {
+          "section": "question",
+          "id": "question",
+          "action": "keep",
+          "tokens": 13,
+          "reason": "required"
+        }
+      ],
+      "promptSha256": "408d5d90561e4e8037c78ca6ae79c71f6b678ba989447fadeb0cd9826809dd88",
+      "called": true,
+      "text": "{\n  \"answer\": \"Willow\"\n}",
+      "admission": {
+        "admitted": true,
+        "reason": null,
+        "contextTokens": 1024,
+        "modelBudget": 17179869184,
+        "hostReserve": 2576980377,
+        "additional": 0,
+        "estimate": 8243209207,
+        "source": "heuristic",
+        "available": 6683492352,
+        "pressure": 1,
+        "residentBytes": 11593181652,
+        "modelDigest": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911"
+      },
+      "usage": {
+        "inputTokens": 272,
+        "outputTokens": 12
+      },
+      "elapsedMs": 785,
+      "correct": true
+    },
+    {
+      "id": "frame",
+      "arm": "full",
+      "expected": "maple",
+      "status": "ready",
+      "reason": null,
+      "model": "qwen3.5:9b",
+      "mode": "strict",
+      "contextTokens": 1024,
+      "responseTokens": 48,
+      "promptTokens": 275,
+      "sections": {
+        "system": {
+          "allocated": 44,
+          "used": 44
+        },
+        "question": {
+          "allocated": 13,
+          "used": 13
+        },
+        "documents": {
+          "allocated": 155,
+          "used": 155
+        },
+        "tools": {
+          "allocated": 0,
+          "used": 0
+        },
+        "history": {
+          "allocated": 56,
+          "used": 56
+        },
+        "framing": {
+          "allocated": 7,
+          "used": 7
+        }
+      },
+      "decisions": [
+        {
+          "section": "system",
+          "id": "system",
+          "action": "keep",
+          "tokens": 44,
+          "reason": "required"
+        },
+        {
+          "section": "documents",
+          "id": "frame-adjacent",
+          "action": "keep",
+          "tokens": 29,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "frame-note-0",
+          "action": "keep",
+          "tokens": 32,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "frame-note-1",
+          "action": "keep",
+          "tokens": 31,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "frame-note-2",
+          "action": "keep",
+          "tokens": 31,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "frame-note-3",
+          "action": "keep",
+          "tokens": 32,
+          "reason": "fits"
+        },
+        {
+          "section": "history",
+          "id": "history-0",
+          "action": "keep",
+          "tokens": 15,
+          "reason": "fits"
+        },
+        {
+          "section": "history",
+          "id": "history-1",
+          "action": "keep",
+          "tokens": 13,
+          "reason": "fits"
+        },
+        {
+          "section": "history",
+          "id": "history-2",
+          "action": "keep",
+          "tokens": 16,
+          "reason": "fits"
+        },
+        {
+          "section": "history",
+          "id": "history-3",
+          "action": "keep",
+          "tokens": 12,
+          "reason": "fits"
+        },
+        {
+          "section": "question",
+          "id": "question",
+          "action": "keep",
+          "tokens": 13,
+          "reason": "required"
+        }
+      ],
+      "promptSha256": "990ec56d873ce9d719c52ca3e92cd94d2aeef96d6c5194f435c983f98c162d4f",
+      "called": true,
+      "text": "{\n  \"answer\": \"Maple\"\n}",
+      "admission": {
+        "admitted": true,
+        "reason": null,
+        "contextTokens": 1024,
+        "modelBudget": 17179869184,
+        "hostReserve": 2576980377,
+        "additional": 0,
+        "estimate": 8243209207,
+        "source": "heuristic",
+        "available": 6676955136,
+        "pressure": 1,
+        "residentBytes": 11755416020,
+        "modelDigest": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911"
+      },
+      "usage": {
+        "inputTokens": 275,
+        "outputTokens": 12
+      },
+      "elapsedMs": 795,
+      "correct": true
+    },
+    {
+      "id": "frame",
+      "arm": "budgeted",
+      "expected": "maple",
+      "status": "ready",
+      "reason": null,
+      "model": "qwen3.5:9b",
+      "mode": "strict",
+      "contextTokens": 1024,
+      "responseTokens": 48,
+      "promptTokens": 212,
+      "sections": {
+        "system": {
+          "allocated": 44,
+          "used": 44
+        },
+        "question": {
+          "allocated": 13,
+          "used": 13
+        },
+        "documents": {
+          "allocated": 100,
+          "used": 92
+        },
+        "tools": {
+          "allocated": 0,
+          "used": 0
+        },
+        "history": {
+          "allocated": 56,
+          "used": 56
+        },
+        "framing": {
+          "allocated": 7,
+          "used": 7
+        }
+      },
+      "decisions": [
+        {
+          "section": "system",
+          "id": "system",
+          "action": "keep",
+          "tokens": 44,
+          "reason": "required"
+        },
+        {
+          "section": "documents",
+          "id": "frame-adjacent",
+          "action": "keep",
+          "tokens": 29,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "frame-note-0",
+          "action": "keep",
+          "tokens": 32,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "frame-note-1",
+          "action": "keep",
+          "tokens": 31,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "frame-note-2",
+          "action": "drop",
+          "tokens": 31,
+          "reason": "section-budget"
+        },
+        {
+          "section": "documents",
+          "id": "frame-note-3",
+          "action": "drop",
+          "tokens": 32,
+          "reason": "section-budget"
+        },
+        {
+          "section": "history",
+          "id": "history-0",
+          "action": "keep",
+          "tokens": 15,
+          "reason": "fits"
+        },
+        {
+          "section": "history",
+          "id": "history-1",
+          "action": "keep",
+          "tokens": 13,
+          "reason": "fits"
+        },
+        {
+          "section": "history",
+          "id": "history-2",
+          "action": "keep",
+          "tokens": 16,
+          "reason": "fits"
+        },
+        {
+          "section": "history",
+          "id": "history-3",
+          "action": "keep",
+          "tokens": 12,
+          "reason": "fits"
+        },
+        {
+          "section": "question",
+          "id": "question",
+          "action": "keep",
+          "tokens": 13,
+          "reason": "required"
+        }
+      ],
+      "promptSha256": "47fe1dbf20de69e0d843137f7ee313916838cb7fa55bcd8e772ebb48568d0735",
+      "called": true,
+      "text": "{\n  \"answer\": \"Maple\"\n}",
+      "admission": {
+        "admitted": true,
+        "reason": null,
+        "contextTokens": 1024,
+        "modelBudget": 17179869184,
+        "hostReserve": 2576980377,
+        "additional": 0,
+        "estimate": 8243209207,
+        "source": "heuristic",
+        "available": 6762938368,
+        "pressure": 1,
+        "residentBytes": 11864353236,
+        "modelDigest": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911"
+      },
+      "usage": {
+        "inputTokens": 212,
+        "outputTokens": 12
+      },
+      "elapsedMs": 640,
+      "correct": true
+    },
+    {
+      "id": "song",
+      "arm": "budgeted",
+      "expected": "ripple",
+      "status": "ready",
+      "reason": null,
+      "model": "qwen3.5:9b",
+      "mode": "strict",
+      "contextTokens": 1024,
+      "responseTokens": 48,
+      "promptTokens": 215,
+      "sections": {
+        "system": {
+          "allocated": 44,
+          "used": 44
+        },
+        "question": {
+          "allocated": 15,
+          "used": 15
+        },
+        "documents": {
+          "allocated": 100,
+          "used": 92
+        },
+        "tools": {
+          "allocated": 0,
+          "used": 0
+        },
+        "history": {
+          "allocated": 57,
+          "used": 57
+        },
+        "framing": {
+          "allocated": 7,
+          "used": 7
+        }
+      },
+      "decisions": [
+        {
+          "section": "system",
+          "id": "system",
+          "action": "keep",
+          "tokens": 44,
+          "reason": "required"
+        },
+        {
+          "section": "documents",
+          "id": "song-adjacent",
+          "action": "keep",
+          "tokens": 29,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "song-note-0",
+          "action": "keep",
+          "tokens": 32,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "song-note-1",
+          "action": "keep",
+          "tokens": 31,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "song-note-2",
+          "action": "drop",
+          "tokens": 31,
+          "reason": "section-budget"
+        },
+        {
+          "section": "documents",
+          "id": "song-note-3",
+          "action": "drop",
+          "tokens": 32,
+          "reason": "section-budget"
+        },
+        {
+          "section": "history",
+          "id": "history-0",
+          "action": "keep",
+          "tokens": 15,
+          "reason": "fits"
+        },
+        {
+          "section": "history",
+          "id": "history-1",
+          "action": "keep",
+          "tokens": 13,
+          "reason": "fits"
+        },
+        {
+          "section": "history",
+          "id": "history-2",
+          "action": "keep",
+          "tokens": 17,
+          "reason": "fits"
+        },
+        {
+          "section": "history",
+          "id": "history-3",
+          "action": "keep",
+          "tokens": 12,
+          "reason": "fits"
+        },
+        {
+          "section": "question",
+          "id": "question",
+          "action": "keep",
+          "tokens": 15,
+          "reason": "required"
+        }
+      ],
+      "promptSha256": "75f94bdc8c5d0e4b058deb0f07557ed61971639205492e28ec5bfe04d77f055a",
+      "called": true,
+      "text": "{\n  \"answer\": \"Ripple\"\n}",
+      "admission": {
+        "admitted": true,
+        "reason": null,
+        "contextTokens": 1024,
+        "modelBudget": 17179869184,
+        "hostReserve": 2576980377,
+        "additional": 0,
+        "estimate": 8243209207,
+        "source": "heuristic",
+        "available": 6638731264,
+        "pressure": 1,
+        "residentBytes": 12027144660,
+        "modelDigest": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911"
+      },
+      "usage": {
+        "inputTokens": 215,
+        "outputTokens": 12
+      },
+      "elapsedMs": 702,
+      "correct": true
+    },
+    {
+      "id": "song",
+      "arm": "full",
+      "expected": "ripple",
+      "status": "ready",
+      "reason": null,
+      "model": "qwen3.5:9b",
+      "mode": "strict",
+      "contextTokens": 1024,
+      "responseTokens": 48,
+      "promptTokens": 278,
+      "sections": {
+        "system": {
+          "allocated": 44,
+          "used": 44
+        },
+        "question": {
+          "allocated": 15,
+          "used": 15
+        },
+        "documents": {
+          "allocated": 155,
+          "used": 155
+        },
+        "tools": {
+          "allocated": 0,
+          "used": 0
+        },
+        "history": {
+          "allocated": 57,
+          "used": 57
+        },
+        "framing": {
+          "allocated": 7,
+          "used": 7
+        }
+      },
+      "decisions": [
+        {
+          "section": "system",
+          "id": "system",
+          "action": "keep",
+          "tokens": 44,
+          "reason": "required"
+        },
+        {
+          "section": "documents",
+          "id": "song-adjacent",
+          "action": "keep",
+          "tokens": 29,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "song-note-0",
+          "action": "keep",
+          "tokens": 32,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "song-note-1",
+          "action": "keep",
+          "tokens": 31,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "song-note-2",
+          "action": "keep",
+          "tokens": 31,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "song-note-3",
+          "action": "keep",
+          "tokens": 32,
+          "reason": "fits"
+        },
+        {
+          "section": "history",
+          "id": "history-0",
+          "action": "keep",
+          "tokens": 15,
+          "reason": "fits"
+        },
+        {
+          "section": "history",
+          "id": "history-1",
+          "action": "keep",
+          "tokens": 13,
+          "reason": "fits"
+        },
+        {
+          "section": "history",
+          "id": "history-2",
+          "action": "keep",
+          "tokens": 17,
+          "reason": "fits"
+        },
+        {
+          "section": "history",
+          "id": "history-3",
+          "action": "keep",
+          "tokens": 12,
+          "reason": "fits"
+        },
+        {
+          "section": "question",
+          "id": "question",
+          "action": "keep",
+          "tokens": 15,
+          "reason": "required"
+        }
+      ],
+      "promptSha256": "1268fafa9d079103ed342d1e0d4d89092376f84bfb32444f91c19a8a475e0d26",
+      "called": true,
+      "text": "{\n  \"answer\": \"Ripple\"\n}",
+      "admission": {
+        "admitted": true,
+        "reason": null,
+        "contextTokens": 1024,
+        "modelBudget": 17179869184,
+        "hostReserve": 2576980377,
+        "additional": 0,
+        "estimate": 8243209207,
+        "source": "heuristic",
+        "available": 6724370432,
+        "pressure": 1,
+        "residentBytes": 12133706196,
+        "modelDigest": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911"
+      },
+      "usage": {
+        "inputTokens": 278,
+        "outputTokens": 12
+      },
+      "elapsedMs": 836,
+      "correct": true
+    },
+    {
+      "id": "coin",
+      "arm": "full",
+      "expected": "pearl",
+      "status": "ready",
+      "reason": null,
+      "model": "qwen3.5:9b",
+      "mode": "strict",
+      "contextTokens": 1024,
+      "responseTokens": 48,
+      "promptTokens": 272,
+      "sections": {
+        "system": {
+          "allocated": 44,
+          "used": 44
+        },
+        "question": {
+          "allocated": 13,
+          "used": 13
+        },
+        "documents": {
+          "allocated": 180,
+          "used": 180
+        },
+        "tools": {
+          "allocated": 0,
+          "used": 0
+        },
+        "history": {
+          "allocated": 28,
+          "used": 28
+        },
+        "framing": {
+          "allocated": 7,
+          "used": 7
+        }
+      },
+      "decisions": [
+        {
+          "section": "system",
+          "id": "system",
+          "action": "keep",
+          "tokens": 44,
+          "reason": "required"
+        },
+        {
+          "section": "documents",
+          "id": "coin-adjacent",
+          "action": "keep",
+          "tokens": 28,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "coin-note-0",
+          "action": "keep",
+          "tokens": 32,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "coin-note-1",
+          "action": "keep",
+          "tokens": 31,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "coin-note-2",
+          "action": "keep",
+          "tokens": 31,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "coin-note-3",
+          "action": "keep",
+          "tokens": 32,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "coin-record",
+          "action": "keep",
+          "tokens": 26,
+          "reason": "fits"
+        },
+        {
+          "section": "history",
+          "id": "history-0",
+          "action": "keep",
+          "tokens": 15,
+          "reason": "fits"
+        },
+        {
+          "section": "history",
+          "id": "history-1",
+          "action": "keep",
+          "tokens": 13,
+          "reason": "fits"
+        },
+        {
+          "section": "question",
+          "id": "question",
+          "action": "keep",
+          "tokens": 13,
+          "reason": "required"
+        }
+      ],
+      "promptSha256": "20a2d864aa619260f032f40d269b6abdb12b647f794a307e34b0c0cdf191e38b",
+      "called": true,
+      "text": "{\n  \"answer\": \"pearl\"\n}",
+      "admission": {
+        "admitted": true,
+        "reason": null,
+        "contextTokens": 1024,
+        "modelBudget": 17179869184,
+        "hostReserve": 2576980377,
+        "additional": 0,
+        "estimate": 8243209207,
+        "source": "heuristic",
+        "available": 6721568768,
+        "pressure": 1,
+        "residentBytes": 12295924180,
+        "modelDigest": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911"
+      },
+      "usage": {
+        "inputTokens": 272,
+        "outputTokens": 12
+      },
+      "elapsedMs": 785,
+      "correct": true
+    },
+    {
+      "id": "coin",
+      "arm": "budgeted",
+      "expected": "pearl",
+      "status": "ready",
+      "reason": null,
+      "model": "qwen3.5:9b",
+      "mode": "strict",
+      "contextTokens": 1024,
+      "responseTokens": 48,
+      "promptTokens": 183,
+      "sections": {
+        "system": {
+          "allocated": 44,
+          "used": 44
+        },
+        "question": {
+          "allocated": 13,
+          "used": 13
+        },
+        "documents": {
+          "allocated": 100,
+          "used": 91
+        },
+        "tools": {
+          "allocated": 0,
+          "used": 0
+        },
+        "history": {
+          "allocated": 28,
+          "used": 28
+        },
+        "framing": {
+          "allocated": 7,
+          "used": 7
+        }
+      },
+      "decisions": [
+        {
+          "section": "system",
+          "id": "system",
+          "action": "keep",
+          "tokens": 44,
+          "reason": "required"
+        },
+        {
+          "section": "documents",
+          "id": "coin-adjacent",
+          "action": "keep",
+          "tokens": 28,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "coin-note-0",
+          "action": "keep",
+          "tokens": 32,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "coin-note-1",
+          "action": "keep",
+          "tokens": 31,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "coin-note-2",
+          "action": "drop",
+          "tokens": 31,
+          "reason": "section-budget"
+        },
+        {
+          "section": "documents",
+          "id": "coin-note-3",
+          "action": "drop",
+          "tokens": 32,
+          "reason": "section-budget"
+        },
+        {
+          "section": "documents",
+          "id": "coin-record",
+          "action": "drop",
+          "tokens": 26,
+          "reason": "section-budget"
+        },
+        {
+          "section": "history",
+          "id": "history-0",
+          "action": "keep",
+          "tokens": 15,
+          "reason": "fits"
+        },
+        {
+          "section": "history",
+          "id": "history-1",
+          "action": "keep",
+          "tokens": 13,
+          "reason": "fits"
+        },
+        {
+          "section": "question",
+          "id": "question",
+          "action": "keep",
+          "tokens": 13,
+          "reason": "required"
+        }
+      ],
+      "promptSha256": "cabc3273e2e2baed5948be526d65ad17e8ba5b0775ec2823f3b4388e5fbaeaa6",
+      "called": true,
+      "text": "{\n  \"answer\": \"Flint\"\n}",
+      "admission": {
+        "admitted": true,
+        "reason": null,
+        "contextTokens": 1024,
+        "modelBudget": 17179869184,
+        "hostReserve": 2576980377,
+        "additional": 0,
+        "estimate": 8243209207,
+        "source": "heuristic",
+        "available": 6742589440,
+        "pressure": 1,
+        "residentBytes": 12404877780,
+        "modelDigest": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911"
+      },
+      "usage": {
+        "inputTokens": 183,
+        "outputTokens": 12
+      },
+      "elapsedMs": 637,
+      "correct": false
+    },
+    {
+      "id": "panel",
+      "arm": "budgeted",
+      "expected": "umber",
+      "status": "ready",
+      "reason": null,
+      "model": "qwen3.5:9b",
+      "mode": "strict",
+      "contextTokens": 1024,
+      "responseTokens": 48,
+      "promptTokens": 183,
+      "sections": {
+        "system": {
+          "allocated": 44,
+          "used": 44
+        },
+        "question": {
+          "allocated": 13,
+          "used": 13
+        },
+        "documents": {
+          "allocated": 100,
+          "used": 91
+        },
+        "tools": {
+          "allocated": 0,
+          "used": 0
+        },
+        "history": {
+          "allocated": 28,
+          "used": 28
+        },
+        "framing": {
+          "allocated": 7,
+          "used": 7
+        }
+      },
+      "decisions": [
+        {
+          "section": "system",
+          "id": "system",
+          "action": "keep",
+          "tokens": 44,
+          "reason": "required"
+        },
+        {
+          "section": "documents",
+          "id": "panel-adjacent",
+          "action": "keep",
+          "tokens": 28,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "panel-note-0",
+          "action": "keep",
+          "tokens": 32,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "panel-note-1",
+          "action": "keep",
+          "tokens": 31,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "panel-note-2",
+          "action": "drop",
+          "tokens": 31,
+          "reason": "section-budget"
+        },
+        {
+          "section": "documents",
+          "id": "panel-note-3",
+          "action": "drop",
+          "tokens": 32,
+          "reason": "section-budget"
+        },
+        {
+          "section": "documents",
+          "id": "panel-record",
+          "action": "drop",
+          "tokens": 28,
+          "reason": "section-budget"
+        },
+        {
+          "section": "history",
+          "id": "history-0",
+          "action": "keep",
+          "tokens": 15,
+          "reason": "fits"
+        },
+        {
+          "section": "history",
+          "id": "history-1",
+          "action": "keep",
+          "tokens": 13,
+          "reason": "fits"
+        },
+        {
+          "section": "question",
+          "id": "question",
+          "action": "keep",
+          "tokens": 13,
+          "reason": "required"
+        }
+      ],
+      "promptSha256": "cbb84914eb93e1f97f95e42ac099fb63fac62ed206965426a5fc004896fb2138",
+      "called": true,
+      "text": "{\n  \"answer\": \"unknown\"\n}",
+      "admission": {
+        "admitted": true,
+        "reason": null,
+        "contextTokens": 1024,
+        "modelBudget": 17179869184,
+        "hostReserve": 2576980377,
+        "additional": 0,
+        "estimate": 8243209207,
+        "source": "heuristic",
+        "available": 6637830144,
+        "pressure": 1,
+        "residentBytes": 12567669204,
+        "modelDigest": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911"
+      },
+      "usage": {
+        "inputTokens": 183,
+        "outputTokens": 11
+      },
+      "elapsedMs": 593,
+      "correct": false
+    },
+    {
+      "id": "panel",
+      "arm": "full",
+      "expected": "umber",
+      "status": "ready",
+      "reason": null,
+      "model": "qwen3.5:9b",
+      "mode": "strict",
+      "contextTokens": 1024,
+      "responseTokens": 48,
+      "promptTokens": 274,
+      "sections": {
+        "system": {
+          "allocated": 44,
+          "used": 44
+        },
+        "question": {
+          "allocated": 13,
+          "used": 13
+        },
+        "documents": {
+          "allocated": 182,
+          "used": 182
+        },
+        "tools": {
+          "allocated": 0,
+          "used": 0
+        },
+        "history": {
+          "allocated": 28,
+          "used": 28
+        },
+        "framing": {
+          "allocated": 7,
+          "used": 7
+        }
+      },
+      "decisions": [
+        {
+          "section": "system",
+          "id": "system",
+          "action": "keep",
+          "tokens": 44,
+          "reason": "required"
+        },
+        {
+          "section": "documents",
+          "id": "panel-adjacent",
+          "action": "keep",
+          "tokens": 28,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "panel-note-0",
+          "action": "keep",
+          "tokens": 32,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "panel-note-1",
+          "action": "keep",
+          "tokens": 31,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "panel-note-2",
+          "action": "keep",
+          "tokens": 31,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "panel-note-3",
+          "action": "keep",
+          "tokens": 32,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "panel-record",
+          "action": "keep",
+          "tokens": 28,
+          "reason": "fits"
+        },
+        {
+          "section": "history",
+          "id": "history-0",
+          "action": "keep",
+          "tokens": 15,
+          "reason": "fits"
+        },
+        {
+          "section": "history",
+          "id": "history-1",
+          "action": "keep",
+          "tokens": 13,
+          "reason": "fits"
+        },
+        {
+          "section": "question",
+          "id": "question",
+          "action": "keep",
+          "tokens": 13,
+          "reason": "required"
+        }
+      ],
+      "promptSha256": "9966d3867896cd270e4a6a6c9b37921867a58f8cde8b6504e88a90f97331038b",
+      "called": true,
+      "text": "{\n  \"answer\": \"Umber\"\n}",
+      "admission": {
+        "admitted": true,
+        "reason": null,
+        "contextTokens": 1024,
+        "modelBudget": 17179869184,
+        "hostReserve": 2576980377,
+        "additional": 0,
+        "estimate": 8243209207,
+        "source": "heuristic",
+        "available": 6657409024,
+        "pressure": 1,
+        "residentBytes": 12673346004,
+        "modelDigest": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911"
+      },
+      "usage": {
+        "inputTokens": 274,
+        "outputTokens": 12
+      },
+      "elapsedMs": 754,
+      "correct": true
+    },
+    {
+      "id": "bridge",
+      "arm": "full",
+      "expected": "unknown",
+      "status": "ready",
+      "reason": null,
+      "model": "qwen3.5:9b",
+      "mode": "strict",
+      "contextTokens": 1024,
+      "responseTokens": 48,
+      "promptTokens": 245,
+      "sections": {
+        "system": {
+          "allocated": 44,
+          "used": 44
+        },
+        "question": {
+          "allocated": 12,
+          "used": 12
+        },
+        "documents": {
+          "allocated": 154,
+          "used": 154
+        },
+        "tools": {
+          "allocated": 0,
+          "used": 0
+        },
+        "history": {
+          "allocated": 28,
+          "used": 28
+        },
+        "framing": {
+          "allocated": 7,
+          "used": 7
+        }
+      },
+      "decisions": [
+        {
+          "section": "system",
+          "id": "system",
+          "action": "keep",
+          "tokens": 44,
+          "reason": "required"
+        },
+        {
+          "section": "documents",
+          "id": "bridge-adjacent",
+          "action": "keep",
+          "tokens": 28,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "bridge-note-0",
+          "action": "keep",
+          "tokens": 32,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "bridge-note-1",
+          "action": "keep",
+          "tokens": 31,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "bridge-note-2",
+          "action": "keep",
+          "tokens": 31,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "bridge-note-3",
+          "action": "keep",
+          "tokens": 32,
+          "reason": "fits"
+        },
+        {
+          "section": "history",
+          "id": "history-0",
+          "action": "keep",
+          "tokens": 15,
+          "reason": "fits"
+        },
+        {
+          "section": "history",
+          "id": "history-1",
+          "action": "keep",
+          "tokens": 13,
+          "reason": "fits"
+        },
+        {
+          "section": "question",
+          "id": "question",
+          "action": "keep",
+          "tokens": 12,
+          "reason": "required"
+        }
+      ],
+      "promptSha256": "a68847ae08393970775547e979c831459a01b6df2826325c0d5c0ae2e32d41f4",
+      "called": true,
+      "text": "{\n  \"answer\": \"unknown\"\n}",
+      "admission": {
+        "admitted": true,
+        "reason": null,
+        "contextTokens": 1024,
+        "modelBudget": 17179869184,
+        "hostReserve": 2576980377,
+        "additional": 0,
+        "estimate": 8243209207,
+        "source": "heuristic",
+        "available": 6666813440,
+        "pressure": 1,
+        "residentBytes": 12834384340,
+        "modelDigest": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911"
+      },
+      "usage": {
+        "inputTokens": 245,
+        "outputTokens": 11
+      },
+      "elapsedMs": 737,
+      "correct": true
+    },
+    {
+      "id": "bridge",
+      "arm": "budgeted",
+      "expected": "unknown",
+      "status": "ready",
+      "reason": null,
+      "model": "qwen3.5:9b",
+      "mode": "strict",
+      "contextTokens": 1024,
+      "responseTokens": 48,
+      "promptTokens": 182,
+      "sections": {
+        "system": {
+          "allocated": 44,
+          "used": 44
+        },
+        "question": {
+          "allocated": 12,
+          "used": 12
+        },
+        "documents": {
+          "allocated": 100,
+          "used": 91
+        },
+        "tools": {
+          "allocated": 0,
+          "used": 0
+        },
+        "history": {
+          "allocated": 28,
+          "used": 28
+        },
+        "framing": {
+          "allocated": 7,
+          "used": 7
+        }
+      },
+      "decisions": [
+        {
+          "section": "system",
+          "id": "system",
+          "action": "keep",
+          "tokens": 44,
+          "reason": "required"
+        },
+        {
+          "section": "documents",
+          "id": "bridge-adjacent",
+          "action": "keep",
+          "tokens": 28,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "bridge-note-0",
+          "action": "keep",
+          "tokens": 32,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "bridge-note-1",
+          "action": "keep",
+          "tokens": 31,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "bridge-note-2",
+          "action": "drop",
+          "tokens": 31,
+          "reason": "section-budget"
+        },
+        {
+          "section": "documents",
+          "id": "bridge-note-3",
+          "action": "drop",
+          "tokens": 32,
+          "reason": "section-budget"
+        },
+        {
+          "section": "history",
+          "id": "history-0",
+          "action": "keep",
+          "tokens": 15,
+          "reason": "fits"
+        },
+        {
+          "section": "history",
+          "id": "history-1",
+          "action": "keep",
+          "tokens": 13,
+          "reason": "fits"
+        },
+        {
+          "section": "question",
+          "id": "question",
+          "action": "keep",
+          "tokens": 12,
+          "reason": "required"
+        }
+      ],
+      "promptSha256": "2e5fff44ef8c658cd6dfea114d3056f97d87ce2f913c717c6c8b52d7a1743eca",
+      "called": true,
+      "text": "{\n  \"answer\": \"unknown\"\n}",
+      "admission": {
+        "admitted": true,
+        "reason": null,
+        "contextTokens": 1024,
+        "modelBudget": 17179869184,
+        "hostReserve": 2576980377,
+        "additional": 0,
+        "estimate": 8243209207,
+        "source": "heuristic",
+        "available": 6712098816,
+        "pressure": 1,
+        "residentBytes": 12942420436,
+        "modelDigest": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911"
+      },
+      "usage": {
+        "inputTokens": 182,
+        "outputTokens": 11
+      },
+      "elapsedMs": 598,
+      "correct": true
+    },
+    {
+      "id": "stamp",
+      "arm": "budgeted",
+      "expected": "unknown",
+      "status": "ready",
+      "reason": null,
+      "model": "qwen3.5:9b",
+      "mode": "strict",
+      "contextTokens": 1024,
+      "responseTokens": 48,
+      "promptTokens": 181,
+      "sections": {
+        "system": {
+          "allocated": 44,
+          "used": 44
+        },
+        "question": {
+          "allocated": 12,
+          "used": 12
+        },
+        "documents": {
+          "allocated": 100,
+          "used": 90
+        },
+        "tools": {
+          "allocated": 0,
+          "used": 0
+        },
+        "history": {
+          "allocated": 28,
+          "used": 28
+        },
+        "framing": {
+          "allocated": 7,
+          "used": 7
+        }
+      },
+      "decisions": [
+        {
+          "section": "system",
+          "id": "system",
+          "action": "keep",
+          "tokens": 44,
+          "reason": "required"
+        },
+        {
+          "section": "documents",
+          "id": "stamp-adjacent",
+          "action": "keep",
+          "tokens": 27,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "stamp-note-0",
+          "action": "keep",
+          "tokens": 32,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "stamp-note-1",
+          "action": "keep",
+          "tokens": 31,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "stamp-note-2",
+          "action": "drop",
+          "tokens": 31,
+          "reason": "section-budget"
+        },
+        {
+          "section": "documents",
+          "id": "stamp-note-3",
+          "action": "drop",
+          "tokens": 32,
+          "reason": "section-budget"
+        },
+        {
+          "section": "history",
+          "id": "history-0",
+          "action": "keep",
+          "tokens": 15,
+          "reason": "fits"
+        },
+        {
+          "section": "history",
+          "id": "history-1",
+          "action": "keep",
+          "tokens": 13,
+          "reason": "fits"
+        },
+        {
+          "section": "question",
+          "id": "question",
+          "action": "keep",
+          "tokens": 12,
+          "reason": "required"
+        }
+      ],
+      "promptSha256": "839a658508292518099de7f660aff3f0a8aad217336884b3813c92819fbd0bd4",
+      "called": true,
+      "text": "{\n  \"answer\": \"unknown\"\n}",
+      "admission": {
+        "admitted": true,
+        "reason": null,
+        "contextTokens": 1024,
+        "modelBudget": 17179869184,
+        "hostReserve": 2576980377,
+        "additional": 0,
+        "estimate": 8243209207,
+        "source": "heuristic",
+        "available": 6628622336,
+        "pressure": 1,
+        "residentBytes": 13104032212,
+        "modelDigest": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911"
+      },
+      "usage": {
+        "inputTokens": 181,
+        "outputTokens": 11
+      },
+      "elapsedMs": 597,
+      "correct": true
+    },
+    {
+      "id": "stamp",
+      "arm": "full",
+      "expected": "unknown",
+      "status": "ready",
+      "reason": null,
+      "model": "qwen3.5:9b",
+      "mode": "strict",
+      "contextTokens": 1024,
+      "responseTokens": 48,
+      "promptTokens": 244,
+      "sections": {
+        "system": {
+          "allocated": 44,
+          "used": 44
+        },
+        "question": {
+          "allocated": 12,
+          "used": 12
+        },
+        "documents": {
+          "allocated": 153,
+          "used": 153
+        },
+        "tools": {
+          "allocated": 0,
+          "used": 0
+        },
+        "history": {
+          "allocated": 28,
+          "used": 28
+        },
+        "framing": {
+          "allocated": 7,
+          "used": 7
+        }
+      },
+      "decisions": [
+        {
+          "section": "system",
+          "id": "system",
+          "action": "keep",
+          "tokens": 44,
+          "reason": "required"
+        },
+        {
+          "section": "documents",
+          "id": "stamp-adjacent",
+          "action": "keep",
+          "tokens": 27,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "stamp-note-0",
+          "action": "keep",
+          "tokens": 32,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "stamp-note-1",
+          "action": "keep",
+          "tokens": 31,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "stamp-note-2",
+          "action": "keep",
+          "tokens": 31,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "stamp-note-3",
+          "action": "keep",
+          "tokens": 32,
+          "reason": "fits"
+        },
+        {
+          "section": "history",
+          "id": "history-0",
+          "action": "keep",
+          "tokens": 15,
+          "reason": "fits"
+        },
+        {
+          "section": "history",
+          "id": "history-1",
+          "action": "keep",
+          "tokens": 13,
+          "reason": "fits"
+        },
+        {
+          "section": "question",
+          "id": "question",
+          "action": "keep",
+          "tokens": 12,
+          "reason": "required"
+        }
+      ],
+      "promptSha256": "20244182e709025dcc8980c6328db0816f6ace9bbc57af7bd928e6f87b4c3f94",
+      "called": true,
+      "text": "{\n  \"answer\": \"unknown\"\n}",
+      "admission": {
+        "admitted": true,
+        "reason": null,
+        "contextTokens": 1024,
+        "modelBudget": 17179869184,
+        "hostReserve": 2576980377,
+        "additional": 0,
+        "estimate": 8243209207,
+        "source": "heuristic",
+        "available": 6653804544,
+        "pressure": 1,
+        "residentBytes": 13209364948,
+        "modelDigest": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911"
+      },
+      "usage": {
+        "inputTokens": 244,
+        "outputTokens": 11
+      },
+      "elapsedMs": 667,
+      "correct": true
+    }
+  ],
+  "boundary": {
+    "exact": {
+      "contextTokens": 166,
+      "promptTokens": 118,
+      "responseTokens": 48,
+      "sections": {
+        "system": {
+          "allocated": 44,
+          "used": 44
+        },
+        "question": {
+          "allocated": 12,
+          "used": 12
+        },
+        "documents": {
+          "allocated": 24,
+          "used": 24
+        },
+        "tools": {
+          "allocated": 31,
+          "used": 31
+        },
+        "history": {
+          "allocated": 0,
+          "used": 0
+        },
+        "framing": {
+          "allocated": 7,
+          "used": 7
+        }
+      },
+      "decisions": [
+        {
+          "section": "system",
+          "id": "system",
+          "action": "keep",
+          "tokens": 44,
+          "reason": "required"
+        },
+        {
+          "section": "tools",
+          "id": "查找",
+          "action": "keep",
+          "tokens": 31,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "large",
+          "action": "drop",
+          "tokens": 3016,
+          "reason": "section-budget"
+        },
+        {
+          "section": "documents",
+          "id": "灯",
+          "action": "keep",
+          "tokens": 24,
+          "reason": "fits"
+        },
+        {
+          "section": "question",
+          "id": "question",
+          "action": "keep",
+          "tokens": 12,
+          "reason": "required"
+        }
+      ]
+    },
+    "below": {
+      "status": "declined",
+      "reason": "no-evidence-fits",
+      "model": "qwen3.5:9b",
+      "mode": "strict",
+      "contextTokens": 165,
+      "responseTokens": 48,
+      "promptTokens": 94,
+      "sections": {
+        "system": {
+          "allocated": 44,
+          "used": 44
+        },
+        "question": {
+          "allocated": 12,
+          "used": 12
+        },
+        "documents": {
+          "allocated": 23,
+          "used": 0
+        },
+        "tools": {
+          "allocated": 31,
+          "used": 31
+        },
+        "history": {
+          "allocated": 0,
+          "used": 0
+        },
+        "framing": {
+          "allocated": 7,
+          "used": 7
+        }
+      },
+      "decisions": [
+        {
+          "section": "system",
+          "id": "system",
+          "action": "keep",
+          "tokens": 44,
+          "reason": "required"
+        },
+        {
+          "section": "tools",
+          "id": "查找",
+          "action": "keep",
+          "tokens": 31,
+          "reason": "fits"
+        },
+        {
+          "section": "documents",
+          "id": "large",
+          "action": "drop",
+          "tokens": 3016,
+          "reason": "section-budget"
+        },
+        {
+          "section": "documents",
+          "id": "灯",
+          "action": "drop",
+          "tokens": 24,
+          "reason": "section-budget"
+        },
+        {
+          "section": "question",
+          "id": "question",
+          "action": "keep",
+          "tokens": 12,
+          "reason": "required"
+        }
+      ],
+      "promptSha256": "ab8fae1189fc11ea1ee3cafea5e7bd972f8bd49d47af6ee64218a373bb12bc9b",
+      "called": false
+    }
+  },
+  "decision": "quality-regressed",
+  "version": 1,
+  "createdAt": "2026-12-05T02:37:47.416Z",
+  "hash": "6609ec17562342b9ba4113c9a85b1f5853d9e6cad4ec3cd179f4fdc2bd7fd769"
+}

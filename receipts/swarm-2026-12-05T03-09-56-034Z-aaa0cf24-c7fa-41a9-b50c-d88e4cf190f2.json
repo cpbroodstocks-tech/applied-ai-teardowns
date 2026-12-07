@@ -1,0 +1,1137 @@
+{
+  "model": "hf.co/bartowski/MiMo-V2.6-Distill-Qwen-9B-GGUF:Q4_K_M, qwen3.5:9b, gemma4:12b",
+  "seed": 7,
+  "inputs": {
+    "brief": {
+      "assignment": "Implement a reusable shortlist for an editor. Select at most two sharp frames with ratings of three or higher. Order by highest rating first. Break ties by ascending capture order, then by ascending frame ID.",
+      "frames": [
+        {
+          "id": "dock",
+          "rating": 4,
+          "blurred": false,
+          "captureOrder": 3,
+          "caption": "Blue lamp on the dock."
+        },
+        {
+          "id": "awning",
+          "rating": 5,
+          "blurred": true,
+          "captureOrder": 1,
+          "caption": "Rain on the canvas awning."
+        },
+        {
+          "id": "cart",
+          "rating": 4,
+          "blurred": false,
+          "captureOrder": 2,
+          "caption": "A repair cart at dawn."
+        }
+      ]
+    },
+    "id": "editorial-acceptance",
+    "maxRounds": 2,
+    "backends": {
+      "researcher": {
+        "name": "ollama",
+        "model": "hf.co/bartowski/MiMo-V2.6-Distill-Qwen-9B-GGUF:Q4_K_M"
+      },
+      "coder": {
+        "name": "ollama",
+        "model": "qwen3.5:9b"
+      },
+      "reviewer": {
+        "name": "ollama",
+        "model": "gemma4:12b"
+      }
+    }
+  },
+  "scores": {
+    "handoffs": 5,
+    "rounds": 2,
+    "testsPassed": 6
+  },
+  "decision": "rejected",
+  "handoffs": [
+    {
+      "model": "hf.co/bartowski/MiMo-V2.6-Distill-Qwen-9B-GGUF:Q4_K_M",
+      "seed": 7,
+      "inputs": {
+        "run": "editorial-acceptance",
+        "role": "researcher",
+        "round": 0,
+        "payloadHash": "18c3ee11167d201e163e1890c5023baa4cccac34c3467af1b485b0dc95ffc328"
+      },
+      "scores": {
+        "typed": true,
+        "accepted": true
+      },
+      "decision": "passed",
+      "error": null,
+      "state": {
+        "evidence": [
+          {
+            "id": "dock",
+            "quote": "Blue lamp on the dock."
+          },
+          {
+            "id": "awning",
+            "quote": "Rain on the canvas awning."
+          },
+          {
+            "id": "cart",
+            "quote": "A repair cart at dawn."
+          }
+        ],
+        "frameIds": [
+          "awning",
+          "dock",
+          "cart"
+        ]
+      },
+      "trace": {
+        "version": 1,
+        "backend": "ollama",
+        "constraint": "json-schema",
+        "model": "hf.co/bartowski/MiMo-V2.6-Distill-Qwen-9B-GGUF:Q4_K_M",
+        "firstPassValid": true,
+        "repairAttempted": false,
+        "repaired": false,
+        "dispatched": true,
+        "events": [
+          {
+            "type": "generated"
+          },
+          {
+            "type": "validated",
+            "name": "submit_researcher"
+          },
+          {
+            "type": "dispatched",
+            "name": "submit_researcher"
+          }
+        ],
+        "raw": "{\"arguments\":{\"evidence\":[{\"id\":\"dock\",\"quote\":\"Blue lamp on the dock.\"},{\"id\":\"awning\",\"quote\":\"Rain on the canvas awning.\"},{\"id\":\"cart\",\"quote\":\"A repair cart at dawn.\"}],\"frameIds\":[\"awning\",\"dock\",\"cart\"]},\"name\":\"submit_researcher\"}",
+        "modelDigest": "e2eb00850f5e50b1d49e0456eac740e10d61f47bccd9d8cf29877c97d6897bef",
+        "usage": {
+          "inputTokens": 370,
+          "outputTokens": 65
+        },
+        "budget": {
+          "mode": "estimate",
+          "context": 4096,
+          "reserve": 512,
+          "preflight": 609,
+          "elapsedMs": 5942
+        },
+        "call": {
+          "arguments": {
+            "evidence": [
+              {
+                "id": "dock",
+                "quote": "Blue lamp on the dock."
+              },
+              {
+                "id": "awning",
+                "quote": "Rain on the canvas awning."
+              },
+              {
+                "id": "cart",
+                "quote": "A repair cart at dawn."
+              }
+            ],
+            "frameIds": [
+              "awning",
+              "dock",
+              "cart"
+            ]
+          },
+          "name": "submit_researcher"
+        },
+        "status": "dispatched",
+        "output": {
+          "evidence": [
+            {
+              "id": "dock",
+              "quote": "Blue lamp on the dock."
+            },
+            {
+              "id": "awning",
+              "quote": "Rain on the canvas awning."
+            },
+            {
+              "id": "cart",
+              "quote": "A repair cart at dawn."
+            }
+          ],
+          "frameIds": [
+            "awning",
+            "dock",
+            "cart"
+          ]
+        }
+      },
+      "version": 1,
+      "createdAt": "2026-12-05T03:05:02.823Z",
+      "hash": "c14433e9e3df7efcee2b917ca709964ebbcc4430e9a6057f83b3507761a380ff"
+    },
+    {
+      "model": "qwen3.5:9b",
+      "seed": 7,
+      "inputs": {
+        "run": "editorial-acceptance",
+        "role": "coder",
+        "round": 1,
+        "payloadHash": "79ae9a3d8c4a5069a62d9d15ea9a0033d1fa1c89289b5c91e2bf50eb7deabc4e"
+      },
+      "scores": {
+        "typed": true,
+        "accepted": true
+      },
+      "decision": "passed",
+      "error": null,
+      "state": {
+        "minRating": 3,
+        "excludeBlurred": true,
+        "sortBy": "rating",
+        "tieBy": "captureOrder",
+        "limit": 2
+      },
+      "trace": {
+        "version": 1,
+        "backend": "ollama",
+        "constraint": "json-schema",
+        "model": "qwen3.5:9b",
+        "firstPassValid": true,
+        "repairAttempted": false,
+        "repaired": false,
+        "dispatched": true,
+        "events": [
+          {
+            "type": "generated"
+          },
+          {
+            "type": "validated",
+            "name": "submit_coder"
+          },
+          {
+            "type": "dispatched",
+            "name": "submit_coder"
+          }
+        ],
+        "raw": "{\n  \"name\": \"submit_coder\",\n  \"arguments\": {\n    \"minRating\": 3,\n    \"excludeBlurred\": true,\n    \"sortBy\": \"rating\",\n    \"tieBy\": \"captureOrder\",\n    \"limit\": 2\n  }\n}",
+        "modelDigest": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911",
+        "usage": {
+          "inputTokens": 377,
+          "outputTokens": 65
+        },
+        "budget": {
+          "mode": "strict",
+          "context": 4096,
+          "reserve": 512,
+          "preflight": 377,
+          "elapsedMs": 1853
+        },
+        "call": {
+          "name": "submit_coder",
+          "arguments": {
+            "minRating": 3,
+            "excludeBlurred": true,
+            "sortBy": "rating",
+            "tieBy": "captureOrder",
+            "limit": 2
+          }
+        },
+        "status": "dispatched",
+        "output": {
+          "minRating": 3,
+          "excludeBlurred": true,
+          "sortBy": "rating",
+          "tieBy": "captureOrder",
+          "limit": 2
+        }
+      },
+      "version": 1,
+      "createdAt": "2026-12-05T03:05:05.158Z",
+      "hash": "2b3178a04efd8ccd7db6375f0e2a98cb5077d1a1a99eb742b294fb2778d272be"
+    },
+    {
+      "model": "gemma4:12b",
+      "seed": 7,
+      "inputs": {
+        "run": "editorial-acceptance",
+        "role": "reviewer",
+        "round": 1,
+        "payloadHash": "301cf3bd367102f65cea3a896af22388566fc8c7030c0224faa0b5a25194706f"
+      },
+      "scores": {
+        "typed": true,
+        "accepted": true
+      },
+      "decision": "passed",
+      "error": null,
+      "state": {
+        "verdict": "revise",
+        "reason": "The policy and selection do not satisfy the requirement to exclude blurred frames. The 'awning' frame is blurred, and while it was excluded from the final selection, the policy should explicitly ensure that only non-blurred frames are considered. Furthermore, the 'cart' and 'dock' frames both have a rating of 4; the 'cart' (captureOrder 2) should come before 'dock' (captureOrder 3) based on the '_"
+      },
+      "trace": {
+        "version": 1,
+        "backend": "ollama",
+        "constraint": "json-schema",
+        "model": "gemma4:12b",
+        "firstPassValid": true,
+        "repairAttempted": false,
+        "repaired": false,
+        "dispatched": true,
+        "events": [
+          {
+            "type": "generated"
+          },
+          {
+            "type": "validated",
+            "name": "submit_reviewer"
+          },
+          {
+            "type": "dispatched",
+            "name": "submit_reviewer"
+          }
+        ],
+        "raw": "{\"name\":\"submit_reviewer\",\"arguments\":{\"verdict\":\"revise\",\"reason\":\"The policy and selection do not satisfy the requirement to exclude blurred frames. The 'awning' frame is blurred, and while it was excluded from the final selection, the policy should explicitly ensure that only non-blurred frames are considered. Furthermore, the 'cart' and 'dock' frames both have a rating of 4; the 'cart' (captureOrder 2) should come before 'dock' (captureOrder 3) based on the '_\"\n}\n}",
+        "modelDigest": "c7597fc90b86aff6965317f37dd5465402284e26382d9b4bf2dfe3ef1491f4b6",
+        "usage": {
+          "inputTokens": 499,
+          "outputTokens": 113
+        },
+        "budget": {
+          "mode": "estimate",
+          "context": 4096,
+          "reserve": 512,
+          "preflight": 778,
+          "elapsedMs": 97665
+        },
+        "call": {
+          "name": "submit_reviewer",
+          "arguments": {
+            "verdict": "revise",
+            "reason": "The policy and selection do not satisfy the requirement to exclude blurred frames. The 'awning' frame is blurred, and while it was excluded from the final selection, the policy should explicitly ensure that only non-blurred frames are considered. Furthermore, the 'cart' and 'dock' frames both have a rating of 4; the 'cart' (captureOrder 2) should come before 'dock' (captureOrder 3) based on the '_"
+          }
+        },
+        "status": "dispatched",
+        "output": {
+          "verdict": "revise",
+          "reason": "The policy and selection do not satisfy the requirement to exclude blurred frames. The 'awning' frame is blurred, and while it was excluded from the final selection, the policy should explicitly ensure that only non-blurred frames are considered. Furthermore, the 'cart' and 'dock' frames both have a rating of 4; the 'cart' (captureOrder 2) should come before 'dock' (captureOrder 3) based on the '_"
+        }
+      },
+      "version": 1,
+      "createdAt": "2026-12-05T03:06:42.845Z",
+      "hash": "c4ff617f804162b45de09bb74d5c464df7e6428f24f1ecab042cedb08ff4fdde"
+    },
+    {
+      "model": "qwen3.5:9b",
+      "seed": 7,
+      "inputs": {
+        "run": "editorial-acceptance",
+        "role": "coder",
+        "round": 2,
+        "payloadHash": "ca25e63553b5b8a86510e4976acd620af66e9dc1d8a523c332356398566ae109"
+      },
+      "scores": {
+        "typed": true,
+        "accepted": true
+      },
+      "decision": "passed",
+      "error": null,
+      "state": {
+        "minRating": 3,
+        "excludeBlurred": true,
+        "sortBy": "rating",
+        "tieBy": "captureOrder",
+        "limit": 2
+      },
+      "trace": {
+        "version": 1,
+        "backend": "ollama",
+        "constraint": "json-schema",
+        "model": "qwen3.5:9b",
+        "firstPassValid": true,
+        "repairAttempted": false,
+        "repaired": false,
+        "dispatched": true,
+        "events": [
+          {
+            "type": "generated"
+          },
+          {
+            "type": "validated",
+            "name": "submit_coder"
+          },
+          {
+            "type": "dispatched",
+            "name": "submit_coder"
+          }
+        ],
+        "raw": "{\n  \"name\": \"submit_coder\",\n  \"arguments\": {\n    \"minRating\": 3,\n    \"excludeBlurred\": true,\n    \"sortBy\": \"rating\",\n    \"tieBy\": \"captureOrder\",\n    \"limit\": 2\n  }\n}",
+        "modelDigest": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911",
+        "usage": {
+          "inputTokens": 638,
+          "outputTokens": 65
+        },
+        "budget": {
+          "mode": "strict",
+          "context": 4096,
+          "reserve": 512,
+          "preflight": 638,
+          "elapsedMs": 95419
+        },
+        "call": {
+          "name": "submit_coder",
+          "arguments": {
+            "minRating": 3,
+            "excludeBlurred": true,
+            "sortBy": "rating",
+            "tieBy": "captureOrder",
+            "limit": 2
+          }
+        },
+        "status": "dispatched",
+        "output": {
+          "minRating": 3,
+          "excludeBlurred": true,
+          "sortBy": "rating",
+          "tieBy": "captureOrder",
+          "limit": 2
+        }
+      },
+      "version": 1,
+      "createdAt": "2026-12-05T03:08:18.726Z",
+      "hash": "81724d142bc8ba2fedc1bec2a4d6104770019213d1ff1199b4107b038f712da7"
+    },
+    {
+      "model": "gemma4:12b",
+      "seed": 7,
+      "inputs": {
+        "run": "editorial-acceptance",
+        "role": "reviewer",
+        "round": 2,
+        "payloadHash": "301cf3bd367102f65cea3a896af22388566fc8c7030c0224faa0b5a25194706f"
+      },
+      "scores": {
+        "typed": true,
+        "accepted": true
+      },
+      "decision": "passed",
+      "error": null,
+      "state": {
+        "verdict": "revise",
+        "reason": "The policy and selection do not satisfy the requirement to exclude blurred frames. The 'awning' frame is blurred, and while it was excluded from the final selection, the policy should explicitly ensure that only non-blurred frames are considered. Furthermore, the 'cart' and 'dock' frames both have a rating of 4; the 'cart' (captureOrder 2) should come before 'dock' (captureOrder 3) based on the '_"
+      },
+      "trace": {
+        "version": 1,
+        "backend": "ollama",
+        "constraint": "json-schema",
+        "model": "gemma4:12b",
+        "firstPassValid": true,
+        "repairAttempted": false,
+        "repaired": false,
+        "dispatched": true,
+        "events": [
+          {
+            "type": "generated"
+          },
+          {
+            "type": "validated",
+            "name": "submit_reviewer"
+          },
+          {
+            "type": "dispatched",
+            "name": "submit_reviewer"
+          }
+        ],
+        "raw": "{\"name\":\"submit_reviewer\",\"arguments\":{\"verdict\":\"revise\",\"reason\":\"The policy and selection do not satisfy the requirement to exclude blurred frames. The 'awning' frame is blurred, and while it was excluded from the final selection, the policy should explicitly ensure that only non-blurred frames are considered. Furthermore, the 'cart' and 'dock' frames both have a rating of 4; the 'cart' (captureOrder 2) should come before 'dock' (captureOrder 3) based on the '_\"\n}\n}",
+        "modelDigest": "c7597fc90b86aff6965317f37dd5465402284e26382d9b4bf2dfe3ef1491f4b6",
+        "usage": {
+          "inputTokens": 499,
+          "outputTokens": 113
+        },
+        "budget": {
+          "mode": "estimate",
+          "context": 4096,
+          "reserve": 512,
+          "preflight": 778,
+          "elapsedMs": 97283
+        },
+        "call": {
+          "name": "submit_reviewer",
+          "arguments": {
+            "verdict": "revise",
+            "reason": "The policy and selection do not satisfy the requirement to exclude blurred frames. The 'awning' frame is blurred, and while it was excluded from the final selection, the policy should explicitly ensure that only non-blurred frames are considered. Furthermore, the 'cart' and 'dock' frames both have a rating of 4; the 'cart' (captureOrder 2) should come before 'dock' (captureOrder 3) based on the '_"
+          }
+        },
+        "status": "dispatched",
+        "output": {
+          "verdict": "revise",
+          "reason": "The policy and selection do not satisfy the requirement to exclude blurred frames. The 'awning' frame is blurred, and while it was excluded from the final selection, the policy should explicitly ensure that only non-blurred frames are considered. Furthermore, the 'cart' and 'dock' frames both have a rating of 4; the 'cart' (captureOrder 2) should come before 'dock' (captureOrder 3) based on the '_"
+        }
+      },
+      "version": 1,
+      "createdAt": "2026-12-05T03:09:56.028Z",
+      "hash": "30ea266e4161f18f13fd2997b80dec333382ee33c8f0e09770402c4bebbcb97b"
+    }
+  ],
+  "workflow": {
+    "id": "editorial-acceptance",
+    "status": "succeeded",
+    "input": {
+      "backends": {
+        "coder": {
+          "model": "qwen3.5:9b",
+          "name": "ollama"
+        },
+        "researcher": {
+          "model": "hf.co/bartowski/MiMo-V2.6-Distill-Qwen-9B-GGUF:Q4_K_M",
+          "name": "ollama"
+        },
+        "reviewer": {
+          "model": "gemma4:12b",
+          "name": "ollama"
+        }
+      },
+      "brief": {
+        "assignment": "Implement a reusable shortlist for an editor. Select at most two sharp frames with ratings of three or higher. Order by highest rating first. Break ties by ascending capture order, then by ascending frame ID.",
+        "frames": [
+          {
+            "blurred": false,
+            "caption": "Blue lamp on the dock.",
+            "captureOrder": 3,
+            "id": "dock",
+            "rating": 4
+          },
+          {
+            "blurred": true,
+            "caption": "Rain on the canvas awning.",
+            "captureOrder": 1,
+            "id": "awning",
+            "rating": 5
+          },
+          {
+            "blurred": false,
+            "caption": "A repair cart at dawn.",
+            "captureOrder": 2,
+            "id": "cart",
+            "rating": 4
+          }
+        ]
+      },
+      "id": "editorial-acceptance",
+      "maxRounds": 2
+    },
+    "steps": [
+      {
+        "backoffMs": 250,
+        "id": "research",
+        "kind": "task",
+        "maxAttempts": 1,
+        "needs": [],
+        "status": "succeeded",
+        "attempts": 1,
+        "due": null,
+        "error": null,
+        "result": {
+          "receiptHash": "c14433e9e3df7efcee2b917ca709964ebbcc4430e9a6057f83b3507761a380ff",
+          "state": {
+            "evidence": [
+              {
+                "id": "dock",
+                "quote": "Blue lamp on the dock."
+              },
+              {
+                "id": "awning",
+                "quote": "Rain on the canvas awning."
+              },
+              {
+                "id": "cart",
+                "quote": "A repair cart at dawn."
+              }
+            ],
+            "frameIds": [
+              "awning",
+              "dock",
+              "cart"
+            ]
+          }
+        }
+      },
+      {
+        "backoffMs": 250,
+        "id": "code-1",
+        "kind": "task",
+        "maxAttempts": 1,
+        "needs": [
+          "research"
+        ],
+        "status": "succeeded",
+        "attempts": 1,
+        "due": null,
+        "error": null,
+        "result": {
+          "policy": {
+            "excludeBlurred": true,
+            "limit": 2,
+            "minRating": 3,
+            "sortBy": "rating",
+            "tieBy": "captureOrder"
+          },
+          "receiptHash": "2b3178a04efd8ccd7db6375f0e2a98cb5077d1a1a99eb742b294fb2778d272be",
+          "tests": {
+            "allPassed": true,
+            "bytes": 293,
+            "cases": [
+              {
+                "id": "empty",
+                "passed": true
+              },
+              {
+                "id": "blur",
+                "passed": true
+              },
+              {
+                "id": "threshold",
+                "passed": true
+              },
+              {
+                "id": "order",
+                "passed": true
+              },
+              {
+                "id": "top-two",
+                "passed": true
+              },
+              {
+                "id": "final-tie",
+                "passed": true
+              }
+            ],
+            "selected": [
+              "cart",
+              "dock"
+            ],
+            "sha256": "d2d32e049c9fec331c4ab162b36276090f9cac7fc63751cea275c1dc6817fc40"
+          }
+        }
+      },
+      {
+        "backoffMs": 250,
+        "id": "review-1",
+        "kind": "task",
+        "maxAttempts": 1,
+        "needs": [
+          "research",
+          "code-1"
+        ],
+        "status": "succeeded",
+        "attempts": 1,
+        "due": null,
+        "error": null,
+        "result": {
+          "decision": "revise",
+          "policy": {
+            "excludeBlurred": true,
+            "limit": 2,
+            "minRating": 3,
+            "sortBy": "rating",
+            "tieBy": "captureOrder"
+          },
+          "receiptHash": "c4ff617f804162b45de09bb74d5c464df7e6428f24f1ecab042cedb08ff4fdde",
+          "review": {
+            "reason": "The policy and selection do not satisfy the requirement to exclude blurred frames. The 'awning' frame is blurred, and while it was excluded from the final selection, the policy should explicitly ensure that only non-blurred frames are considered. Furthermore, the 'cart' and 'dock' frames both have a rating of 4; the 'cart' (captureOrder 2) should come before 'dock' (captureOrder 3) based on the '_",
+            "verdict": "revise"
+          },
+          "round": 1,
+          "tests": {
+            "allPassed": true,
+            "bytes": 293,
+            "cases": [
+              {
+                "id": "empty",
+                "passed": true
+              },
+              {
+                "id": "blur",
+                "passed": true
+              },
+              {
+                "id": "threshold",
+                "passed": true
+              },
+              {
+                "id": "order",
+                "passed": true
+              },
+              {
+                "id": "top-two",
+                "passed": true
+              },
+              {
+                "id": "final-tie",
+                "passed": true
+              }
+            ],
+            "selected": [
+              "cart",
+              "dock"
+            ],
+            "sha256": "d2d32e049c9fec331c4ab162b36276090f9cac7fc63751cea275c1dc6817fc40"
+          }
+        }
+      },
+      {
+        "backoffMs": 250,
+        "id": "code-2",
+        "kind": "task",
+        "maxAttempts": 1,
+        "needs": [
+          "research",
+          "review-1"
+        ],
+        "status": "succeeded",
+        "attempts": 1,
+        "due": null,
+        "error": null,
+        "result": {
+          "policy": {
+            "excludeBlurred": true,
+            "limit": 2,
+            "minRating": 3,
+            "sortBy": "rating",
+            "tieBy": "captureOrder"
+          },
+          "receiptHash": "81724d142bc8ba2fedc1bec2a4d6104770019213d1ff1199b4107b038f712da7",
+          "tests": {
+            "allPassed": true,
+            "bytes": 293,
+            "cases": [
+              {
+                "id": "empty",
+                "passed": true
+              },
+              {
+                "id": "blur",
+                "passed": true
+              },
+              {
+                "id": "threshold",
+                "passed": true
+              },
+              {
+                "id": "order",
+                "passed": true
+              },
+              {
+                "id": "top-two",
+                "passed": true
+              },
+              {
+                "id": "final-tie",
+                "passed": true
+              }
+            ],
+            "selected": [
+              "cart",
+              "dock"
+            ],
+            "sha256": "d2d32e049c9fec331c4ab162b36276090f9cac7fc63751cea275c1dc6817fc40"
+          }
+        }
+      },
+      {
+        "backoffMs": 250,
+        "id": "review-2",
+        "kind": "task",
+        "maxAttempts": 1,
+        "needs": [
+          "research",
+          "code-2"
+        ],
+        "status": "succeeded",
+        "attempts": 1,
+        "due": null,
+        "error": null,
+        "result": {
+          "decision": "revise",
+          "policy": {
+            "excludeBlurred": true,
+            "limit": 2,
+            "minRating": 3,
+            "sortBy": "rating",
+            "tieBy": "captureOrder"
+          },
+          "receiptHash": "30ea266e4161f18f13fd2997b80dec333382ee33c8f0e09770402c4bebbcb97b",
+          "review": {
+            "reason": "The policy and selection do not satisfy the requirement to exclude blurred frames. The 'awning' frame is blurred, and while it was excluded from the final selection, the policy should explicitly ensure that only non-blurred frames are considered. Furthermore, the 'cart' and 'dock' frames both have a rating of 4; the 'cart' (captureOrder 2) should come before 'dock' (captureOrder 3) based on the '_",
+            "verdict": "revise"
+          },
+          "round": 2,
+          "tests": {
+            "allPassed": true,
+            "bytes": 293,
+            "cases": [
+              {
+                "id": "empty",
+                "passed": true
+              },
+              {
+                "id": "blur",
+                "passed": true
+              },
+              {
+                "id": "threshold",
+                "passed": true
+              },
+              {
+                "id": "order",
+                "passed": true
+              },
+              {
+                "id": "top-two",
+                "passed": true
+              },
+              {
+                "id": "final-tie",
+                "passed": true
+              }
+            ],
+            "selected": [
+              "cart",
+              "dock"
+            ],
+            "sha256": "d2d32e049c9fec331c4ab162b36276090f9cac7fc63751cea275c1dc6817fc40"
+          }
+        }
+      }
+    ],
+    "outputs": {
+      "research": {
+        "receiptHash": "c14433e9e3df7efcee2b917ca709964ebbcc4430e9a6057f83b3507761a380ff",
+        "state": {
+          "evidence": [
+            {
+              "id": "dock",
+              "quote": "Blue lamp on the dock."
+            },
+            {
+              "id": "awning",
+              "quote": "Rain on the canvas awning."
+            },
+            {
+              "id": "cart",
+              "quote": "A repair cart at dawn."
+            }
+          ],
+          "frameIds": [
+            "awning",
+            "dock",
+            "cart"
+          ]
+        }
+      },
+      "code-1": {
+        "policy": {
+          "excludeBlurred": true,
+          "limit": 2,
+          "minRating": 3,
+          "sortBy": "rating",
+          "tieBy": "captureOrder"
+        },
+        "receiptHash": "2b3178a04efd8ccd7db6375f0e2a98cb5077d1a1a99eb742b294fb2778d272be",
+        "tests": {
+          "allPassed": true,
+          "bytes": 293,
+          "cases": [
+            {
+              "id": "empty",
+              "passed": true
+            },
+            {
+              "id": "blur",
+              "passed": true
+            },
+            {
+              "id": "threshold",
+              "passed": true
+            },
+            {
+              "id": "order",
+              "passed": true
+            },
+            {
+              "id": "top-two",
+              "passed": true
+            },
+            {
+              "id": "final-tie",
+              "passed": true
+            }
+          ],
+          "selected": [
+            "cart",
+            "dock"
+          ],
+          "sha256": "d2d32e049c9fec331c4ab162b36276090f9cac7fc63751cea275c1dc6817fc40"
+        }
+      },
+      "review-1": {
+        "decision": "revise",
+        "policy": {
+          "excludeBlurred": true,
+          "limit": 2,
+          "minRating": 3,
+          "sortBy": "rating",
+          "tieBy": "captureOrder"
+        },
+        "receiptHash": "c4ff617f804162b45de09bb74d5c464df7e6428f24f1ecab042cedb08ff4fdde",
+        "review": {
+          "reason": "The policy and selection do not satisfy the requirement to exclude blurred frames. The 'awning' frame is blurred, and while it was excluded from the final selection, the policy should explicitly ensure that only non-blurred frames are considered. Furthermore, the 'cart' and 'dock' frames both have a rating of 4; the 'cart' (captureOrder 2) should come before 'dock' (captureOrder 3) based on the '_",
+          "verdict": "revise"
+        },
+        "round": 1,
+        "tests": {
+          "allPassed": true,
+          "bytes": 293,
+          "cases": [
+            {
+              "id": "empty",
+              "passed": true
+            },
+            {
+              "id": "blur",
+              "passed": true
+            },
+            {
+              "id": "threshold",
+              "passed": true
+            },
+            {
+              "id": "order",
+              "passed": true
+            },
+            {
+              "id": "top-two",
+              "passed": true
+            },
+            {
+              "id": "final-tie",
+              "passed": true
+            }
+          ],
+          "selected": [
+            "cart",
+            "dock"
+          ],
+          "sha256": "d2d32e049c9fec331c4ab162b36276090f9cac7fc63751cea275c1dc6817fc40"
+        }
+      },
+      "code-2": {
+        "policy": {
+          "excludeBlurred": true,
+          "limit": 2,
+          "minRating": 3,
+          "sortBy": "rating",
+          "tieBy": "captureOrder"
+        },
+        "receiptHash": "81724d142bc8ba2fedc1bec2a4d6104770019213d1ff1199b4107b038f712da7",
+        "tests": {
+          "allPassed": true,
+          "bytes": 293,
+          "cases": [
+            {
+              "id": "empty",
+              "passed": true
+            },
+            {
+              "id": "blur",
+              "passed": true
+            },
+            {
+              "id": "threshold",
+              "passed": true
+            },
+            {
+              "id": "order",
+              "passed": true
+            },
+            {
+              "id": "top-two",
+              "passed": true
+            },
+            {
+              "id": "final-tie",
+              "passed": true
+            }
+          ],
+          "selected": [
+            "cart",
+            "dock"
+          ],
+          "sha256": "d2d32e049c9fec331c4ab162b36276090f9cac7fc63751cea275c1dc6817fc40"
+        }
+      },
+      "review-2": {
+        "decision": "revise",
+        "policy": {
+          "excludeBlurred": true,
+          "limit": 2,
+          "minRating": 3,
+          "sortBy": "rating",
+          "tieBy": "captureOrder"
+        },
+        "receiptHash": "30ea266e4161f18f13fd2997b80dec333382ee33c8f0e09770402c4bebbcb97b",
+        "review": {
+          "reason": "The policy and selection do not satisfy the requirement to exclude blurred frames. The 'awning' frame is blurred, and while it was excluded from the final selection, the policy should explicitly ensure that only non-blurred frames are considered. Furthermore, the 'cart' and 'dock' frames both have a rating of 4; the 'cart' (captureOrder 2) should come before 'dock' (captureOrder 3) based on the '_",
+          "verdict": "revise"
+        },
+        "round": 2,
+        "tests": {
+          "allPassed": true,
+          "bytes": 293,
+          "cases": [
+            {
+              "id": "empty",
+              "passed": true
+            },
+            {
+              "id": "blur",
+              "passed": true
+            },
+            {
+              "id": "threshold",
+              "passed": true
+            },
+            {
+              "id": "order",
+              "passed": true
+            },
+            {
+              "id": "top-two",
+              "passed": true
+            },
+            {
+              "id": "final-tie",
+              "passed": true
+            }
+          ],
+          "selected": [
+            "cart",
+            "dock"
+          ],
+          "sha256": "d2d32e049c9fec331c4ab162b36276090f9cac7fc63751cea275c1dc6817fc40"
+        }
+      }
+    },
+    "pendingGates": [],
+    "events": [
+      {
+        "seq": 1,
+        "step": null,
+        "type": "started",
+        "at": 1796439896869,
+        "data": {
+          "inputHash": "eff6de0f311cb6d272b2a51bce6236be2e1ecba06cf0f2e8398639e79ef20565",
+          "specHash": "3240b05d3a4d0b4c26a1c78ec3f8e9280eb7fb8256a4086b1e4923f38c5f6f27"
+        }
+      },
+      {
+        "seq": 2,
+        "step": "research",
+        "type": "claimed",
+        "at": 1796439896870,
+        "data": {
+          "attempt": 1
+        }
+      },
+      {
+        "seq": 3,
+        "step": "research",
+        "type": "completed",
+        "at": 1796439902827,
+        "data": {
+          "resultHash": "2e4666ae8fe9852a58b317261b738947e7891febf41f3764fdaaf4acbf5002e7"
+        }
+      },
+      {
+        "seq": 4,
+        "step": "code-1",
+        "type": "claimed",
+        "at": 1796439902828,
+        "data": {
+          "attempt": 1
+        }
+      },
+      {
+        "seq": 5,
+        "step": "code-1",
+        "type": "completed",
+        "at": 1796439905166,
+        "data": {
+          "resultHash": "6e38291e81bb3506fba590d07705015dbd6ba66bff336ec266d13eeef99037c8"
+        }
+      },
+      {
+        "seq": 6,
+        "step": "review-1",
+        "type": "claimed",
+        "at": 1796439905167,
+        "data": {
+          "attempt": 1
+        }
+      },
+      {
+        "seq": 7,
+        "step": "review-1",
+        "type": "completed",
+        "at": 1796440002853,
+        "data": {
+          "resultHash": "031b823828341b787c0d77b3085c65effc25efc87cf6f7d68457e69bfc74dfbc"
+        }
+      },
+      {
+        "seq": 8,
+        "step": "code-2",
+        "type": "claimed",
+        "at": 1796440002854,
+        "data": {
+          "attempt": 1
+        }
+      },
+      {
+        "seq": 9,
+        "step": "code-2",
+        "type": "completed",
+        "at": 1796440098732,
+        "data": {
+          "resultHash": "ccb43a03d4b639b916aaf32dd557936d8fcca56a3c2b87cc2d66ed4590c65917"
+        }
+      },
+      {
+        "seq": 10,
+        "step": "review-2",
+        "type": "claimed",
+        "at": 1796440098734,
+        "data": {
+          "attempt": 1
+        }
+      },
+      {
+        "seq": 11,
+        "step": "review-2",
+        "type": "completed",
+        "at": 1796440196033,
+        "data": {
+          "resultHash": "c52afe52f4d5ddeca05f82eb9e6c7cb4fc51280702fc98b3173c0134eebeb57f"
+        }
+      }
+    ]
+  },
+  "selection": [],
+  "version": 1,
+  "createdAt": "2026-12-05T03:09:56.034Z",
+  "hash": "bd1768883f192a1bae9f7d2d4d649c3d9d941da2afbd9bc71cc752e5ebfbe84a"
+}

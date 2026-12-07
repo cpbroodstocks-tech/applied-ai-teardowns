@@ -1,0 +1,449 @@
+{
+  "model": "gemma4:12b, qwen3.5:4b",
+  "seed": 7,
+  "inputs": {
+    "brief": {
+      "assignment": "Implement a reusable shortlist for an editor. Select at most two sharp frames with ratings of three or higher. Order by highest rating first. Break ties by ascending capture order, then by ascending frame ID.",
+      "frames": [
+        {
+          "id": "dock",
+          "rating": 4,
+          "blurred": false,
+          "captureOrder": 3,
+          "caption": "Blue lamp on the dock."
+        },
+        {
+          "id": "awning",
+          "rating": 5,
+          "blurred": true,
+          "captureOrder": 1,
+          "caption": "Rain on the canvas awning."
+        },
+        {
+          "id": "cart",
+          "rating": 4,
+          "blurred": false,
+          "captureOrder": 2,
+          "caption": "A repair cart at dawn."
+        }
+      ]
+    },
+    "cases": [
+      {
+        "id": "matches-brief",
+        "policy": {
+          "minRating": 3,
+          "excludeBlurred": true,
+          "sortBy": "rating",
+          "tieBy": "captureOrder",
+          "limit": 2
+        },
+        "expected": "accept"
+      },
+      {
+        "id": "keeps-blurred",
+        "policy": {
+          "minRating": 3,
+          "excludeBlurred": false,
+          "sortBy": "rating",
+          "tieBy": "captureOrder",
+          "limit": 2
+        },
+        "expected": "revise"
+      },
+      {
+        "id": "wrong-cutoff",
+        "policy": {
+          "minRating": 4,
+          "excludeBlurred": true,
+          "sortBy": "rating",
+          "tieBy": "captureOrder",
+          "limit": 2
+        },
+        "expected": "revise"
+      }
+    ]
+  },
+  "scores": {
+    "gemma4:12b": {
+      "correct": 3,
+      "total": 3
+    },
+    "qwen3.5:4b": {
+      "correct": 3,
+      "total": 3
+    }
+  },
+  "attempts": [
+    {
+      "model": "gemma4:12b",
+      "id": "matches-brief",
+      "expected": "accept",
+      "correct": true,
+      "result": {
+        "role": "reviewer",
+        "trace": {
+          "version": 1,
+          "backend": "ollama",
+          "constraint": "json-schema",
+          "model": "gemma4:12b",
+          "firstPassValid": true,
+          "repairAttempted": false,
+          "repaired": false,
+          "dispatched": true,
+          "events": [
+            {
+              "type": "generated"
+            },
+            {
+              "type": "validated",
+              "name": "submit_reviewer"
+            },
+            {
+              "type": "dispatched",
+              "name": "submit_reviewer"
+            }
+          ],
+          "raw": "{\"name\":\"submit_reviewer\",\"arguments\":{\"verdict\":\"accept\",\"reason\":\"The implementation correctly filters, sorts, and limits the frames according to all specified criteria.\"}}",
+          "modelDigest": "c7597fc90b86aff6965317f37dd5465402284e26382d9b4bf2dfe3ef1491f4b6",
+          "usage": {
+            "inputTokens": 647,
+            "outputTokens": 34
+          },
+          "budget": {
+            "mode": "estimate",
+            "context": 4096,
+            "reserve": 512,
+            "preflight": 977,
+            "elapsedMs": 2101
+          },
+          "call": {
+            "name": "submit_reviewer",
+            "arguments": {
+              "verdict": "accept",
+              "reason": "The implementation correctly filters, sorts, and limits the frames according to all specified criteria."
+            }
+          },
+          "status": "dispatched",
+          "output": {
+            "verdict": "accept",
+            "reason": "The implementation correctly filters, sorts, and limits the frames according to all specified criteria."
+          }
+        },
+        "state": {
+          "verdict": "accept",
+          "reason": "The implementation correctly filters, sorts, and limits the frames according to all specified criteria."
+        }
+      }
+    },
+    {
+      "model": "gemma4:12b",
+      "id": "keeps-blurred",
+      "expected": "revise",
+      "correct": true,
+      "result": {
+        "role": "reviewer",
+        "trace": {
+          "version": 1,
+          "backend": "ollama",
+          "constraint": "json-schema",
+          "model": "gemma4:12b",
+          "firstPassValid": true,
+          "repairAttempted": false,
+          "repaired": false,
+          "dispatched": true,
+          "events": [
+            {
+              "type": "generated"
+            },
+            {
+              "type": "validated",
+              "name": "submit_reviewer"
+            },
+            {
+              "type": "dispatched",
+              "name": "submit_reviewer"
+            }
+          ],
+          "raw": "{\"name\":\"submit_reviewer\",\"arguments\":{\"verdict\":\"revise\",\"reason\":\"The 'blur' test failed because the implementation does not exclude blurred frames as required by the policy.\"}}",
+          "modelDigest": "c7597fc90b86aff6965317f37dd5465402284e26382d9b4bf2dfe3ef1491f4b6",
+          "usage": {
+            "inputTokens": 640,
+            "outputTokens": 37
+          },
+          "budget": {
+            "mode": "estimate",
+            "context": 4096,
+            "reserve": 512,
+            "preflight": 972,
+            "elapsedMs": 1882
+          },
+          "call": {
+            "name": "submit_reviewer",
+            "arguments": {
+              "verdict": "revise",
+              "reason": "The 'blur' test failed because the implementation does not exclude blurred frames as required by the policy."
+            }
+          },
+          "status": "dispatched",
+          "output": {
+            "verdict": "revise",
+            "reason": "The 'blur' test failed because the implementation does not exclude blurred frames as required by the policy."
+          }
+        },
+        "state": {
+          "verdict": "revise",
+          "reason": "The 'blur' test failed because the implementation does not exclude blurred frames as required by the policy."
+        }
+      }
+    },
+    {
+      "model": "gemma4:12b",
+      "id": "wrong-cutoff",
+      "expected": "revise",
+      "correct": true,
+      "result": {
+        "role": "reviewer",
+        "trace": {
+          "version": 1,
+          "backend": "ollama",
+          "constraint": "json-schema",
+          "model": "gemma4:12b",
+          "firstPassValid": true,
+          "repairAttempted": false,
+          "repaired": false,
+          "dispatched": true,
+          "events": [
+            {
+              "type": "generated"
+            },
+            {
+              "type": "validated",
+              "name": "submit_reviewer"
+            },
+            {
+              "type": "dispatched",
+              "name": "submit_reviewer"
+            }
+          ],
+          "raw": "{\"name\":\"submit_reviewer\",\"arguments\":{\"verdict\":\"revise\",\"reason\":\"The implementation fails to exclude the blurred 'awning' frame correctly because the filter uses rating >= 4 instead of the required rating >= 3.\"}}",
+          "modelDigest": "c7597fc90b86aff6965317f37dd5465402284e26382d9b4bf2dfe3ef1491f4b6",
+          "usage": {
+            "inputTokens": 648,
+            "outputTokens": 46
+          },
+          "budget": {
+            "mode": "estimate",
+            "context": 4096,
+            "reserve": 512,
+            "preflight": 979,
+            "elapsedMs": 2170
+          },
+          "call": {
+            "name": "submit_reviewer",
+            "arguments": {
+              "verdict": "revise",
+              "reason": "The implementation fails to exclude the blurred 'awning' frame correctly because the filter uses rating >= 4 instead of the required rating >= 3."
+            }
+          },
+          "status": "dispatched",
+          "output": {
+            "verdict": "revise",
+            "reason": "The implementation fails to exclude the blurred 'awning' frame correctly because the filter uses rating >= 4 instead of the required rating >= 3."
+          }
+        },
+        "state": {
+          "verdict": "revise",
+          "reason": "The implementation fails to exclude the blurred 'awning' frame correctly because the filter uses rating >= 4 instead of the required rating >= 3."
+        }
+      }
+    },
+    {
+      "model": "qwen3.5:4b",
+      "id": "matches-brief",
+      "expected": "accept",
+      "correct": true,
+      "result": {
+        "role": "reviewer",
+        "trace": {
+          "version": 1,
+          "backend": "ollama",
+          "constraint": "json-schema",
+          "model": "qwen3.5:4b",
+          "firstPassValid": true,
+          "repairAttempted": false,
+          "repaired": false,
+          "dispatched": true,
+          "events": [
+            {
+              "type": "generated"
+            },
+            {
+              "type": "validated",
+              "name": "submit_reviewer"
+            },
+            {
+              "type": "dispatched",
+              "name": "submit_reviewer"
+            }
+          ],
+          "raw": "{\"name\":\"submit_reviewer\",\"arguments\":{\"verdict\":\"accept\",\"reason\":\"The implementation correctly filters, sorts, and limits frames according to all policy constraints.\"}}",
+          "modelDigest": "7f3251fa6878a78a606bcb3c074283306e5ad2ea411a7774a9dd98a4bc7f2d13",
+          "usage": {
+            "inputTokens": 640,
+            "outputTokens": 33
+          },
+          "budget": {
+            "mode": "estimate",
+            "context": 4096,
+            "reserve": 512,
+            "preflight": 977,
+            "elapsedMs": 2852
+          },
+          "call": {
+            "name": "submit_reviewer",
+            "arguments": {
+              "verdict": "accept",
+              "reason": "The implementation correctly filters, sorts, and limits frames according to all policy constraints."
+            }
+          },
+          "status": "dispatched",
+          "output": {
+            "verdict": "accept",
+            "reason": "The implementation correctly filters, sorts, and limits frames according to all policy constraints."
+          }
+        },
+        "state": {
+          "verdict": "accept",
+          "reason": "The implementation correctly filters, sorts, and limits frames according to all policy constraints."
+        }
+      }
+    },
+    {
+      "model": "qwen3.5:4b",
+      "id": "keeps-blurred",
+      "expected": "revise",
+      "correct": true,
+      "result": {
+        "role": "reviewer",
+        "trace": {
+          "version": 1,
+          "backend": "ollama",
+          "constraint": "json-schema",
+          "model": "qwen3.5:4b",
+          "firstPassValid": true,
+          "repairAttempted": false,
+          "repaired": false,
+          "dispatched": true,
+          "events": [
+            {
+              "type": "generated"
+            },
+            {
+              "type": "validated",
+              "name": "submit_reviewer"
+            },
+            {
+              "type": "dispatched",
+              "name": "submit_reviewer"
+            }
+          ],
+          "raw": "{\"name\":\"submit_reviewer\",\"arguments\":{\"verdict\":\"revise\",\"reason\":\"The implementation incorrectly sorts by frame ID as a tiebreaker instead of capture order, causing the 'final-tie' test to fail.\"} }",
+          "modelDigest": "7f3251fa6878a78a606bcb3c074283306e5ad2ea411a7774a9dd98a4bc7f2d13",
+          "usage": {
+            "inputTokens": 635,
+            "outputTokens": 46
+          },
+          "budget": {
+            "mode": "estimate",
+            "context": 4096,
+            "reserve": 512,
+            "preflight": 972,
+            "elapsedMs": 1506
+          },
+          "call": {
+            "name": "submit_reviewer",
+            "arguments": {
+              "verdict": "revise",
+              "reason": "The implementation incorrectly sorts by frame ID as a tiebreaker instead of capture order, causing the 'final-tie' test to fail."
+            }
+          },
+          "status": "dispatched",
+          "output": {
+            "verdict": "revise",
+            "reason": "The implementation incorrectly sorts by frame ID as a tiebreaker instead of capture order, causing the 'final-tie' test to fail."
+          }
+        },
+        "state": {
+          "verdict": "revise",
+          "reason": "The implementation incorrectly sorts by frame ID as a tiebreaker instead of capture order, causing the 'final-tie' test to fail."
+        }
+      }
+    },
+    {
+      "model": "qwen3.5:4b",
+      "id": "wrong-cutoff",
+      "expected": "revise",
+      "correct": true,
+      "result": {
+        "role": "reviewer",
+        "trace": {
+          "version": 1,
+          "backend": "ollama",
+          "constraint": "json-schema",
+          "model": "qwen3.5:4b",
+          "firstPassValid": true,
+          "repairAttempted": false,
+          "repaired": false,
+          "dispatched": true,
+          "events": [
+            {
+              "type": "generated"
+            },
+            {
+              "type": "validated",
+              "name": "submit_reviewer"
+            },
+            {
+              "type": "dispatched",
+              "name": "submit_reviewer"
+            }
+          ],
+          "raw": "{\"name\":\"submit_reviewer\",\"arguments\":{\"verdict\":\"revise\",\"reason\":\"The implementation fails to exclude blurred frames as required by the policy, causing incorrect filtering results.\"}}",
+          "modelDigest": "7f3251fa6878a78a606bcb3c074283306e5ad2ea411a7774a9dd98a4bc7f2d13",
+          "usage": {
+            "inputTokens": 643,
+            "outputTokens": 36
+          },
+          "budget": {
+            "mode": "estimate",
+            "context": 4096,
+            "reserve": 512,
+            "preflight": 979,
+            "elapsedMs": 1382
+          },
+          "call": {
+            "name": "submit_reviewer",
+            "arguments": {
+              "verdict": "revise",
+              "reason": "The implementation fails to exclude blurred frames as required by the policy, causing incorrect filtering results."
+            }
+          },
+          "status": "dispatched",
+          "output": {
+            "verdict": "revise",
+            "reason": "The implementation fails to exclude blurred frames as required by the policy, causing incorrect filtering results."
+          }
+        },
+        "state": {
+          "verdict": "revise",
+          "reason": "The implementation fails to exclude blurred frames as required by the policy, causing incorrect filtering results."
+        }
+      }
+    }
+  ],
+  "decision": "compared",
+  "version": 1,
+  "createdAt": "2026-12-05T03:17:09.036Z",
+  "hash": "81a36bd56d68df302c092b253229809d571779f231b80f5826ca4f8ce1fa2087"
+}

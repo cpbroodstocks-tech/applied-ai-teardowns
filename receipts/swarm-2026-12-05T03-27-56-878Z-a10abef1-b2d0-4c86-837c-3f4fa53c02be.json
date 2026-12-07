@@ -1,0 +1,1010 @@
+{
+  "model": "hf.co/bartowski/MiMo-V2.6-Distill-Qwen-9B-GGUF:Q4_K_M, qwen3.5:9b, qwen3.5:4b",
+  "seed": 7,
+  "inputs": {
+    "brief": {
+      "assignment": "Implement a reusable shortlist for an editor. Select at most two sharp frames with ratings of three or higher. Order by highest rating first. Break ties by ascending capture order, then by ascending frame ID.",
+      "frames": [
+        {
+          "id": "dock",
+          "rating": 4,
+          "blurred": false,
+          "captureOrder": 3,
+          "caption": "Blue lamp on the dock."
+        },
+        {
+          "id": "awning",
+          "rating": 5,
+          "blurred": true,
+          "captureOrder": 1,
+          "caption": "Rain on the canvas awning."
+        },
+        {
+          "id": "cart",
+          "rating": 4,
+          "blurred": false,
+          "captureOrder": 2,
+          "caption": "A repair cart at dawn."
+        }
+      ]
+    },
+    "id": "protected-editorial",
+    "maxRounds": 2,
+    "backends": {
+      "researcher": {
+        "name": "ollama",
+        "model": "hf.co/bartowski/MiMo-V2.6-Distill-Qwen-9B-GGUF:Q4_K_M"
+      },
+      "coder": {
+        "name": "ollama",
+        "model": "qwen3.5:9b"
+      },
+      "reviewer": {
+        "name": "ollama",
+        "model": "qwen3.5:4b"
+      }
+    }
+  },
+  "scores": {
+    "handoffs": 3,
+    "rounds": 1,
+    "testsPassed": 6
+  },
+  "decision": "accepted",
+  "handoffs": [
+    {
+      "model": "hf.co/bartowski/MiMo-V2.6-Distill-Qwen-9B-GGUF:Q4_K_M",
+      "seed": 7,
+      "inputs": {
+        "contract": 2,
+        "run": "protected-editorial",
+        "role": "researcher",
+        "round": 0,
+        "payloadHash": "18c3ee11167d201e163e1890c5023baa4cccac34c3467af1b485b0dc95ffc328"
+      },
+      "scores": {
+        "typed": true,
+        "accepted": true
+      },
+      "decision": "passed",
+      "error": null,
+      "state": {
+        "evidence": [
+          {
+            "id": "dock",
+            "quote": "Blue lamp on the dock."
+          },
+          {
+            "id": "awning",
+            "quote": "Rain on the canvas awning."
+          },
+          {
+            "id": "cart",
+            "quote": "A repair cart at dawn."
+          }
+        ],
+        "frameIds": [
+          "awning",
+          "dock",
+          "cart"
+        ]
+      },
+      "trace": {
+        "version": 1,
+        "backend": "ollama",
+        "constraint": "json-schema",
+        "model": "hf.co/bartowski/MiMo-V2.6-Distill-Qwen-9B-GGUF:Q4_K_M",
+        "firstPassValid": true,
+        "repairAttempted": false,
+        "repaired": false,
+        "dispatched": true,
+        "events": [
+          {
+            "type": "generated"
+          },
+          {
+            "type": "validated",
+            "name": "submit_researcher"
+          },
+          {
+            "type": "dispatched",
+            "name": "submit_researcher"
+          }
+        ],
+        "raw": "{\"arguments\":{\"evidence\":[{\"id\":\"dock\",\"quote\":\"Blue lamp on the dock.\"},{\"id\":\"awning\",\"quote\":\"Rain on the canvas awning.\"},{\"id\":\"cart\",\"quote\":\"A repair cart at dawn.\"}],\"frameIds\":[\"awning\",\"dock\",\"cart\"]},\"name\":\"submit_researcher\"}",
+        "modelDigest": "e2eb00850f5e50b1d49e0456eac740e10d61f47bccd9d8cf29877c97d6897bef",
+        "usage": {
+          "inputTokens": 389,
+          "outputTokens": 65
+        },
+        "budget": {
+          "mode": "estimate",
+          "context": 4096,
+          "reserve": 512,
+          "preflight": 643,
+          "elapsedMs": 6393
+        },
+        "call": {
+          "arguments": {
+            "evidence": [
+              {
+                "id": "dock",
+                "quote": "Blue lamp on the dock."
+              },
+              {
+                "id": "awning",
+                "quote": "Rain on the canvas awning."
+              },
+              {
+                "id": "cart",
+                "quote": "A repair cart at dawn."
+              }
+            ],
+            "frameIds": [
+              "awning",
+              "dock",
+              "cart"
+            ]
+          },
+          "name": "submit_researcher"
+        },
+        "status": "dispatched",
+        "output": {
+          "evidence": [
+            {
+              "id": "dock",
+              "quote": "Blue lamp on the dock."
+            },
+            {
+              "id": "awning",
+              "quote": "Rain on the canvas awning."
+            },
+            {
+              "id": "cart",
+              "quote": "A repair cart at dawn."
+            }
+          ],
+          "frameIds": [
+            "awning",
+            "dock",
+            "cart"
+          ]
+        }
+      },
+      "version": 1,
+      "createdAt": "2026-12-05T03:26:22.408Z",
+      "hash": "18f9724dd90d9812b03297f2495a14a11c1af83bf3457396bcb7820a8303a0ae"
+    },
+    {
+      "model": "qwen3.5:9b",
+      "seed": 7,
+      "inputs": {
+        "contract": 2,
+        "run": "protected-editorial",
+        "role": "coder",
+        "round": 1,
+        "payloadHash": "79ae9a3d8c4a5069a62d9d15ea9a0033d1fa1c89289b5c91e2bf50eb7deabc4e"
+      },
+      "scores": {
+        "typed": true,
+        "accepted": true
+      },
+      "decision": "passed",
+      "error": null,
+      "state": {
+        "minRating": 3,
+        "excludeBlurred": true,
+        "sortBy": "rating",
+        "tieBy": "captureOrder",
+        "limit": 2
+      },
+      "trace": {
+        "version": 1,
+        "backend": "ollama",
+        "constraint": "json-schema",
+        "model": "qwen3.5:9b",
+        "firstPassValid": true,
+        "repairAttempted": false,
+        "repaired": false,
+        "dispatched": true,
+        "events": [
+          {
+            "type": "generated"
+          },
+          {
+            "type": "validated",
+            "name": "submit_coder"
+          },
+          {
+            "type": "dispatched",
+            "name": "submit_coder"
+          }
+        ],
+        "raw": "{\n  \"name\": \"submit_coder\",\n  \"arguments\": {\n    \"minRating\": 3,\n    \"excludeBlurred\": true,\n    \"sortBy\": \"rating\",\n    \"tieBy\": \"captureOrder\",\n    \"limit\": 2\n  }\n}",
+        "modelDigest": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911",
+        "usage": {
+          "inputTokens": 396,
+          "outputTokens": 65
+        },
+        "budget": {
+          "mode": "strict",
+          "context": 4096,
+          "reserve": 512,
+          "preflight": 396,
+          "elapsedMs": 88928
+        },
+        "call": {
+          "name": "submit_coder",
+          "arguments": {
+            "minRating": 3,
+            "excludeBlurred": true,
+            "sortBy": "rating",
+            "tieBy": "captureOrder",
+            "limit": 2
+          }
+        },
+        "status": "dispatched",
+        "output": {
+          "minRating": 3,
+          "excludeBlurred": true,
+          "sortBy": "rating",
+          "tieBy": "captureOrder",
+          "limit": 2
+        }
+      },
+      "version": 1,
+      "createdAt": "2026-12-05T03:27:51.771Z",
+      "hash": "d3f6ee50f7b6816afb78a37ae4a8fca0aa4f64f104a4ea975fb35d5aa22296ee"
+    },
+    {
+      "model": "qwen3.5:4b",
+      "seed": 7,
+      "inputs": {
+        "contract": 2,
+        "run": "protected-editorial",
+        "role": "reviewer",
+        "round": 1,
+        "payloadHash": "01435828f94a3bd95500989fb46c63ebe54b88f8e6ee63e3fe0d00dd730a1971"
+      },
+      "scores": {
+        "typed": true,
+        "accepted": true
+      },
+      "decision": "passed",
+      "error": null,
+      "state": {
+        "verdict": "accept",
+        "reason": "The implementation correctly filters non-blurred frames with ratings >= 3, sorts by rating descending then capture order ascending, and returns the top two IDs as expected."
+      },
+      "trace": {
+        "version": 1,
+        "backend": "ollama",
+        "constraint": "json-schema",
+        "model": "qwen3.5:4b",
+        "firstPassValid": true,
+        "repairAttempted": false,
+        "repaired": false,
+        "dispatched": true,
+        "events": [
+          {
+            "type": "generated"
+          },
+          {
+            "type": "validated",
+            "name": "submit_reviewer"
+          },
+          {
+            "type": "dispatched",
+            "name": "submit_reviewer"
+          }
+        ],
+        "raw": "{\"name\":\"submit_reviewer\",\"arguments\":{\"verdict\":\"accept\",\"reason\":\"The implementation correctly filters non-blurred frames with ratings >= 3, sorts by rating descending then capture order ascending, and returns the top two IDs as expected.\"}}",
+        "modelDigest": "7f3251fa6878a78a606bcb3c074283306e5ad2ea411a7774a9dd98a4bc7f2d13",
+        "usage": {
+          "inputTokens": 659,
+          "outputTokens": 49
+        },
+        "budget": {
+          "mode": "estimate",
+          "context": 4096,
+          "reserve": 512,
+          "preflight": 1011,
+          "elapsedMs": 5069
+        },
+        "call": {
+          "name": "submit_reviewer",
+          "arguments": {
+            "verdict": "accept",
+            "reason": "The implementation correctly filters non-blurred frames with ratings >= 3, sorts by rating descending then capture order ascending, and returns the top two IDs as expected."
+          }
+        },
+        "status": "dispatched",
+        "output": {
+          "verdict": "accept",
+          "reason": "The implementation correctly filters non-blurred frames with ratings >= 3, sorts by rating descending then capture order ascending, and returns the top two IDs as expected."
+        }
+      },
+      "version": 1,
+      "createdAt": "2026-12-05T03:27:56.863Z",
+      "hash": "4b9392742a21dbede552b121fc0101104d31b46568ce46d909c1175f72efe3ea"
+    }
+  ],
+  "workflow": {
+    "id": "protected-editorial",
+    "status": "succeeded",
+    "input": {
+      "backends": {
+        "coder": {
+          "model": "qwen3.5:9b",
+          "name": "ollama"
+        },
+        "researcher": {
+          "model": "hf.co/bartowski/MiMo-V2.6-Distill-Qwen-9B-GGUF:Q4_K_M",
+          "name": "ollama"
+        },
+        "reviewer": {
+          "model": "qwen3.5:4b",
+          "name": "ollama"
+        }
+      },
+      "brief": {
+        "assignment": "Implement a reusable shortlist for an editor. Select at most two sharp frames with ratings of three or higher. Order by highest rating first. Break ties by ascending capture order, then by ascending frame ID.",
+        "frames": [
+          {
+            "blurred": false,
+            "caption": "Blue lamp on the dock.",
+            "captureOrder": 3,
+            "id": "dock",
+            "rating": 4
+          },
+          {
+            "blurred": true,
+            "caption": "Rain on the canvas awning.",
+            "captureOrder": 1,
+            "id": "awning",
+            "rating": 5
+          },
+          {
+            "blurred": false,
+            "caption": "A repair cart at dawn.",
+            "captureOrder": 2,
+            "id": "cart",
+            "rating": 4
+          }
+        ]
+      },
+      "id": "protected-editorial",
+      "maxRounds": 2
+    },
+    "steps": [
+      {
+        "backoffMs": 250,
+        "id": "research",
+        "kind": "task",
+        "maxAttempts": 1,
+        "needs": [],
+        "status": "succeeded",
+        "attempts": 1,
+        "due": null,
+        "error": null,
+        "result": {
+          "receiptHash": "18f9724dd90d9812b03297f2495a14a11c1af83bf3457396bcb7820a8303a0ae",
+          "state": {
+            "evidence": [
+              {
+                "id": "dock",
+                "quote": "Blue lamp on the dock."
+              },
+              {
+                "id": "awning",
+                "quote": "Rain on the canvas awning."
+              },
+              {
+                "id": "cart",
+                "quote": "A repair cart at dawn."
+              }
+            ],
+            "frameIds": [
+              "awning",
+              "dock",
+              "cart"
+            ]
+          }
+        }
+      },
+      {
+        "backoffMs": 250,
+        "id": "code-1",
+        "kind": "task",
+        "maxAttempts": 1,
+        "needs": [
+          "research"
+        ],
+        "status": "succeeded",
+        "attempts": 1,
+        "due": null,
+        "error": null,
+        "result": {
+          "policy": {
+            "excludeBlurred": true,
+            "limit": 2,
+            "minRating": 3,
+            "sortBy": "rating",
+            "tieBy": "captureOrder"
+          },
+          "receiptHash": "d3f6ee50f7b6816afb78a37ae4a8fca0aa4f64f104a4ea975fb35d5aa22296ee",
+          "tests": {
+            "allPassed": true,
+            "bytes": 293,
+            "cases": [
+              {
+                "id": "empty",
+                "passed": true
+              },
+              {
+                "id": "blur",
+                "passed": true
+              },
+              {
+                "id": "threshold",
+                "passed": true
+              },
+              {
+                "id": "order",
+                "passed": true
+              },
+              {
+                "id": "top-two",
+                "passed": true
+              },
+              {
+                "id": "final-tie",
+                "passed": true
+              }
+            ],
+            "selected": [
+              "cart",
+              "dock"
+            ],
+            "sha256": "d2d32e049c9fec331c4ab162b36276090f9cac7fc63751cea275c1dc6817fc40"
+          }
+        }
+      },
+      {
+        "backoffMs": 250,
+        "id": "review-1",
+        "kind": "task",
+        "maxAttempts": 1,
+        "needs": [
+          "research",
+          "code-1"
+        ],
+        "status": "succeeded",
+        "attempts": 1,
+        "due": null,
+        "error": null,
+        "result": {
+          "decision": "accepted",
+          "policy": {
+            "excludeBlurred": true,
+            "limit": 2,
+            "minRating": 3,
+            "sortBy": "rating",
+            "tieBy": "captureOrder"
+          },
+          "receiptHash": "4b9392742a21dbede552b121fc0101104d31b46568ce46d909c1175f72efe3ea",
+          "review": {
+            "reason": "The implementation correctly filters non-blurred frames with ratings >= 3, sorts by rating descending then capture order ascending, and returns the top two IDs as expected.",
+            "verdict": "accept"
+          },
+          "round": 1,
+          "tests": {
+            "allPassed": true,
+            "bytes": 293,
+            "cases": [
+              {
+                "id": "empty",
+                "passed": true
+              },
+              {
+                "id": "blur",
+                "passed": true
+              },
+              {
+                "id": "threshold",
+                "passed": true
+              },
+              {
+                "id": "order",
+                "passed": true
+              },
+              {
+                "id": "top-two",
+                "passed": true
+              },
+              {
+                "id": "final-tie",
+                "passed": true
+              }
+            ],
+            "selected": [
+              "cart",
+              "dock"
+            ],
+            "sha256": "d2d32e049c9fec331c4ab162b36276090f9cac7fc63751cea275c1dc6817fc40"
+          }
+        }
+      },
+      {
+        "backoffMs": 250,
+        "id": "code-2",
+        "kind": "task",
+        "maxAttempts": 1,
+        "needs": [
+          "research",
+          "review-1"
+        ],
+        "status": "succeeded",
+        "attempts": 1,
+        "due": null,
+        "error": null,
+        "result": {
+          "accepted": {
+            "decision": "accepted",
+            "policy": {
+              "excludeBlurred": true,
+              "limit": 2,
+              "minRating": 3,
+              "sortBy": "rating",
+              "tieBy": "captureOrder"
+            },
+            "receiptHash": "4b9392742a21dbede552b121fc0101104d31b46568ce46d909c1175f72efe3ea",
+            "review": {
+              "reason": "The implementation correctly filters non-blurred frames with ratings >= 3, sorts by rating descending then capture order ascending, and returns the top two IDs as expected.",
+              "verdict": "accept"
+            },
+            "round": 1,
+            "tests": {
+              "allPassed": true,
+              "bytes": 293,
+              "cases": [
+                {
+                  "id": "empty",
+                  "passed": true
+                },
+                {
+                  "id": "blur",
+                  "passed": true
+                },
+                {
+                  "id": "threshold",
+                  "passed": true
+                },
+                {
+                  "id": "order",
+                  "passed": true
+                },
+                {
+                  "id": "top-two",
+                  "passed": true
+                },
+                {
+                  "id": "final-tie",
+                  "passed": true
+                }
+              ],
+              "selected": [
+                "cart",
+                "dock"
+              ],
+              "sha256": "d2d32e049c9fec331c4ab162b36276090f9cac7fc63751cea275c1dc6817fc40"
+            }
+          },
+          "skip": true
+        }
+      },
+      {
+        "backoffMs": 250,
+        "id": "review-2",
+        "kind": "task",
+        "maxAttempts": 1,
+        "needs": [
+          "research",
+          "code-2"
+        ],
+        "status": "succeeded",
+        "attempts": 1,
+        "due": null,
+        "error": null,
+        "result": {
+          "decision": "accepted",
+          "policy": {
+            "excludeBlurred": true,
+            "limit": 2,
+            "minRating": 3,
+            "sortBy": "rating",
+            "tieBy": "captureOrder"
+          },
+          "receiptHash": "4b9392742a21dbede552b121fc0101104d31b46568ce46d909c1175f72efe3ea",
+          "review": {
+            "reason": "The implementation correctly filters non-blurred frames with ratings >= 3, sorts by rating descending then capture order ascending, and returns the top two IDs as expected.",
+            "verdict": "accept"
+          },
+          "round": 1,
+          "tests": {
+            "allPassed": true,
+            "bytes": 293,
+            "cases": [
+              {
+                "id": "empty",
+                "passed": true
+              },
+              {
+                "id": "blur",
+                "passed": true
+              },
+              {
+                "id": "threshold",
+                "passed": true
+              },
+              {
+                "id": "order",
+                "passed": true
+              },
+              {
+                "id": "top-two",
+                "passed": true
+              },
+              {
+                "id": "final-tie",
+                "passed": true
+              }
+            ],
+            "selected": [
+              "cart",
+              "dock"
+            ],
+            "sha256": "d2d32e049c9fec331c4ab162b36276090f9cac7fc63751cea275c1dc6817fc40"
+          }
+        }
+      }
+    ],
+    "outputs": {
+      "research": {
+        "receiptHash": "18f9724dd90d9812b03297f2495a14a11c1af83bf3457396bcb7820a8303a0ae",
+        "state": {
+          "evidence": [
+            {
+              "id": "dock",
+              "quote": "Blue lamp on the dock."
+            },
+            {
+              "id": "awning",
+              "quote": "Rain on the canvas awning."
+            },
+            {
+              "id": "cart",
+              "quote": "A repair cart at dawn."
+            }
+          ],
+          "frameIds": [
+            "awning",
+            "dock",
+            "cart"
+          ]
+        }
+      },
+      "code-1": {
+        "policy": {
+          "excludeBlurred": true,
+          "limit": 2,
+          "minRating": 3,
+          "sortBy": "rating",
+          "tieBy": "captureOrder"
+        },
+        "receiptHash": "d3f6ee50f7b6816afb78a37ae4a8fca0aa4f64f104a4ea975fb35d5aa22296ee",
+        "tests": {
+          "allPassed": true,
+          "bytes": 293,
+          "cases": [
+            {
+              "id": "empty",
+              "passed": true
+            },
+            {
+              "id": "blur",
+              "passed": true
+            },
+            {
+              "id": "threshold",
+              "passed": true
+            },
+            {
+              "id": "order",
+              "passed": true
+            },
+            {
+              "id": "top-two",
+              "passed": true
+            },
+            {
+              "id": "final-tie",
+              "passed": true
+            }
+          ],
+          "selected": [
+            "cart",
+            "dock"
+          ],
+          "sha256": "d2d32e049c9fec331c4ab162b36276090f9cac7fc63751cea275c1dc6817fc40"
+        }
+      },
+      "review-1": {
+        "decision": "accepted",
+        "policy": {
+          "excludeBlurred": true,
+          "limit": 2,
+          "minRating": 3,
+          "sortBy": "rating",
+          "tieBy": "captureOrder"
+        },
+        "receiptHash": "4b9392742a21dbede552b121fc0101104d31b46568ce46d909c1175f72efe3ea",
+        "review": {
+          "reason": "The implementation correctly filters non-blurred frames with ratings >= 3, sorts by rating descending then capture order ascending, and returns the top two IDs as expected.",
+          "verdict": "accept"
+        },
+        "round": 1,
+        "tests": {
+          "allPassed": true,
+          "bytes": 293,
+          "cases": [
+            {
+              "id": "empty",
+              "passed": true
+            },
+            {
+              "id": "blur",
+              "passed": true
+            },
+            {
+              "id": "threshold",
+              "passed": true
+            },
+            {
+              "id": "order",
+              "passed": true
+            },
+            {
+              "id": "top-two",
+              "passed": true
+            },
+            {
+              "id": "final-tie",
+              "passed": true
+            }
+          ],
+          "selected": [
+            "cart",
+            "dock"
+          ],
+          "sha256": "d2d32e049c9fec331c4ab162b36276090f9cac7fc63751cea275c1dc6817fc40"
+        }
+      },
+      "code-2": {
+        "accepted": {
+          "decision": "accepted",
+          "policy": {
+            "excludeBlurred": true,
+            "limit": 2,
+            "minRating": 3,
+            "sortBy": "rating",
+            "tieBy": "captureOrder"
+          },
+          "receiptHash": "4b9392742a21dbede552b121fc0101104d31b46568ce46d909c1175f72efe3ea",
+          "review": {
+            "reason": "The implementation correctly filters non-blurred frames with ratings >= 3, sorts by rating descending then capture order ascending, and returns the top two IDs as expected.",
+            "verdict": "accept"
+          },
+          "round": 1,
+          "tests": {
+            "allPassed": true,
+            "bytes": 293,
+            "cases": [
+              {
+                "id": "empty",
+                "passed": true
+              },
+              {
+                "id": "blur",
+                "passed": true
+              },
+              {
+                "id": "threshold",
+                "passed": true
+              },
+              {
+                "id": "order",
+                "passed": true
+              },
+              {
+                "id": "top-two",
+                "passed": true
+              },
+              {
+                "id": "final-tie",
+                "passed": true
+              }
+            ],
+            "selected": [
+              "cart",
+              "dock"
+            ],
+            "sha256": "d2d32e049c9fec331c4ab162b36276090f9cac7fc63751cea275c1dc6817fc40"
+          }
+        },
+        "skip": true
+      },
+      "review-2": {
+        "decision": "accepted",
+        "policy": {
+          "excludeBlurred": true,
+          "limit": 2,
+          "minRating": 3,
+          "sortBy": "rating",
+          "tieBy": "captureOrder"
+        },
+        "receiptHash": "4b9392742a21dbede552b121fc0101104d31b46568ce46d909c1175f72efe3ea",
+        "review": {
+          "reason": "The implementation correctly filters non-blurred frames with ratings >= 3, sorts by rating descending then capture order ascending, and returns the top two IDs as expected.",
+          "verdict": "accept"
+        },
+        "round": 1,
+        "tests": {
+          "allPassed": true,
+          "bytes": 293,
+          "cases": [
+            {
+              "id": "empty",
+              "passed": true
+            },
+            {
+              "id": "blur",
+              "passed": true
+            },
+            {
+              "id": "threshold",
+              "passed": true
+            },
+            {
+              "id": "order",
+              "passed": true
+            },
+            {
+              "id": "top-two",
+              "passed": true
+            },
+            {
+              "id": "final-tie",
+              "passed": true
+            }
+          ],
+          "selected": [
+            "cart",
+            "dock"
+          ],
+          "sha256": "d2d32e049c9fec331c4ab162b36276090f9cac7fc63751cea275c1dc6817fc40"
+        }
+      }
+    },
+    "pendingGates": [],
+    "events": [
+      {
+        "seq": 1,
+        "step": null,
+        "type": "started",
+        "at": 1796441176001,
+        "data": {
+          "inputHash": "a3f5e3ff74bc5bd5595935fefd858ba9c240aae8c299aa1f832da9f8d92442be",
+          "specHash": "3240b05d3a4d0b4c26a1c78ec3f8e9280eb7fb8256a4086b1e4923f38c5f6f27"
+        }
+      },
+      {
+        "seq": 2,
+        "step": "research",
+        "type": "claimed",
+        "at": 1796441176002,
+        "data": {
+          "attempt": 1
+        }
+      },
+      {
+        "seq": 3,
+        "step": "research",
+        "type": "completed",
+        "at": 1796441182410,
+        "data": {
+          "resultHash": "ab286aed1f52d6495c271ddb0a5b973b444e5382527407f40ff81564939e3a46"
+        }
+      },
+      {
+        "seq": 4,
+        "step": "code-1",
+        "type": "claimed",
+        "at": 1796441182411,
+        "data": {
+          "attempt": 1
+        }
+      },
+      {
+        "seq": 5,
+        "step": "code-1",
+        "type": "completed",
+        "at": 1796441271779,
+        "data": {
+          "resultHash": "9faf7df59aaef0c2d8e982e5d6a288a3679cc66be4c683018e0b1ba72bf2b095"
+        }
+      },
+      {
+        "seq": 6,
+        "step": "review-1",
+        "type": "claimed",
+        "at": 1796441271780,
+        "data": {
+          "attempt": 1
+        }
+      },
+      {
+        "seq": 7,
+        "step": "review-1",
+        "type": "completed",
+        "at": 1796441276870,
+        "data": {
+          "resultHash": "bae6879e072f03b40a87ecf2c57b135de01b74ff36be7af4bc1bfa2449ebd299"
+        }
+      },
+      {
+        "seq": 8,
+        "step": "code-2",
+        "type": "claimed",
+        "at": 1796441276872,
+        "data": {
+          "attempt": 1
+        }
+      },
+      {
+        "seq": 9,
+        "step": "code-2",
+        "type": "completed",
+        "at": 1796441276872,
+        "data": {
+          "resultHash": "6f019a653e1a638768a1edddf161d55f895eb1e4423caca7d5bc2bae49c04f5a"
+        }
+      },
+      {
+        "seq": 10,
+        "step": "review-2",
+        "type": "claimed",
+        "at": 1796441276873,
+        "data": {
+          "attempt": 1
+        }
+      },
+      {
+        "seq": 11,
+        "step": "review-2",
+        "type": "completed",
+        "at": 1796441276873,
+        "data": {
+          "resultHash": "bae6879e072f03b40a87ecf2c57b135de01b74ff36be7af4bc1bfa2449ebd299"
+        }
+      }
+    ]
+  },
+  "selection": [
+    "cart",
+    "dock"
+  ],
+  "version": 1,
+  "createdAt": "2026-12-05T03:27:56.878Z",
+  "hash": "5bb31be1c556b386ec46e0c070e7606663b4bbc99fdfa17c928f4dc9ca6fd54e"
+}

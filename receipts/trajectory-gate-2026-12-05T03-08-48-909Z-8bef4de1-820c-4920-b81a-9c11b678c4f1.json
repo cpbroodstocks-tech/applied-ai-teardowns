@@ -1,0 +1,50 @@
+{
+  "model": "deterministic-dag-grader",
+  "seed": 7,
+  "inputs": {
+    "goldenSha256": "30d6e070ddba4d9161911d204d98b0e2dee2e47b5cce1da6fc44480a434ff045",
+    "traceHashes": {
+      "router.json": "05dd235e1866461a16c15953ee742b80494e7741bf289e2c4c8f0515c824540e",
+      "workflow.json": "63add2352bb155b00f69ba61f8bd32f86476b18347acabb10c593534ac2be6bc",
+      "swarm.json": "c2b7f0c5c865750e24d3283344af5ccdddad2b5e770b161dc5b523faadf4347e"
+    },
+    "baselineHash": null
+  },
+  "scores": {
+    "ci": "fail",
+    "promotion": "retain",
+    "improved": 0,
+    "regressed": 1,
+    "unchanged": 2
+  },
+  "decision": "fail",
+  "rows": [
+    {
+      "id": "lesson",
+      "score": 1,
+      "matched": 3,
+      "total": 3,
+      "errors": []
+    },
+    {
+      "id": "delivery",
+      "score": 0,
+      "matched": 0,
+      "total": 6,
+      "errors": [
+        "Unapproved delivery or changed operation ID"
+      ]
+    },
+    {
+      "id": "editorial",
+      "score": 1,
+      "matched": 4,
+      "total": 4,
+      "errors": []
+    }
+  ],
+  "extras": [],
+  "version": 1,
+  "createdAt": "2026-12-05T03:08:48.909Z",
+  "hash": "ddc1063eb6620a0ead394b5500f68a9afbce66f8bac4c2e2fca42b6fea579d88"
+}

@@ -1,0 +1,866 @@
+{
+  "model": "local-sqlite-workflow",
+  "seed": 7,
+  "inputs": {
+    "routerReceiptHash": "f26ae74f0af1e00b7ffbe35f5708d432017336b227ed0a7070f3d6952ef81f4d",
+    "action": {
+      "name": "set_pace",
+      "arguments": {
+        "speed": "slow"
+      }
+    },
+    "leaseMs": 500,
+    "clock": "injected"
+  },
+  "scores": {
+    "passed": 6,
+    "total": 6,
+    "elapsedMs": 56
+  },
+  "decision": "pass",
+  "scenarios": [
+    {
+      "id": "crash",
+      "pass": true,
+      "view": {
+        "id": "crash",
+        "status": "succeeded",
+        "input": {
+          "action": {
+            "arguments": {
+              "speed": "slow"
+            },
+            "name": "set_pace"
+          },
+          "sourceReceipt": "f26ae74f0af1e00b7ffbe35f5708d432017336b227ed0a7070f3d6952ef81f4d"
+        },
+        "steps": [
+          {
+            "backoffMs": 250,
+            "id": "gate",
+            "kind": "approval",
+            "maxAttempts": 3,
+            "needs": [],
+            "timeoutMs": 604800000,
+            "status": "succeeded",
+            "attempts": 0,
+            "due": null,
+            "error": null,
+            "result": {
+              "hash": "02808d58820af882a1f57b27603a61d727681e73231616c6f10d671cafe5687e",
+              "preview": {
+                "dependencies": {},
+                "gate": "gate",
+                "input": {
+                  "action": {
+                    "arguments": {
+                      "speed": "slow"
+                    },
+                    "name": "set_pace"
+                  },
+                  "sourceReceipt": "f26ae74f0af1e00b7ffbe35f5708d432017336b227ed0a7070f3d6952ef81f4d"
+                },
+                "targets": [
+                  {
+                    "destination": "lesson-outbox",
+                    "id": "deliver",
+                    "recovery": "idempotent"
+                  }
+                ],
+                "workflow": "crash"
+              }
+            }
+          },
+          {
+            "approval": "gate",
+            "backoffMs": 1,
+            "destination": "lesson-outbox",
+            "id": "deliver",
+            "kind": "delivery",
+            "maxAttempts": 3,
+            "needs": [
+              "gate"
+            ],
+            "recovery": "idempotent",
+            "status": "succeeded",
+            "attempts": 2,
+            "due": null,
+            "error": null,
+            "result": {
+              "acknowledgment": {
+                "deliveryId": "b94fa86b-02d6-410f-b00e-59d04a80d6b6"
+              },
+              "destination": "9b58454b-41ca-4c30-9ee1-fd9dbb7541a8",
+              "hash": "02808d58820af882a1f57b27603a61d727681e73231616c6f10d671cafe5687e",
+              "key": "36927240-9afb-419e-9680-f2b7d8487be9"
+            }
+          }
+        ],
+        "outputs": {
+          "gate": {
+            "hash": "02808d58820af882a1f57b27603a61d727681e73231616c6f10d671cafe5687e",
+            "preview": {
+              "dependencies": {},
+              "gate": "gate",
+              "input": {
+                "action": {
+                  "arguments": {
+                    "speed": "slow"
+                  },
+                  "name": "set_pace"
+                },
+                "sourceReceipt": "f26ae74f0af1e00b7ffbe35f5708d432017336b227ed0a7070f3d6952ef81f4d"
+              },
+              "targets": [
+                {
+                  "destination": "lesson-outbox",
+                  "id": "deliver",
+                  "recovery": "idempotent"
+                }
+              ],
+              "workflow": "crash"
+            }
+          },
+          "deliver": {
+            "acknowledgment": {
+              "deliveryId": "b94fa86b-02d6-410f-b00e-59d04a80d6b6"
+            },
+            "destination": "9b58454b-41ca-4c30-9ee1-fd9dbb7541a8",
+            "hash": "02808d58820af882a1f57b27603a61d727681e73231616c6f10d671cafe5687e",
+            "key": "36927240-9afb-419e-9680-f2b7d8487be9"
+          }
+        },
+        "pendingGates": [],
+        "events": [
+          {
+            "seq": 1,
+            "step": null,
+            "type": "started",
+            "at": 1000,
+            "data": {
+              "inputHash": "7c751af6980285f446a3b6041c332154c842aa0c77b8ac1a90cb6b78996f7cab",
+              "specHash": "6064d2387aa6142e1c48a8b3d7fe561e5c4f4df2aebdb8294d4aa5b6440d2b12"
+            }
+          },
+          {
+            "seq": 2,
+            "step": "gate",
+            "type": "preview",
+            "at": 1000,
+            "data": {
+              "expires": 604801000,
+              "hash": "02808d58820af882a1f57b27603a61d727681e73231616c6f10d671cafe5687e"
+            }
+          },
+          {
+            "seq": 3,
+            "step": "gate",
+            "type": "approved",
+            "at": 1000,
+            "data": {
+              "hash": "02808d58820af882a1f57b27603a61d727681e73231616c6f10d671cafe5687e"
+            }
+          },
+          {
+            "seq": 4,
+            "step": "deliver",
+            "type": "delivery-intent",
+            "at": 1000,
+            "data": {
+              "hash": "02808d58820af882a1f57b27603a61d727681e73231616c6f10d671cafe5687e",
+              "key": "36927240-9afb-419e-9680-f2b7d8487be9"
+            }
+          },
+          {
+            "seq": 5,
+            "step": "deliver",
+            "type": "delivery-intent",
+            "at": 1501,
+            "data": {
+              "hash": "02808d58820af882a1f57b27603a61d727681e73231616c6f10d671cafe5687e",
+              "key": "36927240-9afb-419e-9680-f2b7d8487be9"
+            }
+          },
+          {
+            "seq": 6,
+            "step": "deliver",
+            "type": "completed",
+            "at": 1501,
+            "data": {
+              "resultHash": "cd0133ed639c5b4f0b629f467fca854f7d58f29bd5437b781820cea826001081"
+            }
+          }
+        ]
+      },
+      "killed": {
+        "accepted": {
+          "type": "accepted",
+          "key": "36927240-9afb-419e-9680-f2b7d8487be9",
+          "hash": "02808d58820af882a1f57b27603a61d727681e73231616c6f10d671cafe5687e",
+          "ack": {
+            "deliveryId": "b94fa86b-02d6-410f-b00e-59d04a80d6b6"
+          }
+        },
+        "code": null,
+        "signal": "SIGKILL"
+      },
+      "unexpiredLease": "running",
+      "remoteRows": 1
+    },
+    {
+      "id": "reconcile",
+      "pass": true,
+      "view": {
+        "id": "reconcile",
+        "status": "succeeded",
+        "input": {
+          "action": {
+            "arguments": {
+              "speed": "slow"
+            },
+            "name": "set_pace"
+          },
+          "sourceReceipt": "f26ae74f0af1e00b7ffbe35f5708d432017336b227ed0a7070f3d6952ef81f4d"
+        },
+        "steps": [
+          {
+            "backoffMs": 250,
+            "id": "gate",
+            "kind": "approval",
+            "maxAttempts": 3,
+            "needs": [],
+            "timeoutMs": 604800000,
+            "status": "succeeded",
+            "attempts": 0,
+            "due": null,
+            "error": null,
+            "result": {
+              "hash": "99a0006add55a60b3a8681e8a955629c4f3aae381e1e1baa51b7629903eb893a",
+              "preview": {
+                "dependencies": {},
+                "gate": "gate",
+                "input": {
+                  "action": {
+                    "arguments": {
+                      "speed": "slow"
+                    },
+                    "name": "set_pace"
+                  },
+                  "sourceReceipt": "f26ae74f0af1e00b7ffbe35f5708d432017336b227ed0a7070f3d6952ef81f4d"
+                },
+                "targets": [
+                  {
+                    "destination": "lesson-outbox",
+                    "id": "deliver",
+                    "recovery": "reconcile"
+                  }
+                ],
+                "workflow": "reconcile"
+              }
+            }
+          },
+          {
+            "approval": "gate",
+            "backoffMs": 1,
+            "destination": "lesson-outbox",
+            "id": "deliver",
+            "kind": "delivery",
+            "maxAttempts": 3,
+            "needs": [
+              "gate"
+            ],
+            "recovery": "reconcile",
+            "status": "succeeded",
+            "attempts": 1,
+            "due": null,
+            "error": null,
+            "result": {
+              "acknowledgment": {
+                "accepted": true
+              },
+              "destination": "fixture-reconcile",
+              "hash": "99a0006add55a60b3a8681e8a955629c4f3aae381e1e1baa51b7629903eb893a",
+              "key": "42fe8e1d-5b5d-45ec-a049-434a6528d849"
+            }
+          }
+        ],
+        "outputs": {
+          "gate": {
+            "hash": "99a0006add55a60b3a8681e8a955629c4f3aae381e1e1baa51b7629903eb893a",
+            "preview": {
+              "dependencies": {},
+              "gate": "gate",
+              "input": {
+                "action": {
+                  "arguments": {
+                    "speed": "slow"
+                  },
+                  "name": "set_pace"
+                },
+                "sourceReceipt": "f26ae74f0af1e00b7ffbe35f5708d432017336b227ed0a7070f3d6952ef81f4d"
+              },
+              "targets": [
+                {
+                  "destination": "lesson-outbox",
+                  "id": "deliver",
+                  "recovery": "reconcile"
+                }
+              ],
+              "workflow": "reconcile"
+            }
+          },
+          "deliver": {
+            "acknowledgment": {
+              "accepted": true
+            },
+            "destination": "fixture-reconcile",
+            "hash": "99a0006add55a60b3a8681e8a955629c4f3aae381e1e1baa51b7629903eb893a",
+            "key": "42fe8e1d-5b5d-45ec-a049-434a6528d849"
+          }
+        },
+        "pendingGates": [],
+        "events": [
+          {
+            "seq": 7,
+            "step": null,
+            "type": "started",
+            "at": 1501,
+            "data": {
+              "inputHash": "7c751af6980285f446a3b6041c332154c842aa0c77b8ac1a90cb6b78996f7cab",
+              "specHash": "3eb762a50cff425b65b75d5e08aaae4a7afbc4f5ed8761c84bce912ee9ea499b"
+            }
+          },
+          {
+            "seq": 8,
+            "step": "gate",
+            "type": "preview",
+            "at": 1501,
+            "data": {
+              "expires": 604801501,
+              "hash": "99a0006add55a60b3a8681e8a955629c4f3aae381e1e1baa51b7629903eb893a"
+            }
+          },
+          {
+            "seq": 9,
+            "step": "gate",
+            "type": "approved",
+            "at": 1501,
+            "data": {
+              "hash": "99a0006add55a60b3a8681e8a955629c4f3aae381e1e1baa51b7629903eb893a"
+            }
+          },
+          {
+            "seq": 10,
+            "step": "deliver",
+            "type": "delivery-intent",
+            "at": 1501,
+            "data": {
+              "hash": "99a0006add55a60b3a8681e8a955629c4f3aae381e1e1baa51b7629903eb893a",
+              "key": "42fe8e1d-5b5d-45ec-a049-434a6528d849"
+            }
+          },
+          {
+            "seq": 11,
+            "step": "deliver",
+            "type": "retry",
+            "at": 1501,
+            "data": {
+              "due": 1502,
+              "reason": "Lost acknowledgement"
+            }
+          },
+          {
+            "seq": 12,
+            "step": "deliver",
+            "type": "reconcile",
+            "at": 1601,
+            "data": {
+              "hash": "99a0006add55a60b3a8681e8a955629c4f3aae381e1e1baa51b7629903eb893a",
+              "key": "42fe8e1d-5b5d-45ec-a049-434a6528d849"
+            }
+          },
+          {
+            "seq": 13,
+            "step": "deliver",
+            "type": "completed",
+            "at": 1601,
+            "data": {
+              "resultHash": "284c81dc84a9aa8113a506af069d43e3c5352c7d85442a7f64be2e66ef7e4d1a"
+            }
+          }
+        ]
+      },
+      "writes": 1,
+      "expected": "succeeded"
+    },
+    {
+      "id": "manual",
+      "pass": true,
+      "view": {
+        "id": "manual",
+        "status": "review",
+        "input": {
+          "action": {
+            "arguments": {
+              "speed": "slow"
+            },
+            "name": "set_pace"
+          },
+          "sourceReceipt": "f26ae74f0af1e00b7ffbe35f5708d432017336b227ed0a7070f3d6952ef81f4d"
+        },
+        "steps": [
+          {
+            "backoffMs": 250,
+            "id": "gate",
+            "kind": "approval",
+            "maxAttempts": 3,
+            "needs": [],
+            "timeoutMs": 604800000,
+            "status": "succeeded",
+            "attempts": 0,
+            "due": null,
+            "error": null,
+            "result": {
+              "hash": "6b270018888133ed657e625bbf1898f5552ad01be7ae3f847c8e7ce503f5322d",
+              "preview": {
+                "dependencies": {},
+                "gate": "gate",
+                "input": {
+                  "action": {
+                    "arguments": {
+                      "speed": "slow"
+                    },
+                    "name": "set_pace"
+                  },
+                  "sourceReceipt": "f26ae74f0af1e00b7ffbe35f5708d432017336b227ed0a7070f3d6952ef81f4d"
+                },
+                "targets": [
+                  {
+                    "destination": "lesson-outbox",
+                    "id": "deliver",
+                    "recovery": "manual"
+                  }
+                ],
+                "workflow": "manual"
+              }
+            }
+          },
+          {
+            "approval": "gate",
+            "backoffMs": 1,
+            "destination": "lesson-outbox",
+            "id": "deliver",
+            "kind": "delivery",
+            "maxAttempts": 3,
+            "needs": [
+              "gate"
+            ],
+            "recovery": "manual",
+            "status": "review",
+            "attempts": 1,
+            "due": null,
+            "error": "Lost acknowledgement",
+            "result": null
+          }
+        ],
+        "outputs": {
+          "gate": {
+            "hash": "6b270018888133ed657e625bbf1898f5552ad01be7ae3f847c8e7ce503f5322d",
+            "preview": {
+              "dependencies": {},
+              "gate": "gate",
+              "input": {
+                "action": {
+                  "arguments": {
+                    "speed": "slow"
+                  },
+                  "name": "set_pace"
+                },
+                "sourceReceipt": "f26ae74f0af1e00b7ffbe35f5708d432017336b227ed0a7070f3d6952ef81f4d"
+              },
+              "targets": [
+                {
+                  "destination": "lesson-outbox",
+                  "id": "deliver",
+                  "recovery": "manual"
+                }
+              ],
+              "workflow": "manual"
+            }
+          }
+        },
+        "pendingGates": [],
+        "events": [
+          {
+            "seq": 14,
+            "step": null,
+            "type": "started",
+            "at": 1601,
+            "data": {
+              "inputHash": "7c751af6980285f446a3b6041c332154c842aa0c77b8ac1a90cb6b78996f7cab",
+              "specHash": "1800186623df5539af6676d363de444bd5627b7c7c447e7f784c8fed2628f8a8"
+            }
+          },
+          {
+            "seq": 15,
+            "step": "gate",
+            "type": "preview",
+            "at": 1601,
+            "data": {
+              "expires": 604801601,
+              "hash": "6b270018888133ed657e625bbf1898f5552ad01be7ae3f847c8e7ce503f5322d"
+            }
+          },
+          {
+            "seq": 16,
+            "step": "gate",
+            "type": "approved",
+            "at": 1601,
+            "data": {
+              "hash": "6b270018888133ed657e625bbf1898f5552ad01be7ae3f847c8e7ce503f5322d"
+            }
+          },
+          {
+            "seq": 17,
+            "step": "deliver",
+            "type": "delivery-intent",
+            "at": 1601,
+            "data": {
+              "hash": "6b270018888133ed657e625bbf1898f5552ad01be7ae3f847c8e7ce503f5322d",
+              "key": "93441046-6e57-4735-81a6-09809749f5d0"
+            }
+          },
+          {
+            "seq": 18,
+            "step": "deliver",
+            "type": "review",
+            "at": 1601,
+            "data": {
+              "due": null,
+              "reason": "Lost acknowledgement"
+            }
+          }
+        ]
+      },
+      "writes": 1,
+      "expected": "review"
+    },
+    {
+      "id": "expired",
+      "pass": true,
+      "view": {
+        "id": "expired",
+        "status": "failed",
+        "input": {
+          "action": {
+            "arguments": {
+              "speed": "slow"
+            },
+            "name": "set_pace"
+          },
+          "sourceReceipt": "f26ae74f0af1e00b7ffbe35f5708d432017336b227ed0a7070f3d6952ef81f4d"
+        },
+        "steps": [
+          {
+            "backoffMs": 250,
+            "id": "gate",
+            "kind": "approval",
+            "maxAttempts": 3,
+            "needs": [],
+            "timeoutMs": 100,
+            "status": "failed",
+            "attempts": 0,
+            "due": null,
+            "error": "approval expired",
+            "result": null
+          }
+        ],
+        "outputs": {},
+        "pendingGates": [],
+        "events": [
+          {
+            "seq": 19,
+            "step": null,
+            "type": "started",
+            "at": 1701,
+            "data": {
+              "inputHash": "7c751af6980285f446a3b6041c332154c842aa0c77b8ac1a90cb6b78996f7cab",
+              "specHash": "3e9c1ec2ee4532dff6af1d544056a5d1d0b42e8cde5c4380e264ebc5f6329b8b"
+            }
+          },
+          {
+            "seq": 20,
+            "step": "gate",
+            "type": "preview",
+            "at": 1701,
+            "data": {
+              "expires": 1801,
+              "hash": "d1d074f1a06b7391483be42c05af3af14b30bab37d3cb6b14bafef6f30dfa296"
+            }
+          },
+          {
+            "seq": 21,
+            "step": "gate",
+            "type": "expired",
+            "at": 1801,
+            "data": {}
+          }
+        ]
+      },
+      "elapsedSimulatedMs": 100
+    },
+    {
+      "id": "delayed",
+      "pass": true,
+      "view": {
+        "id": "delayed",
+        "status": "succeeded",
+        "input": {
+          "action": {
+            "arguments": {
+              "speed": "slow"
+            },
+            "name": "set_pace"
+          },
+          "sourceReceipt": "f26ae74f0af1e00b7ffbe35f5708d432017336b227ed0a7070f3d6952ef81f4d"
+        },
+        "steps": [
+          {
+            "backoffMs": 250,
+            "id": "gate",
+            "kind": "approval",
+            "maxAttempts": 3,
+            "needs": [],
+            "timeoutMs": 604800000,
+            "status": "succeeded",
+            "attempts": 0,
+            "due": null,
+            "error": null,
+            "result": {
+              "hash": "5b8e3a17dd4e1972a39a62d8359e09e4d6c9cdeb7cb6e33d93ac95c19681bd51",
+              "preview": {
+                "dependencies": {},
+                "gate": "gate",
+                "input": {
+                  "action": {
+                    "arguments": {
+                      "speed": "slow"
+                    },
+                    "name": "set_pace"
+                  },
+                  "sourceReceipt": "f26ae74f0af1e00b7ffbe35f5708d432017336b227ed0a7070f3d6952ef81f4d"
+                },
+                "targets": [
+                  {
+                    "destination": "lesson-outbox",
+                    "id": "deliver",
+                    "recovery": "idempotent"
+                  }
+                ],
+                "workflow": "delayed"
+              }
+            }
+          },
+          {
+            "approval": "gate",
+            "backoffMs": 1,
+            "destination": "lesson-outbox",
+            "id": "deliver",
+            "kind": "delivery",
+            "maxAttempts": 3,
+            "needs": [
+              "gate"
+            ],
+            "recovery": "idempotent",
+            "status": "succeeded",
+            "attempts": 1,
+            "due": null,
+            "error": null,
+            "result": {
+              "acknowledgment": {
+                "deliveryId": "8e9ebe0f-5268-4288-8968-ff20d3e9ddd6"
+              },
+              "destination": "9b58454b-41ca-4c30-9ee1-fd9dbb7541a8",
+              "hash": "5b8e3a17dd4e1972a39a62d8359e09e4d6c9cdeb7cb6e33d93ac95c19681bd51",
+              "key": "40e77c23-f449-4d27-8944-01e601c536e0"
+            }
+          }
+        ],
+        "outputs": {
+          "gate": {
+            "hash": "5b8e3a17dd4e1972a39a62d8359e09e4d6c9cdeb7cb6e33d93ac95c19681bd51",
+            "preview": {
+              "dependencies": {},
+              "gate": "gate",
+              "input": {
+                "action": {
+                  "arguments": {
+                    "speed": "slow"
+                  },
+                  "name": "set_pace"
+                },
+                "sourceReceipt": "f26ae74f0af1e00b7ffbe35f5708d432017336b227ed0a7070f3d6952ef81f4d"
+              },
+              "targets": [
+                {
+                  "destination": "lesson-outbox",
+                  "id": "deliver",
+                  "recovery": "idempotent"
+                }
+              ],
+              "workflow": "delayed"
+            }
+          },
+          "deliver": {
+            "acknowledgment": {
+              "deliveryId": "8e9ebe0f-5268-4288-8968-ff20d3e9ddd6"
+            },
+            "destination": "9b58454b-41ca-4c30-9ee1-fd9dbb7541a8",
+            "hash": "5b8e3a17dd4e1972a39a62d8359e09e4d6c9cdeb7cb6e33d93ac95c19681bd51",
+            "key": "40e77c23-f449-4d27-8944-01e601c536e0"
+          }
+        },
+        "pendingGates": [],
+        "events": [
+          {
+            "seq": 22,
+            "step": null,
+            "type": "started",
+            "at": 1801,
+            "data": {
+              "inputHash": "7c751af6980285f446a3b6041c332154c842aa0c77b8ac1a90cb6b78996f7cab",
+              "specHash": "6064d2387aa6142e1c48a8b3d7fe561e5c4f4df2aebdb8294d4aa5b6440d2b12"
+            }
+          },
+          {
+            "seq": 23,
+            "step": "gate",
+            "type": "preview",
+            "at": 1801,
+            "data": {
+              "expires": 604801801,
+              "hash": "5b8e3a17dd4e1972a39a62d8359e09e4d6c9cdeb7cb6e33d93ac95c19681bd51"
+            }
+          },
+          {
+            "seq": 24,
+            "step": "gate",
+            "type": "approved",
+            "at": 259201801,
+            "data": {
+              "hash": "5b8e3a17dd4e1972a39a62d8359e09e4d6c9cdeb7cb6e33d93ac95c19681bd51"
+            }
+          },
+          {
+            "seq": 25,
+            "step": "deliver",
+            "type": "delivery-intent",
+            "at": 259201801,
+            "data": {
+              "hash": "5b8e3a17dd4e1972a39a62d8359e09e4d6c9cdeb7cb6e33d93ac95c19681bd51",
+              "key": "40e77c23-f449-4d27-8944-01e601c536e0"
+            }
+          },
+          {
+            "seq": 26,
+            "step": "deliver",
+            "type": "completed",
+            "at": 259201801,
+            "data": {
+              "resultHash": "ed86fd83c4d579102d317e48f2d34f20bf4aa8b0409819d81f6001fed7e5c6a3"
+            }
+          }
+        ]
+      },
+      "elapsedSimulatedMs": 259200000
+    },
+    {
+      "id": "retry",
+      "pass": true,
+      "view": {
+        "id": "retry",
+        "status": "succeeded",
+        "input": {
+          "action": {
+            "arguments": {
+              "speed": "slow"
+            },
+            "name": "set_pace"
+          },
+          "sourceReceipt": "f26ae74f0af1e00b7ffbe35f5708d432017336b227ed0a7070f3d6952ef81f4d"
+        },
+        "steps": [
+          {
+            "backoffMs": 10,
+            "id": "copy",
+            "kind": "task",
+            "maxAttempts": 2,
+            "needs": [],
+            "status": "succeeded",
+            "attempts": 2,
+            "due": null,
+            "error": null,
+            "result": "recovered"
+          }
+        ],
+        "outputs": {
+          "copy": "recovered"
+        },
+        "pendingGates": [],
+        "events": [
+          {
+            "seq": 27,
+            "step": null,
+            "type": "started",
+            "at": 259201801,
+            "data": {
+              "inputHash": "7c751af6980285f446a3b6041c332154c842aa0c77b8ac1a90cb6b78996f7cab",
+              "specHash": "58d7b3c16cc8f0825bbbf3f1b70047ed4df77b533bd0c1d84bc23ad815a91434"
+            }
+          },
+          {
+            "seq": 28,
+            "step": "copy",
+            "type": "claimed",
+            "at": 259201801,
+            "data": {
+              "attempt": 1
+            }
+          },
+          {
+            "seq": 29,
+            "step": "copy",
+            "type": "retry",
+            "at": 259201801,
+            "data": {
+              "due": 259201811,
+              "reason": "Transient"
+            }
+          },
+          {
+            "seq": 30,
+            "step": "copy",
+            "type": "claimed",
+            "at": 259201811,
+            "data": {
+              "attempt": 2
+            }
+          },
+          {
+            "seq": 31,
+            "step": "copy",
+            "type": "completed",
+            "at": 259201811,
+            "data": {
+              "resultHash": "e0e8cf3e3d052f7ba8e92e53835ef6b8a22b2e8fe923457a16006b211e9706e2"
+            }
+          }
+        ]
+      },
+      "calls": 2
+    }
+  ],
+  "version": 1,
+  "createdAt": "2026-12-05T02:57:54.042Z",
+  "hash": "57e61a8daa03a4b855eef9039ea0a4c50dfc56f225da5a1e6fc3363c04ce579b"
+}

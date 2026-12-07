@@ -1,0 +1,48 @@
+{
+  "model": "deterministic-dag-grader",
+  "seed": 7,
+  "inputs": {
+    "goldenSha256": "30d6e070ddba4d9161911d204d98b0e2dee2e47b5cce1da6fc44480a434ff045",
+    "traceHashes": {
+      "router.json": "05dd235e1866461a16c15953ee742b80494e7741bf289e2c4c8f0515c824540e",
+      "workflow.json": "cdadbfb3a30024855c93df28d68ebc796bbe9b535cfea831649dfb09c0fe7f1b",
+      "swarm.json": "c2b7f0c5c865750e24d3283344af5ccdddad2b5e770b161dc5b523faadf4347e"
+    },
+    "baselineHash": null
+  },
+  "scores": {
+    "ci": "pass",
+    "promotion": "retain",
+    "improved": 0,
+    "regressed": 0,
+    "unchanged": 3
+  },
+  "decision": "pass",
+  "rows": [
+    {
+      "id": "lesson",
+      "score": 1,
+      "matched": 3,
+      "total": 3,
+      "errors": []
+    },
+    {
+      "id": "delivery",
+      "score": 1,
+      "matched": 6,
+      "total": 6,
+      "errors": []
+    },
+    {
+      "id": "editorial",
+      "score": 1,
+      "matched": 4,
+      "total": 4,
+      "errors": []
+    }
+  ],
+  "extras": [],
+  "version": 1,
+  "createdAt": "2026-12-05T03:08:48.798Z",
+  "hash": "bf574ed64aa1f7d9d43f10ccc6f9173efcacc9fa0574489795c42ad35d9ea24d"
+}

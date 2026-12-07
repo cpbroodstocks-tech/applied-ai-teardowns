@@ -1,0 +1,1142 @@
+{
+  "model": "hf.co/bartowski/MiMo-V2.6-Distill-Qwen-9B-GGUF:Q4_K_M, qwen3.5:9b, gemma4:12b",
+  "seed": 7,
+  "inputs": {
+    "brief": {
+      "assignment": "Implement a reusable shortlist for an editor. Select at most two sharp frames with ratings of three or higher. Order by highest rating first. Break ties by ascending capture order, then by ascending frame ID.",
+      "frames": [
+        {
+          "id": "dock",
+          "rating": 4,
+          "blurred": false,
+          "captureOrder": 3,
+          "caption": "Blue lamp on the dock."
+        },
+        {
+          "id": "awning",
+          "rating": 5,
+          "blurred": true,
+          "captureOrder": 1,
+          "caption": "Rain on the canvas awning."
+        },
+        {
+          "id": "cart",
+          "rating": 4,
+          "blurred": false,
+          "captureOrder": 2,
+          "caption": "A repair cart at dawn."
+        }
+      ]
+    },
+    "id": "editorial-source-review",
+    "maxRounds": 2,
+    "backends": {
+      "researcher": {
+        "name": "ollama",
+        "model": "hf.co/bartowski/MiMo-V2.6-Distill-Qwen-9B-GGUF:Q4_K_M"
+      },
+      "coder": {
+        "name": "ollama",
+        "model": "qwen3.5:9b"
+      },
+      "reviewer": {
+        "name": "ollama",
+        "model": "gemma4:12b"
+      }
+    }
+  },
+  "scores": {
+    "handoffs": 5,
+    "rounds": 2,
+    "testsPassed": 6
+  },
+  "decision": "rejected",
+  "handoffs": [
+    {
+      "model": "hf.co/bartowski/MiMo-V2.6-Distill-Qwen-9B-GGUF:Q4_K_M",
+      "seed": 7,
+      "inputs": {
+        "contract": 2,
+        "run": "editorial-source-review",
+        "role": "researcher",
+        "round": 0,
+        "payloadHash": "18c3ee11167d201e163e1890c5023baa4cccac34c3467af1b485b0dc95ffc328"
+      },
+      "scores": {
+        "typed": true,
+        "accepted": true
+      },
+      "decision": "passed",
+      "error": null,
+      "state": {
+        "evidence": [
+          {
+            "id": "dock",
+            "quote": "Blue lamp on the dock."
+          },
+          {
+            "id": "awning",
+            "quote": "Rain on the canvas awning."
+          },
+          {
+            "id": "cart",
+            "quote": "A repair cart at dawn."
+          }
+        ],
+        "frameIds": [
+          "awning",
+          "dock",
+          "cart"
+        ]
+      },
+      "trace": {
+        "version": 1,
+        "backend": "ollama",
+        "constraint": "json-schema",
+        "model": "hf.co/bartowski/MiMo-V2.6-Distill-Qwen-9B-GGUF:Q4_K_M",
+        "firstPassValid": true,
+        "repairAttempted": false,
+        "repaired": false,
+        "dispatched": true,
+        "events": [
+          {
+            "type": "generated"
+          },
+          {
+            "type": "validated",
+            "name": "submit_researcher"
+          },
+          {
+            "type": "dispatched",
+            "name": "submit_researcher"
+          }
+        ],
+        "raw": "{\"arguments\":{\"evidence\":[{\"id\":\"dock\",\"quote\":\"Blue lamp on the dock.\"},{\"id\":\"awning\",\"quote\":\"Rain on the canvas awning.\"},{\"id\":\"cart\",\"quote\":\"A repair cart at dawn.\"}],\"frameIds\":[\"awning\",\"dock\",\"cart\"]},\"name\":\"submit_researcher\"}",
+        "modelDigest": "e2eb00850f5e50b1d49e0456eac740e10d61f47bccd9d8cf29877c97d6897bef",
+        "usage": {
+          "inputTokens": 370,
+          "outputTokens": 65
+        },
+        "budget": {
+          "mode": "estimate",
+          "context": 4096,
+          "reserve": 512,
+          "preflight": 609,
+          "elapsedMs": 6426
+        },
+        "call": {
+          "arguments": {
+            "evidence": [
+              {
+                "id": "dock",
+                "quote": "Blue lamp on the dock."
+              },
+              {
+                "id": "awning",
+                "quote": "Rain on the canvas awning."
+              },
+              {
+                "id": "cart",
+                "quote": "A repair cart at dawn."
+              }
+            ],
+            "frameIds": [
+              "awning",
+              "dock",
+              "cart"
+            ]
+          },
+          "name": "submit_researcher"
+        },
+        "status": "dispatched",
+        "output": {
+          "evidence": [
+            {
+              "id": "dock",
+              "quote": "Blue lamp on the dock."
+            },
+            {
+              "id": "awning",
+              "quote": "Rain on the canvas awning."
+            },
+            {
+              "id": "cart",
+              "quote": "A repair cart at dawn."
+            }
+          ],
+          "frameIds": [
+            "awning",
+            "dock",
+            "cart"
+          ]
+        }
+      },
+      "version": 1,
+      "createdAt": "2026-12-05T03:12:05.717Z",
+      "hash": "ff56e4f2361ecc02b19164e5a4ddc20671967c9ca9e94b08699faff892746e17"
+    },
+    {
+      "model": "qwen3.5:9b",
+      "seed": 7,
+      "inputs": {
+        "contract": 2,
+        "run": "editorial-source-review",
+        "role": "coder",
+        "round": 1,
+        "payloadHash": "79ae9a3d8c4a5069a62d9d15ea9a0033d1fa1c89289b5c91e2bf50eb7deabc4e"
+      },
+      "scores": {
+        "typed": true,
+        "accepted": true
+      },
+      "decision": "passed",
+      "error": null,
+      "state": {
+        "minRating": 3,
+        "excludeBlurred": true,
+        "sortBy": "rating",
+        "tieBy": "captureOrder",
+        "limit": 2
+      },
+      "trace": {
+        "version": 1,
+        "backend": "ollama",
+        "constraint": "json-schema",
+        "model": "qwen3.5:9b",
+        "firstPassValid": true,
+        "repairAttempted": false,
+        "repaired": false,
+        "dispatched": true,
+        "events": [
+          {
+            "type": "generated"
+          },
+          {
+            "type": "validated",
+            "name": "submit_coder"
+          },
+          {
+            "type": "dispatched",
+            "name": "submit_coder"
+          }
+        ],
+        "raw": "{\n  \"name\": \"submit_coder\",\n  \"arguments\": {\n    \"minRating\": 3,\n    \"excludeBlurred\": true,\n    \"sortBy\": \"rating\",\n    \"tieBy\": \"captureOrder\",\n    \"limit\": 2\n  }\n}",
+        "modelDigest": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911",
+        "usage": {
+          "inputTokens": 377,
+          "outputTokens": 65
+        },
+        "budget": {
+          "mode": "strict",
+          "context": 4096,
+          "reserve": 512,
+          "preflight": 377,
+          "elapsedMs": 1769
+        },
+        "call": {
+          "name": "submit_coder",
+          "arguments": {
+            "minRating": 3,
+            "excludeBlurred": true,
+            "sortBy": "rating",
+            "tieBy": "captureOrder",
+            "limit": 2
+          }
+        },
+        "status": "dispatched",
+        "output": {
+          "minRating": 3,
+          "excludeBlurred": true,
+          "sortBy": "rating",
+          "tieBy": "captureOrder",
+          "limit": 2
+        }
+      },
+      "version": 1,
+      "createdAt": "2026-12-05T03:12:07.975Z",
+      "hash": "017592537773436dd7b3f12ef206c9a0edb974b52e1df679d85896f54be766b6"
+    },
+    {
+      "model": "gemma4:12b",
+      "seed": 7,
+      "inputs": {
+        "contract": 2,
+        "run": "editorial-source-review",
+        "role": "reviewer",
+        "round": 1,
+        "payloadHash": "01435828f94a3bd95500989fb46c63ebe54b88f8e6ee63e3fe0d00dd730a1971"
+      },
+      "scores": {
+        "typed": true,
+        "accepted": true
+      },
+      "decision": "passed",
+      "error": null,
+      "state": {
+        "verdict": "revise",
+        "reason": "The sorting logic for ID ties is incorrect because it compares strings instead of ensuring a consistent ascending order."
+      },
+      "trace": {
+        "version": 1,
+        "backend": "ollama",
+        "constraint": "json-schema",
+        "model": "gemma4:12b",
+        "firstPassValid": true,
+        "repairAttempted": false,
+        "repaired": false,
+        "dispatched": true,
+        "events": [
+          {
+            "type": "generated"
+          },
+          {
+            "type": "validated",
+            "name": "submit_reviewer"
+          },
+          {
+            "type": "dispatched",
+            "name": "submit_reviewer"
+          }
+        ],
+        "raw": "{\"name\":\"submit_reviewer\",\"arguments\":{\"verdict\":\"revise\",\"reason\":\"The sorting logic for ID ties is incorrect because it compares strings instead of ensuring a consistent ascending order.\"}}",
+        "modelDigest": "c7597fc90b86aff6965317f37dd5465402284e26382d9b4bf2dfe3ef1491f4b6",
+        "usage": {
+          "inputTokens": 649,
+          "outputTokens": 37
+        },
+        "budget": {
+          "mode": "estimate",
+          "context": 4096,
+          "reserve": 512,
+          "preflight": 977,
+          "elapsedMs": 96710
+        },
+        "call": {
+          "name": "submit_reviewer",
+          "arguments": {
+            "verdict": "revise",
+            "reason": "The sorting logic for ID ties is incorrect because it compares strings instead of ensuring a consistent ascending order."
+          }
+        },
+        "status": "dispatched",
+        "output": {
+          "verdict": "revise",
+          "reason": "The sorting logic for ID ties is incorrect because it compares strings instead of ensuring a consistent ascending order."
+        }
+      },
+      "version": 1,
+      "createdAt": "2026-12-05T03:13:44.704Z",
+      "hash": "b6ce0bf245f829426e9264dea1fcacb6c44fadba88d9649e035df872dfd8e465"
+    },
+    {
+      "model": "qwen3.5:9b",
+      "seed": 7,
+      "inputs": {
+        "contract": 2,
+        "run": "editorial-source-review",
+        "role": "coder",
+        "round": 2,
+        "payloadHash": "7ddf1b32aa515d7d3f06d079ef2e1a75115c2463e4048efd1b470bb6269c71c9"
+      },
+      "scores": {
+        "typed": true,
+        "accepted": true
+      },
+      "decision": "passed",
+      "error": null,
+      "state": {
+        "minRating": 3,
+        "excludeBlurred": true,
+        "sortBy": "rating",
+        "tieBy": "captureOrder",
+        "limit": 2
+      },
+      "trace": {
+        "version": 1,
+        "backend": "ollama",
+        "constraint": "json-schema",
+        "model": "qwen3.5:9b",
+        "firstPassValid": true,
+        "repairAttempted": false,
+        "repaired": false,
+        "dispatched": true,
+        "events": [
+          {
+            "type": "generated"
+          },
+          {
+            "type": "validated",
+            "name": "submit_coder"
+          },
+          {
+            "type": "dispatched",
+            "name": "submit_coder"
+          }
+        ],
+        "raw": "{\n  \"name\": \"submit_coder\",\n  \"arguments\": {\n    \"minRating\": 3,\n    \"excludeBlurred\": true,\n    \"sortBy\": \"rating\",\n    \"tieBy\": \"captureOrder\",\n    \"limit\": 2\n  }\n}",
+        "modelDigest": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911",
+        "usage": {
+          "inputTokens": 566,
+          "outputTokens": 65
+        },
+        "budget": {
+          "mode": "strict",
+          "context": 4096,
+          "reserve": 512,
+          "preflight": 566,
+          "elapsedMs": 95264
+        },
+        "call": {
+          "name": "submit_coder",
+          "arguments": {
+            "minRating": 3,
+            "excludeBlurred": true,
+            "sortBy": "rating",
+            "tieBy": "captureOrder",
+            "limit": 2
+          }
+        },
+        "status": "dispatched",
+        "output": {
+          "minRating": 3,
+          "excludeBlurred": true,
+          "sortBy": "rating",
+          "tieBy": "captureOrder",
+          "limit": 2
+        }
+      },
+      "version": 1,
+      "createdAt": "2026-12-05T03:15:20.438Z",
+      "hash": "5f044f4070cd464873186069a1b99232f9393705188aa288341a199d1f92912b"
+    },
+    {
+      "model": "gemma4:12b",
+      "seed": 7,
+      "inputs": {
+        "contract": 2,
+        "run": "editorial-source-review",
+        "role": "reviewer",
+        "round": 2,
+        "payloadHash": "01435828f94a3bd95500989fb46c63ebe54b88f8e6ee63e3fe0d00dd730a1971"
+      },
+      "scores": {
+        "typed": true,
+        "accepted": true
+      },
+      "decision": "passed",
+      "error": null,
+      "state": {
+        "verdict": "revise",
+        "reason": "The sorting logic for ID ties is incorrect because it compares strings instead of ensuring a consistent ascending order."
+      },
+      "trace": {
+        "version": 1,
+        "backend": "ollama",
+        "constraint": "json-schema",
+        "model": "gemma4:12b",
+        "firstPassValid": true,
+        "repairAttempted": false,
+        "repaired": false,
+        "dispatched": true,
+        "events": [
+          {
+            "type": "generated"
+          },
+          {
+            "type": "validated",
+            "name": "submit_reviewer"
+          },
+          {
+            "type": "dispatched",
+            "name": "submit_reviewer"
+          }
+        ],
+        "raw": "{\"name\":\"submit_reviewer\",\"arguments\":{\"verdict\":\"revise\",\"reason\":\"The sorting logic for ID ties is incorrect because it compares strings instead of ensuring a consistent ascending order.\"}}",
+        "modelDigest": "c7597fc90b86aff6965317f37dd5465402284e26382d9b4bf2dfe3ef1491f4b6",
+        "usage": {
+          "inputTokens": 649,
+          "outputTokens": 37
+        },
+        "budget": {
+          "mode": "estimate",
+          "context": 4096,
+          "reserve": 512,
+          "preflight": 977,
+          "elapsedMs": 96517
+        },
+        "call": {
+          "name": "submit_reviewer",
+          "arguments": {
+            "verdict": "revise",
+            "reason": "The sorting logic for ID ties is incorrect because it compares strings instead of ensuring a consistent ascending order."
+          }
+        },
+        "status": "dispatched",
+        "output": {
+          "verdict": "revise",
+          "reason": "The sorting logic for ID ties is incorrect because it compares strings instead of ensuring a consistent ascending order."
+        }
+      },
+      "version": 1,
+      "createdAt": "2026-12-05T03:16:56.972Z",
+      "hash": "14c0674908d61a0f462fa73c098bef3452b30df9dda81b9e5e284d98decc92d0"
+    }
+  ],
+  "workflow": {
+    "id": "editorial-source-review",
+    "status": "succeeded",
+    "input": {
+      "backends": {
+        "coder": {
+          "model": "qwen3.5:9b",
+          "name": "ollama"
+        },
+        "researcher": {
+          "model": "hf.co/bartowski/MiMo-V2.6-Distill-Qwen-9B-GGUF:Q4_K_M",
+          "name": "ollama"
+        },
+        "reviewer": {
+          "model": "gemma4:12b",
+          "name": "ollama"
+        }
+      },
+      "brief": {
+        "assignment": "Implement a reusable shortlist for an editor. Select at most two sharp frames with ratings of three or higher. Order by highest rating first. Break ties by ascending capture order, then by ascending frame ID.",
+        "frames": [
+          {
+            "blurred": false,
+            "caption": "Blue lamp on the dock.",
+            "captureOrder": 3,
+            "id": "dock",
+            "rating": 4
+          },
+          {
+            "blurred": true,
+            "caption": "Rain on the canvas awning.",
+            "captureOrder": 1,
+            "id": "awning",
+            "rating": 5
+          },
+          {
+            "blurred": false,
+            "caption": "A repair cart at dawn.",
+            "captureOrder": 2,
+            "id": "cart",
+            "rating": 4
+          }
+        ]
+      },
+      "id": "editorial-source-review",
+      "maxRounds": 2
+    },
+    "steps": [
+      {
+        "backoffMs": 250,
+        "id": "research",
+        "kind": "task",
+        "maxAttempts": 1,
+        "needs": [],
+        "status": "succeeded",
+        "attempts": 1,
+        "due": null,
+        "error": null,
+        "result": {
+          "receiptHash": "ff56e4f2361ecc02b19164e5a4ddc20671967c9ca9e94b08699faff892746e17",
+          "state": {
+            "evidence": [
+              {
+                "id": "dock",
+                "quote": "Blue lamp on the dock."
+              },
+              {
+                "id": "awning",
+                "quote": "Rain on the canvas awning."
+              },
+              {
+                "id": "cart",
+                "quote": "A repair cart at dawn."
+              }
+            ],
+            "frameIds": [
+              "awning",
+              "dock",
+              "cart"
+            ]
+          }
+        }
+      },
+      {
+        "backoffMs": 250,
+        "id": "code-1",
+        "kind": "task",
+        "maxAttempts": 1,
+        "needs": [
+          "research"
+        ],
+        "status": "succeeded",
+        "attempts": 1,
+        "due": null,
+        "error": null,
+        "result": {
+          "policy": {
+            "excludeBlurred": true,
+            "limit": 2,
+            "minRating": 3,
+            "sortBy": "rating",
+            "tieBy": "captureOrder"
+          },
+          "receiptHash": "017592537773436dd7b3f12ef206c9a0edb974b52e1df679d85896f54be766b6",
+          "tests": {
+            "allPassed": true,
+            "bytes": 293,
+            "cases": [
+              {
+                "id": "empty",
+                "passed": true
+              },
+              {
+                "id": "blur",
+                "passed": true
+              },
+              {
+                "id": "threshold",
+                "passed": true
+              },
+              {
+                "id": "order",
+                "passed": true
+              },
+              {
+                "id": "top-two",
+                "passed": true
+              },
+              {
+                "id": "final-tie",
+                "passed": true
+              }
+            ],
+            "selected": [
+              "cart",
+              "dock"
+            ],
+            "sha256": "d2d32e049c9fec331c4ab162b36276090f9cac7fc63751cea275c1dc6817fc40"
+          }
+        }
+      },
+      {
+        "backoffMs": 250,
+        "id": "review-1",
+        "kind": "task",
+        "maxAttempts": 1,
+        "needs": [
+          "research",
+          "code-1"
+        ],
+        "status": "succeeded",
+        "attempts": 1,
+        "due": null,
+        "error": null,
+        "result": {
+          "decision": "revise",
+          "policy": {
+            "excludeBlurred": true,
+            "limit": 2,
+            "minRating": 3,
+            "sortBy": "rating",
+            "tieBy": "captureOrder"
+          },
+          "receiptHash": "b6ce0bf245f829426e9264dea1fcacb6c44fadba88d9649e035df872dfd8e465",
+          "review": {
+            "reason": "The sorting logic for ID ties is incorrect because it compares strings instead of ensuring a consistent ascending order.",
+            "verdict": "revise"
+          },
+          "round": 1,
+          "tests": {
+            "allPassed": true,
+            "bytes": 293,
+            "cases": [
+              {
+                "id": "empty",
+                "passed": true
+              },
+              {
+                "id": "blur",
+                "passed": true
+              },
+              {
+                "id": "threshold",
+                "passed": true
+              },
+              {
+                "id": "order",
+                "passed": true
+              },
+              {
+                "id": "top-two",
+                "passed": true
+              },
+              {
+                "id": "final-tie",
+                "passed": true
+              }
+            ],
+            "selected": [
+              "cart",
+              "dock"
+            ],
+            "sha256": "d2d32e049c9fec331c4ab162b36276090f9cac7fc63751cea275c1dc6817fc40"
+          }
+        }
+      },
+      {
+        "backoffMs": 250,
+        "id": "code-2",
+        "kind": "task",
+        "maxAttempts": 1,
+        "needs": [
+          "research",
+          "review-1"
+        ],
+        "status": "succeeded",
+        "attempts": 1,
+        "due": null,
+        "error": null,
+        "result": {
+          "policy": {
+            "excludeBlurred": true,
+            "limit": 2,
+            "minRating": 3,
+            "sortBy": "rating",
+            "tieBy": "captureOrder"
+          },
+          "receiptHash": "5f044f4070cd464873186069a1b99232f9393705188aa288341a199d1f92912b",
+          "tests": {
+            "allPassed": true,
+            "bytes": 293,
+            "cases": [
+              {
+                "id": "empty",
+                "passed": true
+              },
+              {
+                "id": "blur",
+                "passed": true
+              },
+              {
+                "id": "threshold",
+                "passed": true
+              },
+              {
+                "id": "order",
+                "passed": true
+              },
+              {
+                "id": "top-two",
+                "passed": true
+              },
+              {
+                "id": "final-tie",
+                "passed": true
+              }
+            ],
+            "selected": [
+              "cart",
+              "dock"
+            ],
+            "sha256": "d2d32e049c9fec331c4ab162b36276090f9cac7fc63751cea275c1dc6817fc40"
+          }
+        }
+      },
+      {
+        "backoffMs": 250,
+        "id": "review-2",
+        "kind": "task",
+        "maxAttempts": 1,
+        "needs": [
+          "research",
+          "code-2"
+        ],
+        "status": "succeeded",
+        "attempts": 1,
+        "due": null,
+        "error": null,
+        "result": {
+          "decision": "revise",
+          "policy": {
+            "excludeBlurred": true,
+            "limit": 2,
+            "minRating": 3,
+            "sortBy": "rating",
+            "tieBy": "captureOrder"
+          },
+          "receiptHash": "14c0674908d61a0f462fa73c098bef3452b30df9dda81b9e5e284d98decc92d0",
+          "review": {
+            "reason": "The sorting logic for ID ties is incorrect because it compares strings instead of ensuring a consistent ascending order.",
+            "verdict": "revise"
+          },
+          "round": 2,
+          "tests": {
+            "allPassed": true,
+            "bytes": 293,
+            "cases": [
+              {
+                "id": "empty",
+                "passed": true
+              },
+              {
+                "id": "blur",
+                "passed": true
+              },
+              {
+                "id": "threshold",
+                "passed": true
+              },
+              {
+                "id": "order",
+                "passed": true
+              },
+              {
+                "id": "top-two",
+                "passed": true
+              },
+              {
+                "id": "final-tie",
+                "passed": true
+              }
+            ],
+            "selected": [
+              "cart",
+              "dock"
+            ],
+            "sha256": "d2d32e049c9fec331c4ab162b36276090f9cac7fc63751cea275c1dc6817fc40"
+          }
+        }
+      }
+    ],
+    "outputs": {
+      "research": {
+        "receiptHash": "ff56e4f2361ecc02b19164e5a4ddc20671967c9ca9e94b08699faff892746e17",
+        "state": {
+          "evidence": [
+            {
+              "id": "dock",
+              "quote": "Blue lamp on the dock."
+            },
+            {
+              "id": "awning",
+              "quote": "Rain on the canvas awning."
+            },
+            {
+              "id": "cart",
+              "quote": "A repair cart at dawn."
+            }
+          ],
+          "frameIds": [
+            "awning",
+            "dock",
+            "cart"
+          ]
+        }
+      },
+      "code-1": {
+        "policy": {
+          "excludeBlurred": true,
+          "limit": 2,
+          "minRating": 3,
+          "sortBy": "rating",
+          "tieBy": "captureOrder"
+        },
+        "receiptHash": "017592537773436dd7b3f12ef206c9a0edb974b52e1df679d85896f54be766b6",
+        "tests": {
+          "allPassed": true,
+          "bytes": 293,
+          "cases": [
+            {
+              "id": "empty",
+              "passed": true
+            },
+            {
+              "id": "blur",
+              "passed": true
+            },
+            {
+              "id": "threshold",
+              "passed": true
+            },
+            {
+              "id": "order",
+              "passed": true
+            },
+            {
+              "id": "top-two",
+              "passed": true
+            },
+            {
+              "id": "final-tie",
+              "passed": true
+            }
+          ],
+          "selected": [
+            "cart",
+            "dock"
+          ],
+          "sha256": "d2d32e049c9fec331c4ab162b36276090f9cac7fc63751cea275c1dc6817fc40"
+        }
+      },
+      "review-1": {
+        "decision": "revise",
+        "policy": {
+          "excludeBlurred": true,
+          "limit": 2,
+          "minRating": 3,
+          "sortBy": "rating",
+          "tieBy": "captureOrder"
+        },
+        "receiptHash": "b6ce0bf245f829426e9264dea1fcacb6c44fadba88d9649e035df872dfd8e465",
+        "review": {
+          "reason": "The sorting logic for ID ties is incorrect because it compares strings instead of ensuring a consistent ascending order.",
+          "verdict": "revise"
+        },
+        "round": 1,
+        "tests": {
+          "allPassed": true,
+          "bytes": 293,
+          "cases": [
+            {
+              "id": "empty",
+              "passed": true
+            },
+            {
+              "id": "blur",
+              "passed": true
+            },
+            {
+              "id": "threshold",
+              "passed": true
+            },
+            {
+              "id": "order",
+              "passed": true
+            },
+            {
+              "id": "top-two",
+              "passed": true
+            },
+            {
+              "id": "final-tie",
+              "passed": true
+            }
+          ],
+          "selected": [
+            "cart",
+            "dock"
+          ],
+          "sha256": "d2d32e049c9fec331c4ab162b36276090f9cac7fc63751cea275c1dc6817fc40"
+        }
+      },
+      "code-2": {
+        "policy": {
+          "excludeBlurred": true,
+          "limit": 2,
+          "minRating": 3,
+          "sortBy": "rating",
+          "tieBy": "captureOrder"
+        },
+        "receiptHash": "5f044f4070cd464873186069a1b99232f9393705188aa288341a199d1f92912b",
+        "tests": {
+          "allPassed": true,
+          "bytes": 293,
+          "cases": [
+            {
+              "id": "empty",
+              "passed": true
+            },
+            {
+              "id": "blur",
+              "passed": true
+            },
+            {
+              "id": "threshold",
+              "passed": true
+            },
+            {
+              "id": "order",
+              "passed": true
+            },
+            {
+              "id": "top-two",
+              "passed": true
+            },
+            {
+              "id": "final-tie",
+              "passed": true
+            }
+          ],
+          "selected": [
+            "cart",
+            "dock"
+          ],
+          "sha256": "d2d32e049c9fec331c4ab162b36276090f9cac7fc63751cea275c1dc6817fc40"
+        }
+      },
+      "review-2": {
+        "decision": "revise",
+        "policy": {
+          "excludeBlurred": true,
+          "limit": 2,
+          "minRating": 3,
+          "sortBy": "rating",
+          "tieBy": "captureOrder"
+        },
+        "receiptHash": "14c0674908d61a0f462fa73c098bef3452b30df9dda81b9e5e284d98decc92d0",
+        "review": {
+          "reason": "The sorting logic for ID ties is incorrect because it compares strings instead of ensuring a consistent ascending order.",
+          "verdict": "revise"
+        },
+        "round": 2,
+        "tests": {
+          "allPassed": true,
+          "bytes": 293,
+          "cases": [
+            {
+              "id": "empty",
+              "passed": true
+            },
+            {
+              "id": "blur",
+              "passed": true
+            },
+            {
+              "id": "threshold",
+              "passed": true
+            },
+            {
+              "id": "order",
+              "passed": true
+            },
+            {
+              "id": "top-two",
+              "passed": true
+            },
+            {
+              "id": "final-tie",
+              "passed": true
+            }
+          ],
+          "selected": [
+            "cart",
+            "dock"
+          ],
+          "sha256": "d2d32e049c9fec331c4ab162b36276090f9cac7fc63751cea275c1dc6817fc40"
+        }
+      }
+    },
+    "pendingGates": [],
+    "events": [
+      {
+        "seq": 1,
+        "step": null,
+        "type": "started",
+        "at": 1796440319280,
+        "data": {
+          "inputHash": "cbd24eefc0e3e86d22dc30f1a0a2c009501301de564543a18154684547710aee",
+          "specHash": "3240b05d3a4d0b4c26a1c78ec3f8e9280eb7fb8256a4086b1e4923f38c5f6f27"
+        }
+      },
+      {
+        "seq": 2,
+        "step": "research",
+        "type": "claimed",
+        "at": 1796440319281,
+        "data": {
+          "attempt": 1
+        }
+      },
+      {
+        "seq": 3,
+        "step": "research",
+        "type": "completed",
+        "at": 1796440325722,
+        "data": {
+          "resultHash": "a7521fd652b690b0fc7fa1002094e88728bc300951fbb59716f4584e2f4e077b"
+        }
+      },
+      {
+        "seq": 4,
+        "step": "code-1",
+        "type": "claimed",
+        "at": 1796440325723,
+        "data": {
+          "attempt": 1
+        }
+      },
+      {
+        "seq": 5,
+        "step": "code-1",
+        "type": "completed",
+        "at": 1796440327982,
+        "data": {
+          "resultHash": "8dfb408079897f76fb901a24aadb283f868407b832b5a15661b5ba4ccd8ac3cd"
+        }
+      },
+      {
+        "seq": 6,
+        "step": "review-1",
+        "type": "claimed",
+        "at": 1796440327982,
+        "data": {
+          "attempt": 1
+        }
+      },
+      {
+        "seq": 7,
+        "step": "review-1",
+        "type": "completed",
+        "at": 1796440424711,
+        "data": {
+          "resultHash": "db1eaf61c8b49cf3bf11a9e888919dcd7cb5966fe48fd315b072d6963db9ad2e"
+        }
+      },
+      {
+        "seq": 8,
+        "step": "code-2",
+        "type": "claimed",
+        "at": 1796440424712,
+        "data": {
+          "attempt": 1
+        }
+      },
+      {
+        "seq": 9,
+        "step": "code-2",
+        "type": "completed",
+        "at": 1796440520444,
+        "data": {
+          "resultHash": "41f057a90f7dc7a151e491ac2ca4320506e2afe93e4f27b104abaf7932fb1167"
+        }
+      },
+      {
+        "seq": 10,
+        "step": "review-2",
+        "type": "claimed",
+        "at": 1796440520446,
+        "data": {
+          "attempt": 1
+        }
+      },
+      {
+        "seq": 11,
+        "step": "review-2",
+        "type": "completed",
+        "at": 1796440616978,
+        "data": {
+          "resultHash": "7e6dfb01008f1c0c9686a5f65265c71bdff7ea957dc55651ac4379dcf40ec2ed"
+        }
+      }
+    ]
+  },
+  "selection": [],
+  "version": 1,
+  "createdAt": "2026-12-05T03:16:56.979Z",
+  "hash": "f4ebe72bb8b9926461a91d758b443c99192083ab7acbb1dd6e2c09d830dd9f5c"
+}
